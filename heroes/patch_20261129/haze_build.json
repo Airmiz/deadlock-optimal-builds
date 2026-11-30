@@ -1,0 +1,2833 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 13,
+    "name": "Haze",
+    "abilities": [
+      {
+        "id": 2948410412,
+        "name": "Sleep Dagger"
+      },
+      {
+        "id": 2414191464,
+        "name": "Smoke Bomb"
+      },
+      {
+        "id": 1080948381,
+        "name": "Fixation"
+      },
+      {
+        "id": 731943444,
+        "name": "Bullet Dance"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.5433,
+      "matches": 7878,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4832,
+      "matches": 238,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.541,
+      "matches": 61,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.6,
+      "matches": 5,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 4605,
+    "mean": {
+      "weapon": 6.36,
+      "vitality": 3.47,
+      "spirit": 2.17
+    },
+    "bounds": {
+      "weapon": [
+        4,
+        8
+      ],
+      "vitality": [
+        1,
+        5
+      ],
+      "spirit": [
+        0,
+        4
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Sleep Dagger",
+        "Smoke Bomb",
+        "Fixation",
+        "Bullet Dance"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 25,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 1113837674,
+            "name": "Silencer",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2732,
+            "wins": 1754,
+            "win_rate": 0.642,
+            "wilson_lb": 0.6239,
+            "score": 0.0806,
+            "wr_delta_pp": 9.87,
+            "avg_buy_time_s": 1871.6,
+            "phase": "late",
+            "avg_sell_time_s": 2115.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Always good"
+          },
+          {
+            "item_id": 1282141666,
+            "name": "Siphon Bullets",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1348,
+            "wins": 873,
+            "win_rate": 0.6476,
+            "wilson_lb": 0.6217,
+            "score": 0.0785,
+            "wr_delta_pp": 10.43,
+            "avg_buy_time_s": 2003.0,
+            "phase": "late",
+            "avg_sell_time_s": 2224.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Can get as a late game item for Haze, can be paired with Healing Tempo for additional Fire Rate"
+          },
+          {
+            "item_id": 1396247347,
+            "name": "Lucky Shot",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2179,
+            "wins": 1389,
+            "win_rate": 0.6374,
+            "wilson_lb": 0.617,
+            "score": 0.0738,
+            "wr_delta_pp": 9.42,
+            "avg_buy_time_s": 1825.6,
+            "phase": "late",
+            "avg_sell_time_s": 1890.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5
+          },
+          {
+            "item_id": 3884003354,
+            "name": "Crippling Headshot",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1222,
+            "wins": 772,
+            "win_rate": 0.6318,
+            "wilson_lb": 0.6043,
+            "score": 0.061,
+            "wr_delta_pp": 8.85,
+            "avg_buy_time_s": 1916.9,
+            "phase": "late",
+            "avg_sell_time_s": 2029.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Best Shred/healcut item in all scenarios, buy when enemies have tons of resist. Silencer and inhib normally come first to help reduce dps from important threats.",
+            "lineage_chain": [
+              {
+                "item_id": 1770441818,
+                "name": "Weakening Headshot",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/weakening_headshot.png",
+                "matches": 1494,
+                "avg_buy_time_min": 19.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3919289022,
+            "name": "Mercurial Magnum",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 685,
+            "wins": 438,
+            "win_rate": 0.6394,
+            "wilson_lb": 0.6028,
+            "score": 0.0595,
+            "wr_delta_pp": 9.61,
+            "avg_buy_time_s": 1918.9,
+            "phase": "late",
+            "avg_sell_time_s": 1865.0,
+            "is_active": false,
+            "cooldown_s": 15.0,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "Can Skip & get Lucky Shot / Inhibitor / Unstop *IF* enemies aren\u2019t stacking Metal Skin. With Metal Skin being common, this is a strong late-game pick, providing Spirit Damage to counter them.",
+            "imbue_target_id": 2948410412,
+            "imbue_target_share": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 84321454,
+                "name": "Quicksilver Reload",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/quicksilver_reload.png",
+                "matches": 710,
+                "avg_buy_time_min": 19.3,
+                "imbue": "imbue_active",
+                "imbue_target_id": 2948410412,
+                "imbue_target_share": 1.0
+              }
+            ]
+          },
+          {
+            "item_id": 2037039379,
+            "name": "Inhibitor",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 667,
+            "wins": 420,
+            "win_rate": 0.6297,
+            "wilson_lb": 0.5924,
+            "score": 0.0491,
+            "wr_delta_pp": 8.64,
+            "avg_buy_time_s": 2103.6,
+            "phase": "late",
+            "avg_sell_time_s": 2095.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "The Goated Anti-Damage & Anti-Heal item. Can replace with the Tier 3 Green you selected earlier / Any other earlier item"
+          },
+          {
+            "item_id": 673001892,
+            "name": "Armor Piercer",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 963,
+            "wins": 590,
+            "win_rate": 0.6127,
+            "wilson_lb": 0.5815,
+            "score": 0.0382,
+            "wr_delta_pp": 6.94,
+            "avg_buy_time_s": 2128.2,
+            "phase": "late",
+            "avg_sell_time_s": 2174.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "If they have a lot of Plated armor",
+            "lineage_chain": [
+              {
+                "item_id": 3077079169,
+                "name": "High-Velocity Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                "matches": 562,
+                "avg_buy_time_min": 22.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1055679805,
+            "name": "Vampiric Burst",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1690,
+            "wins": 1006,
+            "win_rate": 0.5953,
+            "wilson_lb": 0.5717,
+            "score": 0.0284,
+            "wr_delta_pp": 5.2,
+            "avg_buy_time_s": 1804.7,
+            "phase": "late",
+            "avg_sell_time_s": 2053.0,
+            "is_active": true,
+            "cooldown_s": 30.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Sustain",
+            "lineage_chain": [
+              {
+                "item_id": 499683006,
+                "name": "Bullet Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/bullet_lifesteal.png",
+                "matches": 3923,
+                "avg_buy_time_min": 14.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3357231760,
+            "name": "Unstoppable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 825,
+            "wins": 497,
+            "win_rate": 0.6024,
+            "wilson_lb": 0.5686,
+            "score": 0.0253,
+            "wr_delta_pp": 5.91,
+            "avg_buy_time_s": 2051.7,
+            "phase": "late",
+            "avg_sell_time_s": 2020.4,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "A crucial item in the Mid/Late game.",
+            "lineage_chain": [
+              {
+                "item_id": 1047818222,
+                "name": "Debuff Reducer",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                "matches": 616,
+                "avg_buy_time_min": 28.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2480592370,
+            "name": "Ricochet",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4247,
+            "wins": 2477,
+            "win_rate": 0.5832,
+            "wilson_lb": 0.5683,
+            "score": 0.0251,
+            "wr_delta_pp": 4.0,
+            "avg_buy_time_s": 1495.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2025.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Core"
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 987,
+            "wins": 584,
+            "win_rate": 0.5917,
+            "wilson_lb": 0.5607,
+            "score": 0.0174,
+            "wr_delta_pp": 4.84,
+            "avg_buy_time_s": 1694.7,
+            "phase": "late",
+            "avg_sell_time_s": 2046.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 755,
+                "avg_buy_time_min": 22.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2971868509,
+            "name": "Bullet Resist Shredder",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4089,
+            "wins": 2308,
+            "win_rate": 0.5644,
+            "wilson_lb": 0.5492,
+            "score": 0.0059,
+            "wr_delta_pp": 2.12,
+            "avg_buy_time_s": 1023.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2252.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.25
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 1113837674,
+            "name": "Silencer",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2732,
+            "wins": 1754,
+            "win_rate": 0.642,
+            "wilson_lb": 0.6239,
+            "score": 0.0806,
+            "wr_delta_pp": 9.87,
+            "avg_buy_time_s": 1871.6,
+            "phase": "late",
+            "avg_sell_time_s": 2115.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Always good"
+          },
+          {
+            "item_id": 1282141666,
+            "name": "Siphon Bullets",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1348,
+            "wins": 873,
+            "win_rate": 0.6476,
+            "wilson_lb": 0.6217,
+            "score": 0.0785,
+            "wr_delta_pp": 10.43,
+            "avg_buy_time_s": 2003.0,
+            "phase": "late",
+            "avg_sell_time_s": 2224.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Can get as a late game item for Haze, can be paired with Healing Tempo for additional Fire Rate"
+          },
+          {
+            "item_id": 1396247347,
+            "name": "Lucky Shot",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2179,
+            "wins": 1389,
+            "win_rate": 0.6374,
+            "wilson_lb": 0.617,
+            "score": 0.0738,
+            "wr_delta_pp": 9.42,
+            "avg_buy_time_s": 1825.6,
+            "phase": "late",
+            "avg_sell_time_s": 1890.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5
+          },
+          {
+            "item_id": 3884003354,
+            "name": "Crippling Headshot",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1222,
+            "wins": 772,
+            "win_rate": 0.6318,
+            "wilson_lb": 0.6043,
+            "score": 0.061,
+            "wr_delta_pp": 8.85,
+            "avg_buy_time_s": 1916.9,
+            "phase": "late",
+            "avg_sell_time_s": 2029.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Best Shred/healcut item in all scenarios, buy when enemies have tons of resist. Silencer and inhib normally come first to help reduce dps from important threats.",
+            "lineage_chain": [
+              {
+                "item_id": 1770441818,
+                "name": "Weakening Headshot",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/weakening_headshot.png",
+                "matches": 1494,
+                "avg_buy_time_min": 19.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1055679805,
+            "name": "Vampiric Burst",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1690,
+            "wins": 1006,
+            "win_rate": 0.5953,
+            "wilson_lb": 0.5717,
+            "score": 0.0284,
+            "wr_delta_pp": 5.2,
+            "avg_buy_time_s": 1804.7,
+            "phase": "late",
+            "avg_sell_time_s": 2053.0,
+            "is_active": true,
+            "cooldown_s": 30.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Sustain",
+            "lineage_chain": [
+              {
+                "item_id": 499683006,
+                "name": "Bullet Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/bullet_lifesteal.png",
+                "matches": 3923,
+                "avg_buy_time_min": 14.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2480592370,
+            "name": "Ricochet",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4247,
+            "wins": 2477,
+            "win_rate": 0.5832,
+            "wilson_lb": 0.5683,
+            "score": 0.0251,
+            "wr_delta_pp": 4.0,
+            "avg_buy_time_s": 1495.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2025.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Core"
+          },
+          {
+            "item_id": 2971868509,
+            "name": "Bullet Resist Shredder",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4089,
+            "wins": 2308,
+            "win_rate": 0.5644,
+            "wilson_lb": 0.5492,
+            "score": 0.0059,
+            "wr_delta_pp": 2.12,
+            "avg_buy_time_s": 1023.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2252.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.25
+          },
+          {
+            "item_id": 710436191,
+            "name": "Capacitor",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2669,
+            "wins": 1513,
+            "win_rate": 0.5669,
+            "wilson_lb": 0.548,
+            "score": 0.0047,
+            "wr_delta_pp": 2.36,
+            "avg_buy_time_s": 1596.0,
+            "phase": "late",
+            "avg_sell_time_s": 2102.0,
+            "is_active": true,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Slow enemies heavily with the active, then finish them with your ult. Excellent for 1v1s and strong late game, adding Spirit Damage vs. Metal Skin users.",
+            "lineage_chain": [
+              {
+                "item_id": 811521119,
+                "name": "Tesla Bullets",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/tesla_bullets.png",
+                "matches": 2740,
+                "avg_buy_time_min": 20.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3585132399,
+            "name": "Fortitude",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4185,
+            "wins": 2343,
+            "win_rate": 0.5599,
+            "wilson_lb": 0.5448,
+            "score": 0.0015,
+            "wr_delta_pp": 1.66,
+            "avg_buy_time_s": 971.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2487.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "You can upgrade from Extra Health to Fortitude .OR. can skip this and get Spirit Resilience (if Spirit stacked opponents)",
+            "lineage_chain": [
+              {
+                "item_id": 3633614685,
+                "name": "Extra Health",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/extra_health.png",
+                "matches": 4414,
+                "avg_buy_time_min": 7.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1292979587,
+            "name": "Surge of Power",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4543,
+            "wins": 2539,
+            "win_rate": 0.5589,
+            "wilson_lb": 0.5444,
+            "score": 0.0011,
+            "wr_delta_pp": 1.56,
+            "avg_buy_time_s": 1051.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2476.4,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 94%\nWR: +0%",
+            "imbue_target_id": 2948410412,
+            "imbue_target_share": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 5015,
+                "avg_buy_time_min": 3.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2739107182,
+            "name": "Burst Fire",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5425,
+            "wins": 3015,
+            "win_rate": 0.5558,
+            "wilson_lb": 0.5425,
+            "score": -0.0008,
+            "wr_delta_pp": 1.25,
+            "avg_buy_time_s": 1194.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2301.4,
+            "is_active": false,
+            "cooldown_s": 9.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 88%\nWR: +2%",
+            "lineage_chain": [
+              {
+                "item_id": 668299740,
+                "name": "Rapid Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/rapid_rounds.png",
+                "matches": 5815,
+                "avg_buy_time_min": 3.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 381961617,
+            "name": "Active Reload",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4919,
+            "wins": 2693,
+            "win_rate": 0.5475,
+            "wilson_lb": 0.5335,
+            "score": -0.0098,
+            "wr_delta_pp": 0.42,
+            "avg_buy_time_s": 480.1,
+            "phase": "early",
+            "avg_sell_time_s": 2246.9,
+            "is_active": false,
+            "cooldown_s": 12.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Swap this to a Tier 4 / Merc Mag / Other Item, in the Late Game"
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 1292979587,
+            "name": "Surge of Power",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4543,
+            "wins": 2539,
+            "win_rate": 0.5589,
+            "wilson_lb": 0.5444,
+            "score": 0.0011,
+            "wr_delta_pp": 1.56,
+            "avg_buy_time_s": 1051.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2476.4,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": "imbue_active",
+            "build_freq_weight": 24.4,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 94%\nWR: +0%",
+            "imbue_target_id": 2948410412,
+            "imbue_target_share": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 5015,
+                "avg_buy_time_min": 3.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1357,
+            "wins": 726,
+            "win_rate": 0.535,
+            "wilson_lb": 0.5084,
+            "score": -0.0349,
+            "wr_delta_pp": -0.83,
+            "avg_buy_time_s": 1702.4,
+            "phase": "late",
+            "avg_sell_time_s": 2231.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 24.4,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "An important Item from Mid Game onward (Flexible Timing of Purchase). Can skip Fortitude & get this item."
+          },
+          {
+            "item_id": 381961617,
+            "name": "Active Reload",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4919,
+            "wins": 2693,
+            "win_rate": 0.5475,
+            "wilson_lb": 0.5335,
+            "score": -0.0098,
+            "wr_delta_pp": 0.42,
+            "avg_buy_time_s": 480.1,
+            "phase": "early",
+            "avg_sell_time_s": 2246.9,
+            "is_active": false,
+            "cooldown_s": 12.0,
+            "imbue": null,
+            "build_freq_weight": 24.4,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Swap this to a Tier 4 / Merc Mag / Other Item, in the Late Game"
+          },
+          {
+            "item_id": 1813726886,
+            "name": "Slowing Hex",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2063,
+            "wins": 1110,
+            "win_rate": 0.5381,
+            "wilson_lb": 0.5165,
+            "score": -0.0268,
+            "wr_delta_pp": -0.52,
+            "avg_buy_time_s": 970.5,
+            "phase": "mid",
+            "avg_sell_time_s": 1963.6,
+            "is_active": true,
+            "cooldown_s": 29.0,
+            "imbue": null,
+            "build_freq_weight": 24.4,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Your staple item to cripple Movement Heroes. You can sell this in the ultra late game to accomodate Tier 4 / Other Items."
+          },
+          {
+            "item_id": 2739107182,
+            "name": "Burst Fire",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5425,
+            "wins": 3015,
+            "win_rate": 0.5558,
+            "wilson_lb": 0.5425,
+            "score": -0.0008,
+            "wr_delta_pp": 1.25,
+            "avg_buy_time_s": 1194.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2301.4,
+            "is_active": false,
+            "cooldown_s": 9.0,
+            "imbue": null,
+            "build_freq_weight": 24.4,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 88%\nWR: +2%",
+            "lineage_chain": [
+              {
+                "item_id": 668299740,
+                "name": "Rapid Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/rapid_rounds.png",
+                "matches": 5815,
+                "avg_buy_time_min": 3.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3357231760,
+            "name": "Unstoppable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 825,
+            "wins": 497,
+            "win_rate": 0.6024,
+            "wilson_lb": 0.5686,
+            "score": 0.0253,
+            "wr_delta_pp": 5.91,
+            "avg_buy_time_s": 2051.7,
+            "phase": "late",
+            "avg_sell_time_s": 2020.4,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "build_freq_weight": 24.1,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "A crucial item in the Mid/Late game.",
+            "lineage_chain": [
+              {
+                "item_id": 1047818222,
+                "name": "Debuff Reducer",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                "matches": 616,
+                "avg_buy_time_min": 28.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2037039379,
+            "name": "Inhibitor",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 667,
+            "wins": 420,
+            "win_rate": 0.6297,
+            "wilson_lb": 0.5924,
+            "score": 0.0491,
+            "wr_delta_pp": 8.64,
+            "avg_buy_time_s": 2103.6,
+            "phase": "late",
+            "avg_sell_time_s": 2095.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 24.1,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "The Goated Anti-Damage & Anti-Heal item. Can replace with the Tier 3 Green you selected earlier / Any other earlier item"
+          },
+          {
+            "item_id": 3884003354,
+            "name": "Crippling Headshot",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1222,
+            "wins": 772,
+            "win_rate": 0.6318,
+            "wilson_lb": 0.6043,
+            "score": 0.061,
+            "wr_delta_pp": 8.85,
+            "avg_buy_time_s": 1916.9,
+            "phase": "late",
+            "avg_sell_time_s": 2029.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 24.1,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Best Shred/healcut item in all scenarios, buy when enemies have tons of resist. Silencer and inhib normally come first to help reduce dps from important threats.",
+            "lineage_chain": [
+              {
+                "item_id": 1770441818,
+                "name": "Weakening Headshot",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/weakening_headshot.png",
+                "matches": 1494,
+                "avg_buy_time_min": 19.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2447176615,
+            "name": "Enduring Speed",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2712,
+            "wins": 1472,
+            "win_rate": 0.5428,
+            "wilson_lb": 0.524,
+            "score": -0.0193,
+            "wr_delta_pp": -0.05,
+            "avg_buy_time_s": 1020.4,
+            "phase": "mid",
+            "avg_sell_time_s": 2022.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 24.1,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Always an excellent item",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 1734,
+                "avg_buy_time_min": 13.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 673001892,
+            "name": "Armor Piercer",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 963,
+            "wins": 590,
+            "win_rate": 0.6127,
+            "wilson_lb": 0.5815,
+            "score": 0.0382,
+            "wr_delta_pp": 6.94,
+            "avg_buy_time_s": 2128.2,
+            "phase": "late",
+            "avg_sell_time_s": 2174.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 24.1,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "If they have a lot of Plated armor",
+            "lineage_chain": [
+              {
+                "item_id": 3077079169,
+                "name": "High-Velocity Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                "matches": 562,
+                "avg_buy_time_min": 22.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1396247347,
+            "name": "Lucky Shot",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2179,
+            "wins": 1389,
+            "win_rate": 0.6374,
+            "wilson_lb": 0.617,
+            "score": 0.0738,
+            "wr_delta_pp": 9.42,
+            "avg_buy_time_s": 1825.6,
+            "phase": "late",
+            "avg_sell_time_s": 1890.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 24.1,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5
+          },
+          {
+            "item_id": 1055679805,
+            "name": "Vampiric Burst",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1690,
+            "wins": 1006,
+            "win_rate": 0.5953,
+            "wilson_lb": 0.5717,
+            "score": 0.0284,
+            "wr_delta_pp": 5.2,
+            "avg_buy_time_s": 1804.7,
+            "phase": "late",
+            "avg_sell_time_s": 2053.0,
+            "is_active": true,
+            "cooldown_s": 30.0,
+            "imbue": null,
+            "build_freq_weight": 24.1,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Sustain",
+            "lineage_chain": [
+              {
+                "item_id": 499683006,
+                "name": "Bullet Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/bullet_lifesteal.png",
+                "matches": 3923,
+                "avg_buy_time_min": 14.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 211035,
+            "name": "Parzelion's Haze Build",
+            "win_rate": 0.5413,
+            "matches": 521
+          },
+          {
+            "build_id": 262104,
+            "name": "SN|P3R : Dance of Death",
+            "win_rate": 0.5603,
+            "matches": 398
+          },
+          {
+            "build_id": 722327,
+            "name": "HAZE - THE DEMON BUILD - deadlocked.gg",
+            "win_rate": 0.4935,
+            "matches": 306
+          },
+          {
+            "build_id": 317831,
+            "name": "Haze - Hybrid-Initiator [57% WR] [tracklock.gg]",
+            "win_rate": 0.5248,
+            "matches": 202
+          }
+        ]
+      },
+      "joint_archetypes": [
+        {
+          "archetype_id": 1,
+          "fingerprint_ability_ids": [
+            731943444,
+            1080948381,
+            2414191464
+          ],
+          "fingerprint_ability_names": [
+            "Bullet Dance",
+            "Fixation",
+            "Smoke Bomb"
+          ],
+          "n_builds": 2,
+          "total_matches": 827,
+          "total_wins": 433,
+          "mean_win_rate": 0.5236,
+          "win_rate_lift_pp": -1.97,
+          "consensus_ladder_ids": [
+            1080948381,
+            2948410412,
+            2414191464,
+            731943444,
+            1080948381,
+            2948410412
+          ],
+          "consensus_ladder_names": [
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Bullet Dance",
+            "Fixation",
+            "Sleep Dagger"
+          ],
+          "modal_full_ladder_ids": [
+            1080948381,
+            2948410412,
+            2414191464,
+            731943444,
+            1080948381,
+            2948410412,
+            2948410412,
+            731943444,
+            731943444,
+            731943444,
+            1080948381,
+            1080948381,
+            2414191464,
+            2414191464,
+            2414191464,
+            2948410412
+          ],
+          "modal_full_ladder_names": [
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Bullet Dance",
+            "Fixation",
+            "Sleep Dagger",
+            "Sleep Dagger",
+            "Bullet Dance",
+            "Bullet Dance",
+            "Bullet Dance",
+            "Fixation",
+            "Fixation",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Sleep Dagger"
+          ],
+          "items": [
+            {
+              "item_id": 2356412290,
+              "name": "Titanic Magazine",
+              "category": "weapon",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 2630,
+              "wins": 1441,
+              "win_rate": 0.5479,
+              "wilson_lb": 0.5288,
+              "score": -0.0145,
+              "wr_delta_pp": 0.46,
+              "avg_buy_time_s": 633.2,
+              "phase": "early",
+              "avg_sell_time_s": 2377.5,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "situational",
+              "pick_rate_tag": "situational",
+              "pick_rate": 0.25,
+              "lineage_chain": [
+                {
+                  "item_id": 1548066885,
+                  "name": "Extended Magazine",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/basic_magazine.png",
+                  "matches": 2366,
+                  "avg_buy_time_min": 4.6,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 1292979587,
+              "name": "Surge of Power",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 4543,
+              "wins": 2539,
+              "win_rate": 0.5589,
+              "wilson_lb": 0.5444,
+              "score": 0.0011,
+              "wr_delta_pp": 1.56,
+              "avg_buy_time_s": 1051.6,
+              "phase": "mid",
+              "avg_sell_time_s": 2476.4,
+              "is_active": false,
+              "cooldown_s": 14.0,
+              "imbue": "imbue_active",
+              "joint_freq_weight": 9.4,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Pick Rate: 94%\nWR: +0%",
+              "imbue_target_id": 2948410412,
+              "imbue_target_share": 1.0,
+              "lineage_chain": [
+                {
+                  "item_id": 968099481,
+                  "name": "Extra Spirit",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                  "matches": 5015,
+                  "avg_buy_time_min": 3.5,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 2829638276,
+              "name": "Extra Regen",
+              "category": "vitality",
+              "tier": 1,
+              "cost": 800,
+              "matches": 939,
+              "wins": 491,
+              "win_rate": 0.5229,
+              "wilson_lb": 0.4909,
+              "score": -0.0524,
+              "wr_delta_pp": -2.04,
+              "avg_buy_time_s": 345.4,
+              "phase": "early",
+              "avg_sell_time_s": 1698.0,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "trap_popular",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.75,
+              "annotation": "Pick Rate: 39%\nWR: -2%"
+            },
+            {
+              "item_id": 2163598980,
+              "name": "Spirit Resilience",
+              "category": "vitality",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 1357,
+              "wins": 726,
+              "win_rate": 0.535,
+              "wilson_lb": 0.5084,
+              "score": -0.0349,
+              "wr_delta_pp": -0.83,
+              "avg_buy_time_s": 1702.4,
+              "phase": "late",
+              "avg_sell_time_s": 2231.2,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "An important Item from Mid Game onward (Flexible Timing of Purchase). Can skip Fortitude & get this item."
+            },
+            {
+              "item_id": 3357231760,
+              "name": "Unstoppable",
+              "category": "vitality",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 825,
+              "wins": 497,
+              "win_rate": 0.6024,
+              "wilson_lb": 0.5686,
+              "score": 0.0253,
+              "wr_delta_pp": 5.91,
+              "avg_buy_time_s": 2051.7,
+              "phase": "late",
+              "avg_sell_time_s": 2020.4,
+              "is_active": true,
+              "cooldown_s": 60.0,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.75,
+              "annotation": "A crucial item in the Mid/Late game.",
+              "lineage_chain": [
+                {
+                  "item_id": 1047818222,
+                  "name": "Debuff Reducer",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                  "matches": 616,
+                  "avg_buy_time_min": 28.7,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 381961617,
+              "name": "Active Reload",
+              "category": "weapon",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 4919,
+              "wins": 2693,
+              "win_rate": 0.5475,
+              "wilson_lb": 0.5335,
+              "score": -0.0098,
+              "wr_delta_pp": 0.42,
+              "avg_buy_time_s": 480.1,
+              "phase": "early",
+              "avg_sell_time_s": 2246.9,
+              "is_active": false,
+              "cooldown_s": 12.0,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Swap this to a Tier 4 / Merc Mag / Other Item, in the Late Game"
+            },
+            {
+              "item_id": 2037039379,
+              "name": "Inhibitor",
+              "category": "vitality",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 667,
+              "wins": 420,
+              "win_rate": 0.6297,
+              "wilson_lb": 0.5924,
+              "score": 0.0491,
+              "wr_delta_pp": 8.64,
+              "avg_buy_time_s": 2103.6,
+              "phase": "late",
+              "avg_sell_time_s": 2095.1,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.75,
+              "annotation": "The Goated Anti-Damage & Anti-Heal item. Can replace with the Tier 3 Green you selected earlier / Any other earlier item"
+            },
+            {
+              "item_id": 3884003354,
+              "name": "Crippling Headshot",
+              "category": "weapon",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 1222,
+              "wins": 772,
+              "win_rate": 0.6318,
+              "wilson_lb": 0.6043,
+              "score": 0.061,
+              "wr_delta_pp": 8.85,
+              "avg_buy_time_s": 1916.9,
+              "phase": "late",
+              "avg_sell_time_s": 2029.1,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.75,
+              "annotation": "Best Shred/healcut item in all scenarios, buy when enemies have tons of resist. Silencer and inhib normally come first to help reduce dps from important threats.",
+              "lineage_chain": [
+                {
+                  "item_id": 1770441818,
+                  "name": "Weakening Headshot",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/weakening_headshot.png",
+                  "matches": 1494,
+                  "avg_buy_time_min": 19.3,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 1813726886,
+              "name": "Slowing Hex",
+              "category": "spirit",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 2063,
+              "wins": 1110,
+              "win_rate": 0.5381,
+              "wilson_lb": 0.5165,
+              "score": -0.0268,
+              "wr_delta_pp": -0.52,
+              "avg_buy_time_s": 970.5,
+              "phase": "mid",
+              "avg_sell_time_s": 1963.6,
+              "is_active": true,
+              "cooldown_s": 29.0,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Your staple item to cripple Movement Heroes. You can sell this in the ultra late game to accomodate Tier 4 / Other Items."
+            },
+            {
+              "item_id": 2447176615,
+              "name": "Enduring Speed",
+              "category": "vitality",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 2712,
+              "wins": 1472,
+              "win_rate": 0.5428,
+              "wilson_lb": 0.524,
+              "score": -0.0193,
+              "wr_delta_pp": -0.05,
+              "avg_buy_time_s": 1020.4,
+              "phase": "mid",
+              "avg_sell_time_s": 2022.9,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.75,
+              "annotation": "Always an excellent item",
+              "lineage_chain": [
+                {
+                  "item_id": 3399065363,
+                  "name": "Sprint Boots",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                  "matches": 1734,
+                  "avg_buy_time_min": 13.3,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 673001892,
+              "name": "Armor Piercer",
+              "category": "weapon",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 963,
+              "wins": 590,
+              "win_rate": 0.6127,
+              "wilson_lb": 0.5815,
+              "score": 0.0382,
+              "wr_delta_pp": 6.94,
+              "avg_buy_time_s": 2128.2,
+              "phase": "late",
+              "avg_sell_time_s": 2174.0,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.75,
+              "annotation": "If they have a lot of Plated armor",
+              "lineage_chain": [
+                {
+                  "item_id": 3077079169,
+                  "name": "High-Velocity Rounds",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                  "matches": 562,
+                  "avg_buy_time_min": 22.6,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 1396247347,
+              "name": "Lucky Shot",
+              "category": "weapon",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 2179,
+              "wins": 1389,
+              "win_rate": 0.6374,
+              "wilson_lb": 0.617,
+              "score": 0.0738,
+              "wr_delta_pp": 9.42,
+              "avg_buy_time_s": 1825.6,
+              "phase": "late",
+              "avg_sell_time_s": 1890.5,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 9.4,
+              "tag": "core_proven",
+              "pick_rate_tag": "flex",
+              "pick_rate": 0.5
+            }
+          ],
+          "source_builds": [
+            {
+              "build_id": 211035,
+              "name": "Parzelion's Haze Build",
+              "win_rate": 0.5413,
+              "matches": 521
+            },
+            {
+              "build_id": 722327,
+              "name": "HAZE - THE DEMON BUILD - deadlocked.gg",
+              "win_rate": 0.4935,
+              "matches": 306
+            }
+          ]
+        }
+      ],
+      "item_metadata": {
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 39%\nWR: -2%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4104549924": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Do not sell this, unless really necessary / ultra late game. This is Haze's staple item along with Burst Fire for Fire Rate.",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "381961617": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Swap this to a Tier 4 / Merc Mag / Other Item, in the Late Game",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1770441818": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1292979587": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Pick Rate: 94%\nWR: +0%",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": 2948410412,
+          "imbue_target_share": 1.0
+        },
+        "1813726886": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Your staple item to cripple Movement Heroes. You can sell this in the ultra late game to accomodate Tier 4 / Other Items.",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "499683006": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Sustain",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1409190604": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3399065363": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 37%\nWR: +0%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "112198670": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Strong against burst heavy spirit heroes can look to buy 2nd/3rd in lane for survivablity if needed.",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Can be bought during lane. Strong against CC heavy heroes that can proc Reactive, Abrams, Bebop, Paradox, Holliday, Wraith. Stronger purchase when you're worried about being stunned.",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2739107182": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Pick Rate: 88%\nWR: +2%",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2447176615": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Always an excellent item",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": 731943444,
+          "imbue_target_share": 1.0
+        },
+        "811521119": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "If you think you'll buy Capacitor",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "710436191": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Slow enemies heavily with the active, then finish them with your ult. Excellent for 1v1s and strong late game, adding Spirit Damage vs. Metal Skin users.",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1113837674": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Always good",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2480592370": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Core",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2010028405": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Strong laning item against heroes that are easy to poke and create small hp lead between each wave. Look to use off CD. Bad against heroes with good sustain, Abrams, Calico etc.",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Buy against gun heavy team, OP ITEM",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2108215830": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Most slept on item. Hard to slot when you want more actives. If you buy get it shortly after Burst Fire. If you want more fire rate and resist for your team never a bad item to slot.",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2463960640": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Best against heavy weapon damage, never a bad buy.",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3884003354": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Best Shred/healcut item in all scenarios, buy when enemies have tons of resist. Silencer and inhib normally come first to help reduce dps from important threats.",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2037039379": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "The Goated Anti-Damage & Anti-Heal item. Can replace with the Tier 3 Green you selected earlier / Any other earlier item",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3696726732": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Can skip for Ricochet, if Rico is your preference",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "An important Item from Mid Game onward (Flexible Timing of Purchase). Can skip Fortitude & get this item.",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "A crucial item in the Mid/Late game.",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Vs massive spirit damage",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Really good for looking for picks with ult if you want easy kills for isolated targets. Good when people start stacking metal skins, doesn't effect fixation damage.",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2717651715": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Provides outstanding value : Increase in Wake Up delays  to 1sec with SO & Boundless , +1s Slowing Hex, +2s Active Reload, +.7s Silencer, +1.3s Burst Fire, +4s Smoke Bomb Duration",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "An excellent tool if the enemy tries to run away from your Bullet Dance",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1371725689": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1282141666": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Can get as a late game item for Haze, can be paired with Healing Tempo for additional Fire Rate",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "673001892": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "If they have a lot of Plated armor",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3791587546": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1055679805": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Sustain",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "339443430": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1396247347": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "393974127": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Great item for persistently slowing enemies down & easily secure your kill via Bullet Dance. If you want to silence movement based items / abilities, then use \"Slowing Hex\".",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2064029594": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 25%\nWR: -2%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3862866912": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3633614685": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Strong early Haze item vs high-HP tanks",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2971868509": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2356412290": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1710079648": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "OPOPOP",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "968099481": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Increases your Ammo & Dagger Damage. For Haze, Bullets count increase with Spirit Investment. Sell this as 1st item for slot management (OR) Can upgrade to Surge of Power if needed",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Insane value for a 1600 item : Provides +18% Spirit Resistance, 5% Reduction of Cooldowns, +15 Extra Spirit Power for Dagger & Provides Extra Ammo. Can upgrade to Spirit Resilience in the late game",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "865958998": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 25%\nWR: +0%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3585132399": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "You can upgrade from Extra Health to Fortitude .OR. can skip this and get Spirit Resilience (if Spirit stacked opponents)",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Excellent consistent Fire Rate once activated, Elevates your Spirit Power by 40 & makes your dagger even more powerful with Boundless.",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "A critical component to massively boost your Dagger Damage, Ammo & more importantly increases Wake up Delay to 1 sec. (Besides increasing your ULT Duration & other advantages with the Spirit Pump)",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3919289022": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Can Skip & get Lucky Shot / Inhibitor / Unstop *IF* enemies aren\u2019t stacking Metal Skin. With Metal Skin being common, this is a strong late-game pick, providing Spirit Damage to counter them.",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": 2948410412,
+          "imbue_target_share": 1.0
+        },
+        "3140772621": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "630839635": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 61%\nWR: +3%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": 2948410412,
+          "imbue_target_share": 1.0
+        },
+        "3731635960": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "If they've actives/dots",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "vs casters\nPick Rate: 8%\nWR: -3%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3977876567": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3403085434": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2142980412": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 5%\nWR: +8%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1250307611": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1427630806": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "To be paired with Siphon Bullets. DO *NOT* buy this as an exclusive item, it will not trigger & the item will be a waste.",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "668299740": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 81%\nWR: +1%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4204808176": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "If you need it against Abrams/Billy",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3077079169": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 24%\nWR: -3%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2951612397": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 26%\nWR: +3%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": 731943444,
+          "imbue_target_share": 0.5
+        },
+        "395867183": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 30%\nWR: +1%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2820116164": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "If you see you get shredded while ulting",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "84321454": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Pick Rate: 32%\nWR: +2%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": 2948410412,
+          "imbue_target_share": 1.0
+        },
+        "7409189": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Pick Rate: 56%\nWR: +1%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "876563814": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Pick Rate: 35%\nWR: +9%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "619484391": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "vs casters\nPick Rate: 6%\nWR: -1%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "vs tanks\nPick Rate: 6%\nWR: +6%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 15,
+      "total_matches": 2546,
+      "ability_priority": [
+        {
+          "ability_id": 1080948381,
+          "name": "Fixation",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2948410412,
+          "name": "Sleep Dagger",
+          "avg_ap_all_players": 3.98,
+          "avg_ap_winners": 3.98,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2414191464,
+          "name": "Smoke Bomb",
+          "avg_ap_all_players": 3.96,
+          "avg_ap_winners": 3.96,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 731943444,
+          "name": "Bullet Dance",
+          "avg_ap_all_players": 3.4,
+          "avg_ap_winners": 3.5,
+          "winner_premium_ap": 0.1
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            1080948381,
+            1080948381,
+            2948410412,
+            2414191464,
+            1080948381,
+            2948410412,
+            731943444,
+            2948410412,
+            2948410412,
+            2414191464,
+            2414191464,
+            2414191464,
+            1080948381,
+            731943444,
+            731943444,
+            731943444
+          ],
+          "sequence_names": [
+            "Fixation",
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Fixation",
+            "Sleep Dagger",
+            "Bullet Dance",
+            "Sleep Dagger",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Fixation",
+            "Bullet Dance",
+            "Bullet Dance",
+            "Bullet Dance"
+          ],
+          "wins": 204,
+          "losses": 65,
+          "matches": 269,
+          "players": 249,
+          "win_rate": 0.7584
+        },
+        {
+          "sequence_ids": [
+            1080948381,
+            1080948381,
+            2948410412,
+            2414191464,
+            1080948381,
+            2948410412,
+            731943444,
+            731943444,
+            1080948381,
+            2414191464,
+            2948410412,
+            2948410412,
+            2414191464,
+            2414191464,
+            731943444,
+            731943444
+          ],
+          "sequence_names": [
+            "Fixation",
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Fixation",
+            "Sleep Dagger",
+            "Bullet Dance",
+            "Bullet Dance",
+            "Fixation",
+            "Smoke Bomb",
+            "Sleep Dagger",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Bullet Dance",
+            "Bullet Dance"
+          ],
+          "wins": 153,
+          "losses": 62,
+          "matches": 215,
+          "players": 205,
+          "win_rate": 0.7116
+        },
+        {
+          "sequence_ids": [
+            1080948381,
+            1080948381,
+            2948410412,
+            2948410412,
+            2414191464,
+            2948410412,
+            731943444,
+            1080948381,
+            2948410412,
+            2414191464,
+            2414191464,
+            731943444,
+            2414191464,
+            1080948381,
+            731943444,
+            731943444
+          ],
+          "sequence_names": [
+            "Fixation",
+            "Fixation",
+            "Sleep Dagger",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Sleep Dagger",
+            "Bullet Dance",
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Bullet Dance",
+            "Smoke Bomb",
+            "Fixation",
+            "Bullet Dance",
+            "Bullet Dance"
+          ],
+          "wins": 185,
+          "losses": 93,
+          "matches": 278,
+          "players": 266,
+          "win_rate": 0.6655
+        },
+        {
+          "sequence_ids": [
+            1080948381,
+            1080948381,
+            2948410412,
+            2948410412,
+            2414191464,
+            2948410412,
+            731943444,
+            1080948381,
+            2948410412,
+            2414191464,
+            2414191464,
+            731943444,
+            2414191464,
+            1080948381,
+            731943444
+          ],
+          "sequence_names": [
+            "Fixation",
+            "Fixation",
+            "Sleep Dagger",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Sleep Dagger",
+            "Bullet Dance",
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Bullet Dance",
+            "Smoke Bomb",
+            "Fixation",
+            "Bullet Dance"
+          ],
+          "wins": 236,
+          "losses": 177,
+          "matches": 413,
+          "players": 376,
+          "win_rate": 0.5714
+        },
+        {
+          "sequence_ids": [
+            1080948381,
+            1080948381,
+            2948410412,
+            2414191464,
+            1080948381,
+            2948410412,
+            731943444,
+            2948410412,
+            2948410412,
+            2414191464,
+            2414191464,
+            2414191464,
+            1080948381,
+            731943444,
+            731943444
+          ],
+          "sequence_names": [
+            "Fixation",
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Fixation",
+            "Sleep Dagger",
+            "Bullet Dance",
+            "Sleep Dagger",
+            "Sleep Dagger",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Smoke Bomb",
+            "Fixation",
+            "Bullet Dance",
+            "Bullet Dance"
+          ],
+          "wins": 189,
+          "losses": 142,
+          "matches": 331,
+          "players": 307,
+          "win_rate": 0.571
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Fixation",
+            "Fixation",
+            "Sleep Dagger",
+            "Smoke Bomb"
+          ],
+          "wins": 1096,
+          "matches": 1788,
+          "win_rate": 0.613
+        },
+        {
+          "sequence_names": [
+            "Fixation",
+            "Fixation",
+            "Sleep Dagger",
+            "Sleep Dagger"
+          ],
+          "wins": 437,
+          "matches": 758,
+          "win_rate": 0.5765
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 1,
+      "total_matches": 26,
+      "ability_priority": [
+        {
+          "ability_id": 2948410412,
+          "name": "Sleep Dagger",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2414191464,
+          "name": "Smoke Bomb",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1080948381,
+          "name": "Fixation",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 731943444,
+          "name": "Bullet Dance",
+          "avg_ap_all_players": 3.0,
+          "avg_ap_winners": 3.0,
+          "winner_premium_ap": 0.0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 2948410412,
+          "name": "Sleep Dagger",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2414191464,
+          "name": "Smoke Bomb",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1080948381,
+          "name": "Fixation",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 731943444,
+          "name": "Bullet Dance",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 2948410412,
+          "name": "Sleep Dagger",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2414191464,
+          "name": "Smoke Bomb",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1080948381,
+          "name": "Fixation",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 731943444,
+          "name": "Bullet Dance",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

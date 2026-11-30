@@ -1,0 +1,2329 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 81,
+    "name": "Celeste",
+    "abilities": [
+      {
+        "id": 3443575800,
+        "name": "Light Eater"
+      },
+      {
+        "id": 1950738949,
+        "name": "Dazzling Trick"
+      },
+      {
+        "id": 1011349580,
+        "name": "Radiant Daggers"
+      },
+      {
+        "id": 2590796390,
+        "name": "Shining Wonder"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4866,
+      "matches": 5766,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.5278,
+      "matches": 72,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.5417,
+      "matches": 24,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.6667,
+      "matches": 6,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 3524,
+    "mean": {
+      "weapon": 1.85,
+      "vitality": 4.59,
+      "spirit": 5.57
+    },
+    "bounds": {
+      "weapon": [
+        0,
+        4
+      ],
+      "vitality": [
+        3,
+        7
+      ],
+      "spirit": [
+        4,
+        8
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Light Eater",
+        "Dazzling Trick",
+        "Radiant Daggers",
+        "Shining Wonder"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 22,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 2221211450,
+            "name": "Spellslinger",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1652,
+            "wins": 896,
+            "win_rate": 0.5424,
+            "wilson_lb": 0.5183,
+            "score": 0.0316,
+            "wr_delta_pp": 5.57,
+            "avg_buy_time_s": 1743.7,
+            "phase": "late",
+            "avg_sell_time_s": 2016.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "you should have one walker around here"
+          },
+          {
+            "item_id": 3028234315,
+            "name": "Witchmail",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1663,
+            "wins": 887,
+            "win_rate": 0.5334,
+            "wilson_lb": 0.5093,
+            "score": 0.0227,
+            "wr_delta_pp": 4.67,
+            "avg_buy_time_s": 1730.9,
+            "phase": "late",
+            "avg_sell_time_s": 1848.0,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "vs decays / shiv / infernus / magic damage"
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 535,
+            "wins": 294,
+            "win_rate": 0.5495,
+            "wilson_lb": 0.5072,
+            "score": 0.0205,
+            "wr_delta_pp": 6.29,
+            "avg_buy_time_s": 2107.6,
+            "phase": "late",
+            "avg_sell_time_s": 2446.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.25
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1417,
+            "wins": 728,
+            "win_rate": 0.5138,
+            "wilson_lb": 0.4877,
+            "score": 0.0011,
+            "wr_delta_pp": 2.71,
+            "avg_buy_time_s": 1954.0,
+            "phase": "late",
+            "avg_sell_time_s": 2115.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "your best damage",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 1157,
+                "avg_buy_time_min": 14.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 1453,
+                "avg_buy_time_min": 18.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1960,
+            "wins": 995,
+            "win_rate": 0.5077,
+            "wilson_lb": 0.4855,
+            "score": -0.0011,
+            "wr_delta_pp": 2.1,
+            "avg_buy_time_s": 1907.0,
+            "phase": "late",
+            "avg_sell_time_s": 1915.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "buy boundless before",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1728,
+                "avg_buy_time_min": 24.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 865846625,
+            "name": "Leech",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1127,
+            "wins": 580,
+            "win_rate": 0.5146,
+            "wilson_lb": 0.4855,
+            "score": -0.0012,
+            "wr_delta_pp": 2.8,
+            "avg_buy_time_s": 1879.7,
+            "phase": "late",
+            "avg_sell_time_s": 2010.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Pick Rate: 14%\nWR: +6%",
+            "lineage_chain": [
+              {
+                "item_id": 499683006,
+                "name": "Bullet Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/bullet_lifesteal.png",
+                "matches": 329,
+                "avg_buy_time_min": 28.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 3284,
+                "avg_buy_time_min": 19.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3466,
+            "wins": 1736,
+            "win_rate": 0.5009,
+            "wilson_lb": 0.4842,
+            "score": -0.0024,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 859.3,
+            "phase": "mid",
+            "avg_sell_time_s": 2404.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "vs healers\nPick Rate: 55%\nWR: -1%"
+          },
+          {
+            "item_id": 1672893796,
+            "name": "Grit",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 2603,
+            "wins": 1309,
+            "win_rate": 0.5029,
+            "wilson_lb": 0.4837,
+            "score": -0.003,
+            "wr_delta_pp": 1.62,
+            "avg_buy_time_s": 496.4,
+            "phase": "early",
+            "avg_sell_time_s": 677.0,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Pick Rate: 25%\nWR: +2%"
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3687,
+            "wins": 1820,
+            "win_rate": 0.4936,
+            "wilson_lb": 0.4775,
+            "score": -0.0091,
+            "wr_delta_pp": 0.7,
+            "avg_buy_time_s": 965.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2613.1,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 49%\nWR: +3%"
+          },
+          {
+            "item_id": 1998374645,
+            "name": "Mystic Burst",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 3124,
+            "wins": 1543,
+            "win_rate": 0.4939,
+            "wilson_lb": 0.4764,
+            "score": -0.0102,
+            "wr_delta_pp": 0.73,
+            "avg_buy_time_s": 454.0,
+            "phase": "early",
+            "avg_sell_time_s": 1429.8,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "situational",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.25
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4241,
+            "wins": 2080,
+            "win_rate": 0.4905,
+            "wilson_lb": 0.4754,
+            "score": -0.0112,
+            "wr_delta_pp": 0.38,
+            "avg_buy_time_s": 1257.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2057.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if you bought charge or regeneration sell them and buy expansion",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 4194,
+                "avg_buy_time_min": 8.0,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1011349580,
+                "imbue_target_share": 0.889
+              }
+            ]
+          },
+          {
+            "item_id": 2064029594,
+            "name": "Opening Rounds",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4059,
+            "wins": 1990,
+            "win_rate": 0.4903,
+            "wilson_lb": 0.4749,
+            "score": -0.0117,
+            "wr_delta_pp": 0.36,
+            "avg_buy_time_s": 617.4,
+            "phase": "early",
+            "avg_sell_time_s": 2381.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 77%\nWR: -2%",
+            "lineage_chain": [
+              {
+                "item_id": 3077079169,
+                "name": "High-Velocity Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                "matches": 4368,
+                "avg_buy_time_min": 3.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 2221211450,
+            "name": "Spellslinger",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1652,
+            "wins": 896,
+            "win_rate": 0.5424,
+            "wilson_lb": 0.5183,
+            "score": 0.0316,
+            "wr_delta_pp": 5.57,
+            "avg_buy_time_s": 1743.7,
+            "phase": "late",
+            "avg_sell_time_s": 2016.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "you should have one walker around here"
+          },
+          {
+            "item_id": 3028234315,
+            "name": "Witchmail",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1663,
+            "wins": 887,
+            "win_rate": 0.5334,
+            "wilson_lb": 0.5093,
+            "score": 0.0227,
+            "wr_delta_pp": 4.67,
+            "avg_buy_time_s": 1730.9,
+            "phase": "late",
+            "avg_sell_time_s": 1848.0,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "vs decays / shiv / infernus / magic damage"
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1417,
+            "wins": 728,
+            "win_rate": 0.5138,
+            "wilson_lb": 0.4877,
+            "score": 0.0011,
+            "wr_delta_pp": 2.71,
+            "avg_buy_time_s": 1954.0,
+            "phase": "late",
+            "avg_sell_time_s": 2115.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "your best damage",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 1157,
+                "avg_buy_time_min": 14.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 1453,
+                "avg_buy_time_min": 18.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1960,
+            "wins": 995,
+            "win_rate": 0.5077,
+            "wilson_lb": 0.4855,
+            "score": -0.0011,
+            "wr_delta_pp": 2.1,
+            "avg_buy_time_s": 1907.0,
+            "phase": "late",
+            "avg_sell_time_s": 1915.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "buy boundless before",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1728,
+                "avg_buy_time_min": 24.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 865846625,
+            "name": "Leech",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1127,
+            "wins": 580,
+            "win_rate": 0.5146,
+            "wilson_lb": 0.4855,
+            "score": -0.0012,
+            "wr_delta_pp": 2.8,
+            "avg_buy_time_s": 1879.7,
+            "phase": "late",
+            "avg_sell_time_s": 2010.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Pick Rate: 14%\nWR: +6%",
+            "lineage_chain": [
+              {
+                "item_id": 499683006,
+                "name": "Bullet Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/bullet_lifesteal.png",
+                "matches": 329,
+                "avg_buy_time_min": 28.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 3284,
+                "avg_buy_time_min": 19.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3466,
+            "wins": 1736,
+            "win_rate": 0.5009,
+            "wilson_lb": 0.4842,
+            "score": -0.0024,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 859.3,
+            "phase": "mid",
+            "avg_sell_time_s": 2404.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "vs healers\nPick Rate: 55%\nWR: -1%"
+          },
+          {
+            "item_id": 1672893796,
+            "name": "Grit",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 2603,
+            "wins": 1309,
+            "win_rate": 0.5029,
+            "wilson_lb": 0.4837,
+            "score": -0.003,
+            "wr_delta_pp": 1.62,
+            "avg_buy_time_s": 496.4,
+            "phase": "early",
+            "avg_sell_time_s": 677.0,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Pick Rate: 25%\nWR: +2%"
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3687,
+            "wins": 1820,
+            "win_rate": 0.4936,
+            "wilson_lb": 0.4775,
+            "score": -0.0091,
+            "wr_delta_pp": 0.7,
+            "avg_buy_time_s": 965.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2613.1,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 49%\nWR: +3%"
+          },
+          {
+            "item_id": 1998374645,
+            "name": "Mystic Burst",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 3124,
+            "wins": 1543,
+            "win_rate": 0.4939,
+            "wilson_lb": 0.4764,
+            "score": -0.0102,
+            "wr_delta_pp": 0.73,
+            "avg_buy_time_s": 454.0,
+            "phase": "early",
+            "avg_sell_time_s": 1429.8,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "situational",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.25
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4241,
+            "wins": 2080,
+            "win_rate": 0.4905,
+            "wilson_lb": 0.4754,
+            "score": -0.0112,
+            "wr_delta_pp": 0.38,
+            "avg_buy_time_s": 1257.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2057.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if you bought charge or regeneration sell them and buy expansion",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 4194,
+                "avg_buy_time_min": 8.0,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1011349580,
+                "imbue_target_share": 0.889
+              }
+            ]
+          },
+          {
+            "item_id": 2064029594,
+            "name": "Opening Rounds",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4059,
+            "wins": 1990,
+            "win_rate": 0.4903,
+            "wilson_lb": 0.4749,
+            "score": -0.0117,
+            "wr_delta_pp": 0.36,
+            "avg_buy_time_s": 617.4,
+            "phase": "early",
+            "avg_sell_time_s": 2381.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 77%\nWR: -2%",
+            "lineage_chain": [
+              {
+                "item_id": 3077079169,
+                "name": "High-Velocity Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                "matches": 4368,
+                "avg_buy_time_min": 3.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2829638276,
+            "name": "Extra Regen",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 3822,
+            "wins": 1862,
+            "win_rate": 0.4872,
+            "wilson_lb": 0.4714,
+            "score": -0.0153,
+            "wr_delta_pp": 0.05,
+            "avg_buy_time_s": 168.3,
+            "phase": "early",
+            "avg_sell_time_s": 1760.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 81%\nWR: +1%"
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3466,
+            "wins": 1736,
+            "win_rate": 0.5009,
+            "wilson_lb": 0.4842,
+            "score": -0.0024,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 859.3,
+            "phase": "mid",
+            "avg_sell_time_s": 2404.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "vs healers\nPick Rate: 55%\nWR: -1%"
+          },
+          {
+            "item_id": 2829638276,
+            "name": "Extra Regen",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 3822,
+            "wins": 1862,
+            "win_rate": 0.4872,
+            "wilson_lb": 0.4714,
+            "score": -0.0153,
+            "wr_delta_pp": 0.05,
+            "avg_buy_time_s": 168.3,
+            "phase": "early",
+            "avg_sell_time_s": 1760.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 81%\nWR: +1%"
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1960,
+            "wins": 995,
+            "win_rate": 0.5077,
+            "wilson_lb": 0.4855,
+            "score": -0.0011,
+            "wr_delta_pp": 2.1,
+            "avg_buy_time_s": 1907.0,
+            "phase": "late",
+            "avg_sell_time_s": 1915.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "buy boundless before",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1728,
+                "avg_buy_time_min": 24.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4241,
+            "wins": 2080,
+            "win_rate": 0.4905,
+            "wilson_lb": 0.4754,
+            "score": -0.0112,
+            "wr_delta_pp": 0.38,
+            "avg_buy_time_s": 1257.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2057.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if you bought charge or regeneration sell them and buy expansion",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 4194,
+                "avg_buy_time_min": 8.0,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1011349580,
+                "imbue_target_share": 0.889
+              }
+            ]
+          },
+          {
+            "item_id": 2064029594,
+            "name": "Opening Rounds",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4059,
+            "wins": 1990,
+            "win_rate": 0.4903,
+            "wilson_lb": 0.4749,
+            "score": -0.0117,
+            "wr_delta_pp": 0.36,
+            "avg_buy_time_s": 617.4,
+            "phase": "early",
+            "avg_sell_time_s": 2381.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 77%\nWR: -2%",
+            "lineage_chain": [
+              {
+                "item_id": 3077079169,
+                "name": "High-Velocity Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                "matches": 4368,
+                "avg_buy_time_min": 3.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1414025773,
+            "name": "Counterspell",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 771,
+            "wins": 372,
+            "win_rate": 0.4825,
+            "wilson_lb": 0.4474,
+            "score": -0.0393,
+            "wr_delta_pp": -0.42,
+            "avg_buy_time_s": 1318.3,
+            "phase": "mid",
+            "avg_sell_time_s": 1837.1,
+            "is_active": false,
+            "cooldown_s": 23.0,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "sell regen when no walkers"
+          },
+          {
+            "item_id": 2221211450,
+            "name": "Spellslinger",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1652,
+            "wins": 896,
+            "win_rate": 0.5424,
+            "wilson_lb": 0.5183,
+            "score": 0.0316,
+            "wr_delta_pp": 5.57,
+            "avg_buy_time_s": 1743.7,
+            "phase": "late",
+            "avg_sell_time_s": 2016.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "you should have one walker around here"
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3687,
+            "wins": 1820,
+            "win_rate": 0.4936,
+            "wilson_lb": 0.4775,
+            "score": -0.0091,
+            "wr_delta_pp": 0.7,
+            "avg_buy_time_s": 965.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2613.1,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "build_freq_weight": 21.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Pick Rate: 49%\nWR: +3%"
+          },
+          {
+            "item_id": 865846625,
+            "name": "Leech",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1127,
+            "wins": 580,
+            "win_rate": 0.5146,
+            "wilson_lb": 0.4855,
+            "score": -0.0012,
+            "wr_delta_pp": 2.8,
+            "avg_buy_time_s": 1879.7,
+            "phase": "late",
+            "avg_sell_time_s": 2010.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.4,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Pick Rate: 14%\nWR: +6%",
+            "lineage_chain": [
+              {
+                "item_id": 499683006,
+                "name": "Bullet Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/bullet_lifesteal.png",
+                "matches": 329,
+                "avg_buy_time_min": 28.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 3284,
+                "avg_buy_time_min": 19.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 562,
+            "wins": 254,
+            "win_rate": 0.452,
+            "wilson_lb": 0.4113,
+            "score": -0.0754,
+            "wr_delta_pp": -3.47,
+            "avg_buy_time_s": 1787.0,
+            "phase": "late",
+            "avg_sell_time_s": 2454.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 19.6,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "meh would always pref witchmail or spellbreaker"
+          },
+          {
+            "item_id": 1672893796,
+            "name": "Grit",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 2603,
+            "wins": 1309,
+            "win_rate": 0.5029,
+            "wilson_lb": 0.4837,
+            "score": -0.003,
+            "wr_delta_pp": 1.62,
+            "avg_buy_time_s": 496.4,
+            "phase": "early",
+            "avg_sell_time_s": 677.0,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "build_freq_weight": 19.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.75,
+            "annotation": "Pick Rate: 25%\nWR: +2%"
+          },
+          {
+            "item_id": 1439347412,
+            "name": "Mystic Regeneration",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1020,
+            "wins": 460,
+            "win_rate": 0.451,
+            "wilson_lb": 0.4207,
+            "score": -0.066,
+            "wr_delta_pp": -3.57,
+            "avg_buy_time_s": 481.5,
+            "phase": "early",
+            "avg_sell_time_s": 1070.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 18.4,
+            "tag": "trap_popular",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "swap 4 expansion if you wanna perma skirmish"
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 1006767,
+            "name": "pinnkpawz on TTV | amp spellslinger 11 / 20",
+            "win_rate": 0.5097,
+            "matches": 308
+          },
+          {
+            "build_id": 459214,
+            "name": "Celeste - Bruiser-Initiator [57% WR] [tracklock.gg]",
+            "win_rate": 0.4854,
+            "matches": 274
+          },
+          {
+            "build_id": 448516,
+            "name": "TOP 1 CELESTE NA - SHMUCK",
+            "win_rate": 0.4715,
+            "matches": 246
+          },
+          {
+            "build_id": 487722,
+            "name": "Dew",
+            "win_rate": 0.4753,
+            "matches": 223
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Pick Rate: 81%\nWR: +1%",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3077079169": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 94%\nWR: +0%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "754480263": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "can replace look optionals",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": 1011349580,
+          "imbue_target_share": 0.889
+        },
+        "1998374645": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1672893796": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 25%\nWR: +2%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2064029594": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Pick Rate: 77%\nWR: -2%",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "112198670": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "805079544": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4204808176": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3776945997": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "replace 4 expansion if you wanna cycle camps on spawn 5:00",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1439347412": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "swap 4 expansion if you wanna perma skirmish",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395944548": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Pick Rate: 49%\nWR: +3%",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "vs healers\nPick Rate: 55%\nWR: -1%",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "sell regen when no walkers",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if you bought charge or regeneration sell them and buy expansion",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "sell burst when no walkers",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2221211450": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "you should have one walker around here",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "876563814": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 30%\nWR: +3%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "865846625": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 14%\nWR: +6%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "very very nice for your defensive cooldowns and ability cooldowns",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3028234315": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs decays / shiv / infernus / magic damage",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs m1s",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361811174": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "can buy whenever op",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "vs paradox geist mina ( aka everyone rn )",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "vs dynamo curses and cc hell",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1662311306": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "pocket",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2533252781": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "vs billy and cc hell",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "677738769": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "can be a very 40 min buy or can be bought for a midboss around midgame",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "your best damage",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3005970438": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "buy boundless before",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2417568017": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "can be ok I dont build much",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1047818222": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "can be nice vs mo",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "857669956": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "BABA and mirage / maybe shiv or infernus ( witchmail > )",
+          "builds_appearing_in": 4,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "meh would always pref witchmail or spellbreaker",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "meh",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "meh",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "can if you have every walker and very very hp heavy comp",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "989206714": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "op when u can pilot",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1144549437": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "can if nobody on your team builds",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4075861416": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "can if nobody on your team builds",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "673001892": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "PLATEDS",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "668299740": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Pick Rate: 49%\nWR: -3%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4104549924": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 62%\nWR: -2%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2566692615": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Pick Rate: 57%\nWR: +1%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2947183272": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 64%\nWR: +2%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2081037738": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 66%\nWR: +1%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4139877411": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Pick Rate: 67%\nWR: +2%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3977876567": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 37%\nWR: -2%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1976391348": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 38%\nWR: +3%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361075077": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs guns\nPick Rate: 21%\nWR: -3%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1925087134": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 13%\nWR: +2%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "Pick Rate: 19%\nWR: +3%",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "334300056": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 62%\nWR: +3%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 18%\nWR: +9%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3261353684": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Pick Rate: 31%\nWR: +5%",
+          "builds_appearing_in": 2,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3140772621": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "vs guns\nPick Rate: 9%\nWR: -3%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2059712766": {
+          "tag": "core",
+          "pick_rate": 0.75,
+          "annotation": "Pick Rate: 9%\nWR: -4%",
+          "builds_appearing_in": 3,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1150006784": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3074274290": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1797283378": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1102081447": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "493591231": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "787198704": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2717651715": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3812615317": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "343572757": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1813726886": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1254091416": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2142980412": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2061878743": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "619484391": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1804594021": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2956256701": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3696726732": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2037039379": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2480592370": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2407781327": {
+          "tag": "situational",
+          "pick_rate": 0.25,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 4,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 12,
+      "total_matches": 1726,
+      "ability_priority": [
+        {
+          "ability_id": 3443575800,
+          "name": "Light Eater",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2590796390,
+          "name": "Shining Wonder",
+          "avg_ap_all_players": 3.85,
+          "avg_ap_winners": 3.89,
+          "winner_premium_ap": 0.04
+        },
+        {
+          "ability_id": 1950738949,
+          "name": "Dazzling Trick",
+          "avg_ap_all_players": 3.68,
+          "avg_ap_winners": 3.7,
+          "winner_premium_ap": 0.02
+        },
+        {
+          "ability_id": 1011349580,
+          "name": "Radiant Daggers",
+          "avg_ap_all_players": 3.64,
+          "avg_ap_winners": 3.69,
+          "winner_premium_ap": 0.05
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            3443575800,
+            3443575800,
+            1950738949,
+            1011349580,
+            3443575800,
+            1011349580,
+            2590796390,
+            1011349580,
+            3443575800,
+            1950738949,
+            1950738949,
+            1950738949,
+            2590796390,
+            2590796390,
+            2590796390,
+            1011349580
+          ],
+          "sequence_names": [
+            "Light Eater",
+            "Light Eater",
+            "Dazzling Trick",
+            "Radiant Daggers",
+            "Light Eater",
+            "Radiant Daggers",
+            "Shining Wonder",
+            "Radiant Daggers",
+            "Light Eater",
+            "Dazzling Trick",
+            "Dazzling Trick",
+            "Dazzling Trick",
+            "Shining Wonder",
+            "Shining Wonder",
+            "Shining Wonder",
+            "Radiant Daggers"
+          ],
+          "wins": 179,
+          "losses": 84,
+          "matches": 263,
+          "players": 246,
+          "win_rate": 0.6806
+        },
+        {
+          "sequence_ids": [
+            3443575800,
+            1011349580,
+            1011349580,
+            1950738949,
+            1011349580,
+            3443575800,
+            2590796390,
+            3443575800,
+            3443575800,
+            1011349580,
+            2590796390,
+            2590796390,
+            1950738949,
+            1950738949,
+            2590796390
+          ],
+          "sequence_names": [
+            "Light Eater",
+            "Radiant Daggers",
+            "Radiant Daggers",
+            "Dazzling Trick",
+            "Radiant Daggers",
+            "Light Eater",
+            "Shining Wonder",
+            "Light Eater",
+            "Light Eater",
+            "Radiant Daggers",
+            "Shining Wonder",
+            "Shining Wonder",
+            "Dazzling Trick",
+            "Dazzling Trick",
+            "Shining Wonder"
+          ],
+          "wins": 114,
+          "losses": 90,
+          "matches": 204,
+          "players": 187,
+          "win_rate": 0.5588
+        },
+        {
+          "sequence_ids": [
+            3443575800,
+            3443575800,
+            1950738949,
+            1011349580,
+            3443575800,
+            1011349580,
+            2590796390,
+            1011349580,
+            3443575800,
+            1950738949,
+            1950738949,
+            1950738949,
+            2590796390,
+            2590796390,
+            2590796390
+          ],
+          "sequence_names": [
+            "Light Eater",
+            "Light Eater",
+            "Dazzling Trick",
+            "Radiant Daggers",
+            "Light Eater",
+            "Radiant Daggers",
+            "Shining Wonder",
+            "Radiant Daggers",
+            "Light Eater",
+            "Dazzling Trick",
+            "Dazzling Trick",
+            "Dazzling Trick",
+            "Shining Wonder",
+            "Shining Wonder",
+            "Shining Wonder"
+          ],
+          "wins": 241,
+          "losses": 229,
+          "matches": 470,
+          "players": 434,
+          "win_rate": 0.5128
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Light Eater",
+            "Radiant Daggers",
+            "Radiant Daggers",
+            "Dazzling Trick"
+          ],
+          "wins": 285,
+          "matches": 504,
+          "win_rate": 0.5655
+        },
+        {
+          "sequence_names": [
+            "Light Eater",
+            "Light Eater",
+            "Dazzling Trick",
+            "Radiant Daggers"
+          ],
+          "wins": 467,
+          "matches": 878,
+          "win_rate": 0.5319
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3443575800,
+          "name": "Light Eater",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1950738949,
+          "name": "Dazzling Trick",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1011349580,
+          "name": "Radiant Daggers",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2590796390,
+          "name": "Shining Wonder",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3443575800,
+          "name": "Light Eater",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1950738949,
+          "name": "Dazzling Trick",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1011349580,
+          "name": "Radiant Daggers",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2590796390,
+          "name": "Shining Wonder",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3443575800,
+          "name": "Light Eater",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1950738949,
+          "name": "Dazzling Trick",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1011349580,
+          "name": "Radiant Daggers",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2590796390,
+          "name": "Shining Wonder",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

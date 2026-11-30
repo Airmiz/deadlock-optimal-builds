@@ -1,0 +1,1007 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 52,
+    "name": "Mirage",
+    "abilities": [
+      {
+        "id": 3733594387,
+        "name": "Fire Scarabs"
+      },
+      {
+        "id": 1336069669,
+        "name": "Dust Devil"
+      },
+      {
+        "id": 2221949202,
+        "name": "Djinn's Mark"
+      },
+      {
+        "id": 2604653402,
+        "name": "Traveler"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4668,
+      "matches": 2337,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.5306,
+      "matches": 49,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.3125,
+      "matches": 16,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.3333,
+      "matches": 3,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 1428,
+    "mean": {
+      "weapon": 4.81,
+      "vitality": 2.99,
+      "spirit": 4.21
+    },
+    "bounds": {
+      "weapon": [
+        3,
+        7
+      ],
+      "vitality": [
+        1,
+        5
+      ],
+      "spirit": [
+        2,
+        6
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Fire Scarabs",
+        "Dust Devil",
+        "Djinn's Mark",
+        "Traveler"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 13,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 2037039379,
+            "name": "Inhibitor",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 613,
+            "wins": 345,
+            "win_rate": 0.5628,
+            "wilson_lb": 0.5233,
+            "score": 0.0564,
+            "wr_delta_pp": 9.6,
+            "avg_buy_time_s": 2041.3,
+            "phase": "late",
+            "avg_sell_time_s": 2006.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1378,
+            "wins": 694,
+            "win_rate": 0.5036,
+            "wilson_lb": 0.4773,
+            "score": 0.0104,
+            "wr_delta_pp": 3.68,
+            "avg_buy_time_s": 1650.3,
+            "phase": "late",
+            "avg_sell_time_s": 1668.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1618,
+                "avg_buy_time_min": 14.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 4075861416,
+            "name": "Spirit Rend",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 648,
+            "wins": 331,
+            "win_rate": 0.5108,
+            "wilson_lb": 0.4724,
+            "score": 0.0055,
+            "wr_delta_pp": 4.4,
+            "avg_buy_time_s": 1573.2,
+            "phase": "late",
+            "avg_sell_time_s": 2516.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 1144549437,
+                "name": "Spirit Shredder",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/spirit_shredder_bullets.png",
+                "matches": 619,
+                "avg_buy_time_min": 20.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2480592370,
+            "name": "Ricochet",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1690,
+            "wins": 831,
+            "win_rate": 0.4917,
+            "wilson_lb": 0.4679,
+            "score": 0.0011,
+            "wr_delta_pp": 2.49,
+            "avg_buy_time_s": 1501.6,
+            "phase": "late",
+            "avg_sell_time_s": 1680.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 544,
+            "wins": 276,
+            "win_rate": 0.5074,
+            "wilson_lb": 0.4654,
+            "score": -0.0014,
+            "wr_delta_pp": 4.05,
+            "avg_buy_time_s": 1995.7,
+            "phase": "late",
+            "avg_sell_time_s": 1897.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 687,
+                "avg_buy_time_min": 9.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 682,
+                "avg_buy_time_min": 16.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1548066885,
+            "name": "Extended Magazine",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 973,
+            "wins": 474,
+            "win_rate": 0.4872,
+            "wilson_lb": 0.4559,
+            "score": -0.011,
+            "wr_delta_pp": 2.03,
+            "avg_buy_time_s": 743.6,
+            "phase": "early",
+            "avg_sell_time_s": 923.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3696726732,
+            "name": "Toxic Bullets",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1754,
+            "wins": 840,
+            "win_rate": 0.4789,
+            "wilson_lb": 0.4556,
+            "score": -0.0112,
+            "wr_delta_pp": 1.21,
+            "avg_buy_time_s": 1215.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2281.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3261353684,
+            "name": "Superior Cooldown",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1506,
+            "wins": 719,
+            "win_rate": 0.4774,
+            "wilson_lb": 0.4523,
+            "score": -0.0146,
+            "wr_delta_pp": 1.06,
+            "avg_buy_time_s": 1529.7,
+            "phase": "late",
+            "avg_sell_time_s": 2025.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 1573,
+                "avg_buy_time_min": 11.7,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1925087134,
+            "name": "Suppressor",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1295,
+            "wins": 619,
+            "win_rate": 0.478,
+            "wilson_lb": 0.4509,
+            "score": -0.0159,
+            "wr_delta_pp": 1.12,
+            "avg_buy_time_s": 502.6,
+            "phase": "early",
+            "avg_sell_time_s": 2387.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 1439347412,
+            "name": "Mystic Regeneration",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1885,
+            "wins": 885,
+            "win_rate": 0.4695,
+            "wilson_lb": 0.4471,
+            "score": -0.0198,
+            "wr_delta_pp": 0.27,
+            "avg_buy_time_s": 156.7,
+            "phase": "early",
+            "avg_sell_time_s": 1791.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3731635960,
+            "name": "Dispel Magic",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 793,
+            "wins": 381,
+            "win_rate": 0.4805,
+            "wilson_lb": 0.4459,
+            "score": -0.021,
+            "wr_delta_pp": 1.36,
+            "avg_buy_time_s": 1139.0,
+            "phase": "mid",
+            "avg_sell_time_s": 1632.6,
+            "is_active": true,
+            "cooldown_s": 52.0,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1484,
+            "wins": 689,
+            "win_rate": 0.4643,
+            "wilson_lb": 0.439,
+            "score": -0.0278,
+            "wr_delta_pp": -0.26,
+            "avg_buy_time_s": 629.9,
+            "phase": "early",
+            "avg_sell_time_s": 2355.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 2037039379,
+            "name": "Inhibitor",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 613,
+            "wins": 345,
+            "win_rate": 0.5628,
+            "wilson_lb": 0.5233,
+            "score": 0.0564,
+            "wr_delta_pp": 9.6,
+            "avg_buy_time_s": 2041.3,
+            "phase": "late",
+            "avg_sell_time_s": 2006.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1378,
+            "wins": 694,
+            "win_rate": 0.5036,
+            "wilson_lb": 0.4773,
+            "score": 0.0104,
+            "wr_delta_pp": 3.68,
+            "avg_buy_time_s": 1650.3,
+            "phase": "late",
+            "avg_sell_time_s": 1668.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1618,
+                "avg_buy_time_min": 14.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 4075861416,
+            "name": "Spirit Rend",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 648,
+            "wins": 331,
+            "win_rate": 0.5108,
+            "wilson_lb": 0.4724,
+            "score": 0.0055,
+            "wr_delta_pp": 4.4,
+            "avg_buy_time_s": 1573.2,
+            "phase": "late",
+            "avg_sell_time_s": 2516.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 1144549437,
+                "name": "Spirit Shredder",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/spirit_shredder_bullets.png",
+                "matches": 619,
+                "avg_buy_time_min": 20.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2480592370,
+            "name": "Ricochet",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1690,
+            "wins": 831,
+            "win_rate": 0.4917,
+            "wilson_lb": 0.4679,
+            "score": 0.0011,
+            "wr_delta_pp": 2.49,
+            "avg_buy_time_s": 1501.6,
+            "phase": "late",
+            "avg_sell_time_s": 1680.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 544,
+            "wins": 276,
+            "win_rate": 0.5074,
+            "wilson_lb": 0.4654,
+            "score": -0.0014,
+            "wr_delta_pp": 4.05,
+            "avg_buy_time_s": 1995.7,
+            "phase": "late",
+            "avg_sell_time_s": 1897.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 687,
+                "avg_buy_time_min": 9.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 682,
+                "avg_buy_time_min": 16.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1548066885,
+            "name": "Extended Magazine",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 973,
+            "wins": 474,
+            "win_rate": 0.4872,
+            "wilson_lb": 0.4559,
+            "score": -0.011,
+            "wr_delta_pp": 2.03,
+            "avg_buy_time_s": 743.6,
+            "phase": "early",
+            "avg_sell_time_s": 923.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3696726732,
+            "name": "Toxic Bullets",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1754,
+            "wins": 840,
+            "win_rate": 0.4789,
+            "wilson_lb": 0.4556,
+            "score": -0.0112,
+            "wr_delta_pp": 1.21,
+            "avg_buy_time_s": 1215.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2281.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3261353684,
+            "name": "Superior Cooldown",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1506,
+            "wins": 719,
+            "win_rate": 0.4774,
+            "wilson_lb": 0.4523,
+            "score": -0.0146,
+            "wr_delta_pp": 1.06,
+            "avg_buy_time_s": 1529.7,
+            "phase": "late",
+            "avg_sell_time_s": 2025.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 1573,
+                "avg_buy_time_min": 11.7,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1925087134,
+            "name": "Suppressor",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1295,
+            "wins": 619,
+            "win_rate": 0.478,
+            "wilson_lb": 0.4509,
+            "score": -0.0159,
+            "wr_delta_pp": 1.12,
+            "avg_buy_time_s": 502.6,
+            "phase": "early",
+            "avg_sell_time_s": 2387.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 1439347412,
+            "name": "Mystic Regeneration",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1885,
+            "wins": 885,
+            "win_rate": 0.4695,
+            "wilson_lb": 0.4471,
+            "score": -0.0198,
+            "wr_delta_pp": 0.27,
+            "avg_buy_time_s": 156.7,
+            "phase": "early",
+            "avg_sell_time_s": 1791.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3731635960,
+            "name": "Dispel Magic",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 793,
+            "wins": 381,
+            "win_rate": 0.4805,
+            "wilson_lb": 0.4459,
+            "score": -0.021,
+            "wr_delta_pp": 1.36,
+            "avg_buy_time_s": 1139.0,
+            "phase": "mid",
+            "avg_sell_time_s": 1632.6,
+            "is_active": true,
+            "cooldown_s": 52.0,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1484,
+            "wins": 689,
+            "win_rate": 0.4643,
+            "wilson_lb": 0.439,
+            "score": -0.0278,
+            "wr_delta_pp": -0.26,
+            "avg_buy_time_s": 629.9,
+            "phase": "early",
+            "avg_sell_time_s": 2355.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 7,
+      "total_matches": 733,
+      "ability_priority": [
+        {
+          "ability_id": 1336069669,
+          "name": "Dust Devil",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2221949202,
+          "name": "Djinn's Mark",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 3733594387,
+          "name": "Fire Scarabs",
+          "avg_ap_all_players": 3.59,
+          "avg_ap_winners": 3.7,
+          "winner_premium_ap": 0.11
+        },
+        {
+          "ability_id": 2604653402,
+          "name": "Traveler",
+          "avg_ap_all_players": 3.61,
+          "avg_ap_winners": 3.69,
+          "winner_premium_ap": 0.09
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Djinn's Mark",
+            "Djinn's Mark",
+            "Fire Scarabs",
+            "Dust Devil"
+          ],
+          "wins": 373,
+          "matches": 733,
+          "win_rate": 0.5089
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3733594387,
+          "name": "Fire Scarabs",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1336069669,
+          "name": "Dust Devil",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2221949202,
+          "name": "Djinn's Mark",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2604653402,
+          "name": "Traveler",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3733594387,
+          "name": "Fire Scarabs",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1336069669,
+          "name": "Dust Devil",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2221949202,
+          "name": "Djinn's Mark",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2604653402,
+          "name": "Traveler",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3733594387,
+          "name": "Fire Scarabs",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1336069669,
+          "name": "Dust Devil",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2221949202,
+          "name": "Djinn's Mark",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2604653402,
+          "name": "Traveler",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

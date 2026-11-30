@@ -1,0 +1,1970 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 80,
+    "name": "Silver",
+    "abilities": [
+      {
+        "id": 1385849824,
+        "name": "Slam Fire"
+      },
+      {
+        "id": 2717130900,
+        "name": "Boot Kick"
+      },
+      {
+        "id": 3983754897,
+        "name": "Entangling Bola"
+      },
+      {
+        "id": 515791019,
+        "name": "Lycan Curse"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4706,
+      "matches": 5586,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.602,
+      "matches": 98,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.6429,
+      "matches": 28,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.5,
+      "matches": 4,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 3363,
+    "mean": {
+      "weapon": 5.1,
+      "vitality": 5.61,
+      "spirit": 1.3
+    },
+    "bounds": {
+      "weapon": [
+        3,
+        7
+      ],
+      "vitality": [
+        4,
+        8
+      ],
+      "spirit": [
+        0,
+        3
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Slam Fire",
+        "Boot Kick",
+        "Entangling Bola",
+        "Lycan Curse"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 27,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 339443430,
+            "name": "Frenzy",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1096,
+            "wins": 632,
+            "win_rate": 0.5766,
+            "wilson_lb": 0.5472,
+            "score": 0.0765,
+            "wr_delta_pp": 10.6,
+            "avg_buy_time_s": 1945.3,
+            "phase": "late",
+            "avg_sell_time_s": 1687.4,
+            "is_active": false,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1250307611,
+            "name": "Juggernaut",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 863,
+            "wins": 472,
+            "win_rate": 0.5469,
+            "wilson_lb": 0.5136,
+            "score": 0.0429,
+            "wr_delta_pp": 7.63,
+            "avg_buy_time_s": 1990.5,
+            "phase": "late",
+            "avg_sell_time_s": 1944.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "owwww these guns hurtttt",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 798,
+                "avg_buy_time_min": 14.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 2447176615,
+                "name": "Enduring Speed",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/enduring_speed.png",
+                "matches": 1176,
+                "avg_buy_time_min": 17.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1113837674,
+            "name": "Silencer",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 648,
+            "wins": 352,
+            "win_rate": 0.5432,
+            "wilson_lb": 0.5047,
+            "score": 0.0341,
+            "wr_delta_pp": 7.26,
+            "avg_buy_time_s": 2157.0,
+            "phase": "late",
+            "avg_sell_time_s": 2238.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "shhhhhhh :3"
+          },
+          {
+            "item_id": 3357231760,
+            "name": "Unstoppable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1313,
+            "wins": 696,
+            "win_rate": 0.5301,
+            "wilson_lb": 0.503,
+            "score": 0.0324,
+            "wr_delta_pp": 5.94,
+            "avg_buy_time_s": 1911.9,
+            "phase": "late",
+            "avg_sell_time_s": 2100.6,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "so you dont get neutered",
+            "lineage_chain": [
+              {
+                "item_id": 1047818222,
+                "name": "Debuff Reducer",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                "matches": 1682,
+                "avg_buy_time_min": 23.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2820116164,
+            "name": "Diviner's Kevlar",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 589,
+            "wins": 320,
+            "win_rate": 0.5433,
+            "wilson_lb": 0.5029,
+            "score": 0.0323,
+            "wr_delta_pp": 7.27,
+            "avg_buy_time_s": 2002.3,
+            "phase": "late",
+            "avg_sell_time_s": 2666.3,
+            "is_active": false,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Could replace superior duration"
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 581,
+            "wins": 306,
+            "win_rate": 0.5267,
+            "wilson_lb": 0.486,
+            "score": 0.0154,
+            "wr_delta_pp": 5.6,
+            "avg_buy_time_s": 1630.6,
+            "phase": "late",
+            "avg_sell_time_s": 1822.0,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 822,
+                "avg_buy_time_min": 13.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1316,
+            "wins": 665,
+            "win_rate": 0.5053,
+            "wilson_lb": 0.4783,
+            "score": 0.0077,
+            "wr_delta_pp": 3.47,
+            "avg_buy_time_s": 1511.0,
+            "phase": "late",
+            "avg_sell_time_s": 2091.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 949,
+                "avg_buy_time_min": 20.7,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1371725689,
+            "name": "Phantom Strike",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 659,
+            "wins": 340,
+            "win_rate": 0.5159,
+            "wilson_lb": 0.4778,
+            "score": 0.0072,
+            "wr_delta_pp": 4.53,
+            "avg_buy_time_s": 1949.6,
+            "phase": "late",
+            "avg_sell_time_s": 2388.4,
+            "is_active": true,
+            "cooldown_s": 35.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Can replace Warp Stone (or if you prefer this over warp stone)"
+          },
+          {
+            "item_id": 1414319208,
+            "name": "Berserker",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3045,
+            "wins": 1507,
+            "win_rate": 0.4949,
+            "wilson_lb": 0.4772,
+            "score": 0.0065,
+            "wr_delta_pp": 2.43,
+            "avg_buy_time_s": 1524.4,
+            "phase": "late",
+            "avg_sell_time_s": 2375.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "GRRRRR GRRRR ARF ARF ARF BARK GRRRRRR"
+          },
+          {
+            "item_id": 2481177645,
+            "name": "Hunter's Aura",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3533,
+            "wins": 1717,
+            "win_rate": 0.486,
+            "wilson_lb": 0.4695,
+            "score": -0.0011,
+            "wr_delta_pp": 1.53,
+            "avg_buy_time_s": 1137.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2331.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Replace stalker with this"
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1430,
+            "wins": 707,
+            "win_rate": 0.4944,
+            "wilson_lb": 0.4685,
+            "score": -0.0021,
+            "wr_delta_pp": 2.38,
+            "avg_buy_time_s": 1270.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2172.5,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "vwooomp"
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2343,
+            "wins": 1130,
+            "win_rate": 0.4823,
+            "wilson_lb": 0.4621,
+            "score": -0.0085,
+            "wr_delta_pp": 1.16,
+            "avg_buy_time_s": 1505.0,
+            "phase": "late",
+            "avg_sell_time_s": 2248.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 339443430,
+            "name": "Frenzy",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1096,
+            "wins": 632,
+            "win_rate": 0.5766,
+            "wilson_lb": 0.5472,
+            "score": 0.0765,
+            "wr_delta_pp": 10.6,
+            "avg_buy_time_s": 1945.3,
+            "phase": "late",
+            "avg_sell_time_s": 1687.4,
+            "is_active": false,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1250307611,
+            "name": "Juggernaut",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 863,
+            "wins": 472,
+            "win_rate": 0.5469,
+            "wilson_lb": 0.5136,
+            "score": 0.0429,
+            "wr_delta_pp": 7.63,
+            "avg_buy_time_s": 1990.5,
+            "phase": "late",
+            "avg_sell_time_s": 1944.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "owwww these guns hurtttt",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 798,
+                "avg_buy_time_min": 14.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 2447176615,
+                "name": "Enduring Speed",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/enduring_speed.png",
+                "matches": 1176,
+                "avg_buy_time_min": 17.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1113837674,
+            "name": "Silencer",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 648,
+            "wins": 352,
+            "win_rate": 0.5432,
+            "wilson_lb": 0.5047,
+            "score": 0.0341,
+            "wr_delta_pp": 7.26,
+            "avg_buy_time_s": 2157.0,
+            "phase": "late",
+            "avg_sell_time_s": 2238.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "shhhhhhh :3"
+          },
+          {
+            "item_id": 3357231760,
+            "name": "Unstoppable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1313,
+            "wins": 696,
+            "win_rate": 0.5301,
+            "wilson_lb": 0.503,
+            "score": 0.0324,
+            "wr_delta_pp": 5.94,
+            "avg_buy_time_s": 1911.9,
+            "phase": "late",
+            "avg_sell_time_s": 2100.6,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "so you dont get neutered",
+            "lineage_chain": [
+              {
+                "item_id": 1047818222,
+                "name": "Debuff Reducer",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                "matches": 1682,
+                "avg_buy_time_min": 23.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2820116164,
+            "name": "Diviner's Kevlar",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 589,
+            "wins": 320,
+            "win_rate": 0.5433,
+            "wilson_lb": 0.5029,
+            "score": 0.0323,
+            "wr_delta_pp": 7.27,
+            "avg_buy_time_s": 2002.3,
+            "phase": "late",
+            "avg_sell_time_s": 2666.3,
+            "is_active": false,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Could replace superior duration"
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1316,
+            "wins": 665,
+            "win_rate": 0.5053,
+            "wilson_lb": 0.4783,
+            "score": 0.0077,
+            "wr_delta_pp": 3.47,
+            "avg_buy_time_s": 1511.0,
+            "phase": "late",
+            "avg_sell_time_s": 2091.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0,
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 949,
+                "avg_buy_time_min": 20.7,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1414319208,
+            "name": "Berserker",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3045,
+            "wins": 1507,
+            "win_rate": 0.4949,
+            "wilson_lb": 0.4772,
+            "score": 0.0065,
+            "wr_delta_pp": 2.43,
+            "avg_buy_time_s": 1524.4,
+            "phase": "late",
+            "avg_sell_time_s": 2375.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "GRRRRR GRRRR ARF ARF ARF BARK GRRRRRR"
+          },
+          {
+            "item_id": 2481177645,
+            "name": "Hunter's Aura",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3533,
+            "wins": 1717,
+            "win_rate": 0.486,
+            "wilson_lb": 0.4695,
+            "score": -0.0011,
+            "wr_delta_pp": 1.53,
+            "avg_buy_time_s": 1137.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2331.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Replace stalker with this"
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2343,
+            "wins": 1130,
+            "win_rate": 0.4823,
+            "wilson_lb": 0.4621,
+            "score": -0.0085,
+            "wr_delta_pp": 1.16,
+            "avg_buy_time_s": 1505.0,
+            "phase": "late",
+            "avg_sell_time_s": 2248.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2095565695,
+            "name": "Point Blank",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3412,
+            "wins": 1620,
+            "win_rate": 0.4748,
+            "wilson_lb": 0.4581,
+            "score": -0.0126,
+            "wr_delta_pp": 0.42,
+            "avg_buy_time_s": 1106.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2559.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Thank you Drac :3",
+            "lineage_chain": [
+              {
+                "item_id": 1342610602,
+                "name": "Close Quarters",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/close_quarters.png",
+                "matches": 4248,
+                "avg_buy_time_min": 6.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3862866912,
+            "name": "Restorative Shot",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 3994,
+            "wins": 1889,
+            "win_rate": 0.473,
+            "wilson_lb": 0.4575,
+            "score": -0.0131,
+            "wr_delta_pp": 0.23,
+            "avg_buy_time_s": 123.9,
+            "phase": "early",
+            "avg_sell_time_s": 1783.2,
+            "is_active": false,
+            "cooldown_s": 6.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "should sell later"
+          },
+          {
+            "item_id": 98582110,
+            "name": "Stalker",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4145,
+            "wins": 1954,
+            "win_rate": 0.4714,
+            "wilson_lb": 0.4562,
+            "score": -0.0144,
+            "wr_delta_pp": 0.08,
+            "avg_buy_time_s": 443.1,
+            "phase": "early",
+            "avg_sell_time_s": 2307.3,
+            "is_active": false,
+            "cooldown_s": 6.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Do sell this for like frenzy or inhib"
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1419,
+            "wins": 654,
+            "win_rate": 0.4609,
+            "wilson_lb": 0.4351,
+            "score": -0.0355,
+            "wr_delta_pp": -0.98,
+            "avg_buy_time_s": 1041.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2328.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2343,
+            "wins": 1130,
+            "win_rate": 0.4823,
+            "wilson_lb": 0.4621,
+            "score": -0.0085,
+            "wr_delta_pp": 1.16,
+            "avg_buy_time_s": 1505.0,
+            "phase": "late",
+            "avg_sell_time_s": 2248.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 3357231760,
+            "name": "Unstoppable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1313,
+            "wins": 696,
+            "win_rate": 0.5301,
+            "wilson_lb": 0.503,
+            "score": 0.0324,
+            "wr_delta_pp": 5.94,
+            "avg_buy_time_s": 1911.9,
+            "phase": "late",
+            "avg_sell_time_s": 2100.6,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "so you dont get neutered",
+            "lineage_chain": [
+              {
+                "item_id": 1047818222,
+                "name": "Debuff Reducer",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                "matches": 1682,
+                "avg_buy_time_min": 23.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1430,
+            "wins": 707,
+            "win_rate": 0.4944,
+            "wilson_lb": 0.4685,
+            "score": -0.0021,
+            "wr_delta_pp": 2.38,
+            "avg_buy_time_s": 1270.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2172.5,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "vwooomp"
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 514,
+            "wins": 256,
+            "win_rate": 0.4981,
+            "wilson_lb": 0.455,
+            "score": -0.0156,
+            "wr_delta_pp": 2.74,
+            "avg_buy_time_s": 826.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2153.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if they have evil spirit"
+          },
+          {
+            "item_id": 1250307611,
+            "name": "Juggernaut",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 863,
+            "wins": 472,
+            "win_rate": 0.5469,
+            "wilson_lb": 0.5136,
+            "score": 0.0429,
+            "wr_delta_pp": 7.63,
+            "avg_buy_time_s": 1990.5,
+            "phase": "late",
+            "avg_sell_time_s": 1944.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "owwww these guns hurtttt",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 798,
+                "avg_buy_time_min": 14.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 2447176615,
+                "name": "Enduring Speed",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/enduring_speed.png",
+                "matches": 1176,
+                "avg_buy_time_min": 17.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1235347618,
+            "name": "Battle Vest",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1862,
+            "wins": 873,
+            "win_rate": 0.4689,
+            "wilson_lb": 0.4463,
+            "score": -0.0244,
+            "wr_delta_pp": -0.18,
+            "avg_buy_time_s": 763.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2199.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if they have too much gun"
+          },
+          {
+            "item_id": 4139877411,
+            "name": "Extra Stamina",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1285,
+            "wins": 596,
+            "win_rate": 0.4638,
+            "wilson_lb": 0.4367,
+            "score": -0.0339,
+            "wr_delta_pp": -0.68,
+            "avg_buy_time_s": 573.9,
+            "phase": "early",
+            "avg_sell_time_s": 1304.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1813726886,
+            "name": "Slowing Hex",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 977,
+            "wins": 463,
+            "win_rate": 0.4739,
+            "wilson_lb": 0.4428,
+            "score": -0.0279,
+            "wr_delta_pp": 0.33,
+            "avg_buy_time_s": 945.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2238.0,
+            "is_active": true,
+            "cooldown_s": 29.0,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "For movement people like apollo or mina"
+          },
+          {
+            "item_id": 2481177645,
+            "name": "Hunter's Aura",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3533,
+            "wins": 1717,
+            "win_rate": 0.486,
+            "wilson_lb": 0.4695,
+            "score": -0.0011,
+            "wr_delta_pp": 1.53,
+            "avg_buy_time_s": 1137.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2331.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Replace stalker with this"
+          },
+          {
+            "item_id": 3791587546,
+            "name": "Weighted Shots",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2389,
+            "wins": 1145,
+            "win_rate": 0.4793,
+            "wilson_lb": 0.4593,
+            "score": -0.0113,
+            "wr_delta_pp": 0.86,
+            "avg_buy_time_s": 1230.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2373.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Adress Me.",
+            "lineage_chain": [
+              {
+                "item_id": 393974127,
+                "name": "Slowing Bullets",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/slowing_bullets.png",
+                "matches": 2167,
+                "avg_buy_time_min": 14.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 98582110,
+            "name": "Stalker",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4145,
+            "wins": 1954,
+            "win_rate": 0.4714,
+            "wilson_lb": 0.4562,
+            "score": -0.0144,
+            "wr_delta_pp": 0.08,
+            "avg_buy_time_s": 443.1,
+            "phase": "early",
+            "avg_sell_time_s": 2307.3,
+            "is_active": false,
+            "cooldown_s": 6.0,
+            "imbue": null,
+            "build_freq_weight": 20.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Do sell this for like frenzy or inhib"
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 799982,
+            "name": "Grrrr bark bark awoooo! :3",
+            "win_rate": 0.5395,
+            "matches": 228
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "3862866912": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "should sell later",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1437614329": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1342610602": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "98582110": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Do sell this for like frenzy or inhib",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4139877411": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if they have evil spirit",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1235347618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if they have too much gun",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "112198670": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Burst optional",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "805079544": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Whatever he said",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "yummers",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1009965641": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "AWOOO GRRR ARWRUFF ARWRUFF",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3633614685": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "upgrades into Colossus",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1252627263": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "HIYA",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2095565695": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Thank you Drac :3",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "334300056": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Boing boing boing",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "393974127": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "sooooo sloooooowwwwww",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3791587546": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Adress Me.",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2481177645": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Replace stalker with this",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1047818222": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "mmmm debuffs soooo good",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3696726732": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "so toxic >:(",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2447176615": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Speed opt",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "vwooomp",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3140772621": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361075077": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "i hate graves",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3074274290": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "make sure to sell this for juggernaut later",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1813726886": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "For movement people like apollo or mina",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2061878743": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If they have a gun carry you can put this on them with after or before tailswipe",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "literally just to piss people off",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414319208": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "GRRRRR GRRRR ARF ARF ARF BARK GRRRRRR",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "so you dont get neutered",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2820116164": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Could replace superior duration",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "for like uhhh infernus and uhhhhh vyper and uhhhh other guys",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "339443430": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1113837674": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "shhhhhhh :3",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1250307611": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "owwww these guns hurtttt",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1055679805": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2037039379": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Helps with kills and not being killed",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3028234315": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2407781327": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "I changed my mind its awesome",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "more grrr and bark bark",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2417568017": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2142980412": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2533252781": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1371725689": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Can replace Warp Stone (or if you prefer this over warp stone)",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "like 50/50 on it, just be unstoppable ;3",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2678489038": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "690458959": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2221211450": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2480592370": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 13,
+      "total_matches": 1462,
+      "ability_priority": [
+        {
+          "ability_id": 2717130900,
+          "name": "Boot Kick",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 515791019,
+          "name": "Lycan Curse",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1385849824,
+          "name": "Slam Fire",
+          "avg_ap_all_players": 3.9,
+          "avg_ap_winners": 3.91,
+          "winner_premium_ap": 0.01
+        },
+        {
+          "ability_id": 3983754897,
+          "name": "Entangling Bola",
+          "avg_ap_all_players": 3.22,
+          "avg_ap_winners": 3.29,
+          "winner_premium_ap": 0.08
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            1385849824,
+            1385849824,
+            2717130900,
+            3983754897,
+            1385849824,
+            2717130900,
+            515791019,
+            515791019,
+            2717130900,
+            515791019,
+            515791019,
+            1385849824,
+            2717130900,
+            3983754897,
+            3983754897
+          ],
+          "sequence_names": [
+            "Slam Fire",
+            "Slam Fire",
+            "Boot Kick",
+            "Entangling Bola",
+            "Slam Fire",
+            "Boot Kick",
+            "Lycan Curse",
+            "Lycan Curse",
+            "Boot Kick",
+            "Lycan Curse",
+            "Lycan Curse",
+            "Slam Fire",
+            "Boot Kick",
+            "Entangling Bola",
+            "Entangling Bola"
+          ],
+          "wins": 154,
+          "losses": 125,
+          "matches": 279,
+          "players": 260,
+          "win_rate": 0.552
+        },
+        {
+          "sequence_ids": [
+            1385849824,
+            1385849824,
+            2717130900,
+            3983754897,
+            1385849824,
+            515791019,
+            515791019,
+            515791019,
+            2717130900,
+            2717130900,
+            2717130900,
+            515791019,
+            1385849824,
+            3983754897,
+            3983754897
+          ],
+          "sequence_names": [
+            "Slam Fire",
+            "Slam Fire",
+            "Boot Kick",
+            "Entangling Bola",
+            "Slam Fire",
+            "Lycan Curse",
+            "Lycan Curse",
+            "Lycan Curse",
+            "Boot Kick",
+            "Boot Kick",
+            "Boot Kick",
+            "Lycan Curse",
+            "Slam Fire",
+            "Entangling Bola",
+            "Entangling Bola"
+          ],
+          "wins": 98,
+          "losses": 115,
+          "matches": 213,
+          "players": 200,
+          "win_rate": 0.4601
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Slam Fire",
+            "Slam Fire",
+            "Boot Kick",
+            "Entangling Bola"
+          ],
+          "wins": 482,
+          "matches": 890,
+          "win_rate": 0.5416
+        },
+        {
+          "sequence_names": [
+            "Slam Fire",
+            "Slam Fire",
+            "Boot Kick",
+            "Boot Kick"
+          ],
+          "wins": 258,
+          "matches": 572,
+          "win_rate": 0.451
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 1385849824,
+          "name": "Slam Fire",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2717130900,
+          "name": "Boot Kick",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3983754897,
+          "name": "Entangling Bola",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 515791019,
+          "name": "Lycan Curse",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 1385849824,
+          "name": "Slam Fire",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2717130900,
+          "name": "Boot Kick",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3983754897,
+          "name": "Entangling Bola",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 515791019,
+          "name": "Lycan Curse",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 1385849824,
+          "name": "Slam Fire",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2717130900,
+          "name": "Boot Kick",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3983754897,
+          "name": "Entangling Bola",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 515791019,
+          "name": "Lycan Curse",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

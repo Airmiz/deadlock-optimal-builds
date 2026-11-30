@@ -1,0 +1,1874 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 17,
+    "name": "Grey Talon",
+    "abilities": [
+      {
+        "id": 548943648,
+        "name": "Charged Shot"
+      },
+      {
+        "id": 3452399392,
+        "name": "Rain of Arrows"
+      },
+      {
+        "id": 512733154,
+        "name": "Spirit Snare"
+      },
+      {
+        "id": 3242902780,
+        "name": "Guided Owl"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4764,
+      "matches": 3409,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4458,
+      "matches": 83,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.3548,
+      "matches": 31,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.5,
+      "matches": 8,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 1984,
+    "mean": {
+      "weapon": 2.8,
+      "vitality": 2.94,
+      "spirit": 6.26
+    },
+    "bounds": {
+      "weapon": [
+        1,
+        5
+      ],
+      "vitality": [
+        1,
+        5
+      ],
+      "spirit": [
+        4,
+        8
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Charged Shot",
+        "Rain of Arrows",
+        "Spirit Snare",
+        "Guided Owl"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 13,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1386,
+            "wins": 772,
+            "win_rate": 0.557,
+            "wilson_lb": 0.5307,
+            "score": 0.0543,
+            "wr_delta_pp": 8.06,
+            "avg_buy_time_s": 1954.6,
+            "phase": "late",
+            "avg_sell_time_s": 1916.0,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 548943648,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1625,
+            "wins": 874,
+            "win_rate": 0.5378,
+            "wilson_lb": 0.5135,
+            "score": 0.0372,
+            "wr_delta_pp": 6.15,
+            "avg_buy_time_s": 1932.6,
+            "phase": "late",
+            "avg_sell_time_s": 2032.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "*MUST BUY* Item"
+          },
+          {
+            "item_id": 3077079169,
+            "name": "High-Velocity Rounds",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1453,
+            "wins": 722,
+            "win_rate": 0.4969,
+            "wilson_lb": 0.4712,
+            "score": -0.0051,
+            "wr_delta_pp": 2.05,
+            "avg_buy_time_s": 494.2,
+            "phase": "early",
+            "avg_sell_time_s": 696.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2310,
+            "wins": 1126,
+            "win_rate": 0.4874,
+            "wilson_lb": 0.4671,
+            "score": -0.0093,
+            "wr_delta_pp": 1.11,
+            "avg_buy_time_s": 1590.0,
+            "phase": "late",
+            "avg_sell_time_s": 1805.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "A Must Item for pumping up your Spirit Power",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 2346,
+                "avg_buy_time_min": 7.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 2637,
+                "avg_buy_time_min": 11.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1763073141,
+            "name": "Recharging Rush",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1869,
+            "wins": 911,
+            "win_rate": 0.4874,
+            "wilson_lb": 0.4648,
+            "score": -0.0116,
+            "wr_delta_pp": 1.1,
+            "avg_buy_time_s": 1124.3,
+            "phase": "mid",
+            "avg_sell_time_s": 2537.4,
+            "is_active": false,
+            "cooldown_s": 25.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Replenishes 1 Charged Shot every 20s after dealing 200+ gun dmg to an enemy within 3.5s (easy to trigger). You will have total 5 Godshots during a fight (Total 4 with R.Recharge + 1 via R.Rush)"
+          },
+          {
+            "item_id": 1644605047,
+            "name": "Reactive Barrier",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 630,
+            "wins": 315,
+            "win_rate": 0.5,
+            "wilson_lb": 0.4611,
+            "score": -0.0153,
+            "wr_delta_pp": 2.36,
+            "avg_buy_time_s": 1497.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2202.7,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 400,
+                "avg_buy_time_min": 21.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2661,
+            "wins": 1271,
+            "win_rate": 0.4776,
+            "wilson_lb": 0.4587,
+            "score": -0.0177,
+            "wr_delta_pp": 0.13,
+            "avg_buy_time_s": 1148.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2253.7,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 2753,
+                "avg_buy_time_min": 2.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 668299740,
+            "name": "Rapid Rounds",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 667,
+            "wins": 330,
+            "win_rate": 0.4948,
+            "wilson_lb": 0.4569,
+            "score": -0.0194,
+            "wr_delta_pp": 1.84,
+            "avg_buy_time_s": 472.5,
+            "phase": "early",
+            "avg_sell_time_s": 582.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1024,
+            "wins": 499,
+            "win_rate": 0.4873,
+            "wilson_lb": 0.4568,
+            "score": -0.0196,
+            "wr_delta_pp": 1.09,
+            "avg_buy_time_s": 2006.1,
+            "phase": "late",
+            "avg_sell_time_s": 1947.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 2179,
+                "avg_buy_time_min": 13.1,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3242902780,
+                "imbue_target_share": 0.8
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 2116,
+                "avg_buy_time_min": 24.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 334300056,
+            "name": "Stamina Mastery",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2196,
+            "wins": 1044,
+            "win_rate": 0.4754,
+            "wilson_lb": 0.4546,
+            "score": -0.0218,
+            "wr_delta_pp": -0.1,
+            "avg_buy_time_s": 1229.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2123.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Can get this earlier, an excellent item for Talon. Primary focus is to be dangerous by Mid-Game (with extremely high Spirit Power for Godshot), hence this is purchased later in the build",
+            "lineage_chain": [
+              {
+                "item_id": 4139877411,
+                "name": "Extra Stamina",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/extra_stamina.png",
+                "matches": 1730,
+                "avg_buy_time_min": 14.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2651,
+            "wins": 1255,
+            "win_rate": 0.4734,
+            "wilson_lb": 0.4545,
+            "score": -0.0219,
+            "wr_delta_pp": -0.3,
+            "avg_buy_time_s": 1183.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2074.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 2767,
+                "avg_buy_time_min": 4.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395867183,
+            "name": "Mystic Shot",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1197,
+            "wins": 573,
+            "win_rate": 0.4787,
+            "wilson_lb": 0.4505,
+            "score": -0.0259,
+            "wr_delta_pp": 0.23,
+            "avg_buy_time_s": 816.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2518.5,
+            "is_active": false,
+            "cooldown_s": 8.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "This item combined with Opening Rounds, gives you additional 14 Spirit Power"
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1386,
+            "wins": 772,
+            "win_rate": 0.557,
+            "wilson_lb": 0.5307,
+            "score": 0.0543,
+            "wr_delta_pp": 8.06,
+            "avg_buy_time_s": 1954.6,
+            "phase": "late",
+            "avg_sell_time_s": 1916.0,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 548943648,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1625,
+            "wins": 874,
+            "win_rate": 0.5378,
+            "wilson_lb": 0.5135,
+            "score": 0.0372,
+            "wr_delta_pp": 6.15,
+            "avg_buy_time_s": 1932.6,
+            "phase": "late",
+            "avg_sell_time_s": 2032.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "*MUST BUY* Item"
+          },
+          {
+            "item_id": 3077079169,
+            "name": "High-Velocity Rounds",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1453,
+            "wins": 722,
+            "win_rate": 0.4969,
+            "wilson_lb": 0.4712,
+            "score": -0.0051,
+            "wr_delta_pp": 2.05,
+            "avg_buy_time_s": 494.2,
+            "phase": "early",
+            "avg_sell_time_s": 696.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2310,
+            "wins": 1126,
+            "win_rate": 0.4874,
+            "wilson_lb": 0.4671,
+            "score": -0.0093,
+            "wr_delta_pp": 1.11,
+            "avg_buy_time_s": 1590.0,
+            "phase": "late",
+            "avg_sell_time_s": 1805.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "A Must Item for pumping up your Spirit Power",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 2346,
+                "avg_buy_time_min": 7.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 2637,
+                "avg_buy_time_min": 11.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1763073141,
+            "name": "Recharging Rush",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1869,
+            "wins": 911,
+            "win_rate": 0.4874,
+            "wilson_lb": 0.4648,
+            "score": -0.0116,
+            "wr_delta_pp": 1.1,
+            "avg_buy_time_s": 1124.3,
+            "phase": "mid",
+            "avg_sell_time_s": 2537.4,
+            "is_active": false,
+            "cooldown_s": 25.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Replenishes 1 Charged Shot every 20s after dealing 200+ gun dmg to an enemy within 3.5s (easy to trigger). You will have total 5 Godshots during a fight (Total 4 with R.Recharge + 1 via R.Rush)"
+          },
+          {
+            "item_id": 1644605047,
+            "name": "Reactive Barrier",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 630,
+            "wins": 315,
+            "win_rate": 0.5,
+            "wilson_lb": 0.4611,
+            "score": -0.0153,
+            "wr_delta_pp": 2.36,
+            "avg_buy_time_s": 1497.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2202.7,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 400,
+                "avg_buy_time_min": 21.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2661,
+            "wins": 1271,
+            "win_rate": 0.4776,
+            "wilson_lb": 0.4587,
+            "score": -0.0177,
+            "wr_delta_pp": 0.13,
+            "avg_buy_time_s": 1148.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2253.7,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 2753,
+                "avg_buy_time_min": 2.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1024,
+            "wins": 499,
+            "win_rate": 0.4873,
+            "wilson_lb": 0.4568,
+            "score": -0.0196,
+            "wr_delta_pp": 1.09,
+            "avg_buy_time_s": 2006.1,
+            "phase": "late",
+            "avg_sell_time_s": 1947.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 2179,
+                "avg_buy_time_min": 13.1,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3242902780,
+                "imbue_target_share": 0.8
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 2116,
+                "avg_buy_time_min": 24.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 334300056,
+            "name": "Stamina Mastery",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2196,
+            "wins": 1044,
+            "win_rate": 0.4754,
+            "wilson_lb": 0.4546,
+            "score": -0.0218,
+            "wr_delta_pp": -0.1,
+            "avg_buy_time_s": 1229.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2123.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Can get this earlier, an excellent item for Talon. Primary focus is to be dangerous by Mid-Game (with extremely high Spirit Power for Godshot), hence this is purchased later in the build",
+            "lineage_chain": [
+              {
+                "item_id": 4139877411,
+                "name": "Extra Stamina",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/extra_stamina.png",
+                "matches": 1730,
+                "avg_buy_time_min": 14.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2651,
+            "wins": 1255,
+            "win_rate": 0.4734,
+            "wilson_lb": 0.4545,
+            "score": -0.0219,
+            "wr_delta_pp": -0.3,
+            "avg_buy_time_s": 1183.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2074.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 2767,
+                "avg_buy_time_min": 4.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395867183,
+            "name": "Mystic Shot",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1197,
+            "wins": 573,
+            "win_rate": 0.4787,
+            "wilson_lb": 0.4505,
+            "score": -0.0259,
+            "wr_delta_pp": 0.23,
+            "avg_buy_time_s": 816.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2518.5,
+            "is_active": false,
+            "cooldown_s": 8.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "This item combined with Opening Rounds, gives you additional 14 Spirit Power"
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1948,
+            "wins": 913,
+            "win_rate": 0.4687,
+            "wilson_lb": 0.4466,
+            "score": -0.0298,
+            "wr_delta_pp": -0.77,
+            "avg_buy_time_s": 770.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2480.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2661,
+            "wins": 1271,
+            "win_rate": 0.4776,
+            "wilson_lb": 0.4587,
+            "score": -0.0177,
+            "wr_delta_pp": 0.13,
+            "avg_buy_time_s": 1148.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2253.7,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 2753,
+                "avg_buy_time_min": 2.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1625,
+            "wins": 874,
+            "win_rate": 0.5378,
+            "wilson_lb": 0.5135,
+            "score": 0.0372,
+            "wr_delta_pp": 6.15,
+            "avg_buy_time_s": 1932.6,
+            "phase": "late",
+            "avg_sell_time_s": 2032.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "*MUST BUY* Item"
+          },
+          {
+            "item_id": 334300056,
+            "name": "Stamina Mastery",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2196,
+            "wins": 1044,
+            "win_rate": 0.4754,
+            "wilson_lb": 0.4546,
+            "score": -0.0218,
+            "wr_delta_pp": -0.1,
+            "avg_buy_time_s": 1229.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2123.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Can get this earlier, an excellent item for Talon. Primary focus is to be dangerous by Mid-Game (with extremely high Spirit Power for Godshot), hence this is purchased later in the build",
+            "lineage_chain": [
+              {
+                "item_id": 4139877411,
+                "name": "Extra Stamina",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/extra_stamina.png",
+                "matches": 1730,
+                "avg_buy_time_min": 14.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1948,
+            "wins": 913,
+            "win_rate": 0.4687,
+            "wilson_lb": 0.4466,
+            "score": -0.0298,
+            "wr_delta_pp": -0.77,
+            "avg_buy_time_s": 770.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2480.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1386,
+            "wins": 772,
+            "win_rate": 0.557,
+            "wilson_lb": 0.5307,
+            "score": 0.0543,
+            "wr_delta_pp": 8.06,
+            "avg_buy_time_s": 1954.6,
+            "phase": "late",
+            "avg_sell_time_s": 1916.0,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "build_freq_weight": 1.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 548943648,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 395867183,
+            "name": "Mystic Shot",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1197,
+            "wins": 573,
+            "win_rate": 0.4787,
+            "wilson_lb": 0.4505,
+            "score": -0.0259,
+            "wr_delta_pp": 0.23,
+            "avg_buy_time_s": 816.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2518.5,
+            "is_active": false,
+            "cooldown_s": 8.0,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "This item combined with Opening Rounds, gives you additional 14 Spirit Power"
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2310,
+            "wins": 1126,
+            "win_rate": 0.4874,
+            "wilson_lb": 0.4671,
+            "score": -0.0093,
+            "wr_delta_pp": 1.11,
+            "avg_buy_time_s": 1590.0,
+            "phase": "late",
+            "avg_sell_time_s": 1805.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "A Must Item for pumping up your Spirit Power",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 2346,
+                "avg_buy_time_min": 7.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 2637,
+                "avg_buy_time_min": 11.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2651,
+            "wins": 1255,
+            "win_rate": 0.4734,
+            "wilson_lb": 0.4545,
+            "score": -0.0219,
+            "wr_delta_pp": -0.3,
+            "avg_buy_time_s": 1183.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2074.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 2767,
+                "avg_buy_time_min": 4.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1763073141,
+            "name": "Recharging Rush",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1869,
+            "wins": 911,
+            "win_rate": 0.4874,
+            "wilson_lb": 0.4648,
+            "score": -0.0116,
+            "wr_delta_pp": 1.1,
+            "avg_buy_time_s": 1124.3,
+            "phase": "mid",
+            "avg_sell_time_s": 2537.4,
+            "is_active": false,
+            "cooldown_s": 25.0,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Replenishes 1 Charged Shot every 20s after dealing 200+ gun dmg to an enemy within 3.5s (easy to trigger). You will have total 5 Godshots during a fight (Total 4 with R.Recharge + 1 via R.Rush)"
+          },
+          {
+            "item_id": 1644605047,
+            "name": "Reactive Barrier",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 630,
+            "wins": 315,
+            "win_rate": 0.5,
+            "wilson_lb": 0.4611,
+            "score": -0.0153,
+            "wr_delta_pp": 2.36,
+            "avg_buy_time_s": 1497.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2202.7,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 400,
+                "avg_buy_time_min": 21.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1024,
+            "wins": 499,
+            "win_rate": 0.4873,
+            "wilson_lb": 0.4568,
+            "score": -0.0196,
+            "wr_delta_pp": 1.09,
+            "avg_buy_time_s": 2006.1,
+            "phase": "late",
+            "avg_sell_time_s": 1947.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 1.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 2179,
+                "avg_buy_time_min": 13.1,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3242902780,
+                "imbue_target_share": 0.8
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 2116,
+                "avg_buy_time_min": 24.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 755740,
+            "name": "SN|P3R : Spirit Godshot v2 (Old Top Daily Bugged)",
+            "win_rate": 0.4622,
+            "matches": 225
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "2064029594": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Extra Spirit Power helps in strengthening your Godshot even further. Combined with Mystic Shot, you receive additional 14 Spirit Power. Can revert to Sharpshooter, if preferred.",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3331811235": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4104549924": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1998374645": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3776945997": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 3242902780,
+          "imbue_target_share": 0.8
+        },
+        "2152872419": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "*Can be skipped* Buffed now with Bullet Velocity & Weapon Damage + triggers Recharging Rush easily. You can skip if : 1) focusing on fast Spirit Spikes 2) Prefer Opening Rounds/Swift Striker",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "805079544": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1763073141": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Replenishes 1 Charged Shot every 20s after dealing 200+ gun dmg to an enemy within 3.5s (easy to trigger). You will have total 5 Godshots during a fight (Total 4 with R.Recharge + 1 via R.Rush)",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "787198704": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "A Must Item for pumping up your Spirit Power",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "334300056": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Can get this earlier, an excellent item for Talon. Primary focus is to be dangerous by Mid-Game (with extremely high Spirit Power for Godshot), hence this is purchased later in the build",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3140772621": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "343572757": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "*MUST BUY* Item",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3577481646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 548943648,
+          "imbue_target_share": 1.0
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Can replace one 1600 Gun to get this. Ideally keep Recharging Rush, to ensure your Godshot supplies dont run out",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2820116164": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1292979587": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Remains a Good choice for Spirit Talon, get this Mid game for +24 Spirit for Godshot + Extra Fire Rate",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 548943648,
+          "imbue_target_share": 1.0
+        },
+        "2717651715": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Increase your Rain of Arrows Duration",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "For a Huge Spirit Snare Trap",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "677738769": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2922054143": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2061878743": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3144988365": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1009965641": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395867183": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "This item combined with Opening Rounds, gives you additional 14 Spirit Power",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1932939246": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3884003354": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 7,
+      "total_matches": 534,
+      "ability_priority": [
+        {
+          "ability_id": 548943648,
+          "name": "Charged Shot",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 3242902780,
+          "name": "Guided Owl",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 512733154,
+          "name": "Spirit Snare",
+          "avg_ap_all_players": 3.8,
+          "avg_ap_winners": 3.86,
+          "winner_premium_ap": 0.06
+        },
+        {
+          "ability_id": 3452399392,
+          "name": "Rain of Arrows",
+          "avg_ap_all_players": 3.24,
+          "avg_ap_winners": 3.27,
+          "winner_premium_ap": 0.03
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Charged Shot",
+            "Charged Shot",
+            "Rain of Arrows",
+            "Spirit Snare"
+          ],
+          "wins": 241,
+          "matches": 479,
+          "win_rate": 0.5031
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 548943648,
+          "name": "Charged Shot",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3452399392,
+          "name": "Rain of Arrows",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 512733154,
+          "name": "Spirit Snare",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3242902780,
+          "name": "Guided Owl",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 548943648,
+          "name": "Charged Shot",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3452399392,
+          "name": "Rain of Arrows",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 512733154,
+          "name": "Spirit Snare",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3242902780,
+          "name": "Guided Owl",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 548943648,
+          "name": "Charged Shot",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3452399392,
+          "name": "Rain of Arrows",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 512733154,
+          "name": "Spirit Snare",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3242902780,
+          "name": "Guided Owl",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

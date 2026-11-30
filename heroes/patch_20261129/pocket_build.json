@@ -1,0 +1,1935 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 50,
+    "name": "Pocket",
+    "abilities": [
+      {
+        "id": 938149308,
+        "name": "Barrage"
+      },
+      {
+        "id": 1976701714,
+        "name": "Flying Cloak"
+      },
+      {
+        "id": 3747867012,
+        "name": "Enchanter's Satchel"
+      },
+      {
+        "id": 2954330093,
+        "name": "Affliction"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4327,
+      "matches": 3601,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4301,
+      "matches": 93,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.2917,
+      "matches": 24,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.3333,
+      "matches": 3,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 2218,
+    "mean": {
+      "weapon": 1.72,
+      "vitality": 3.45,
+      "spirit": 6.82
+    },
+    "bounds": {
+      "weapon": [
+        0,
+        4
+      ],
+      "vitality": [
+        1,
+        5
+      ],
+      "spirit": [
+        5,
+        9
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Barrage",
+        "Flying Cloak",
+        "Enchanter's Satchel",
+        "Affliction"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 19,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 2533252781,
+            "name": "Ethereal Shift",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 611,
+            "wins": 332,
+            "win_rate": 0.5434,
+            "wilson_lb": 0.5037,
+            "score": 0.0711,
+            "wr_delta_pp": 11.07,
+            "avg_buy_time_s": 2082.3,
+            "phase": "late",
+            "avg_sell_time_s": 2224.1,
+            "is_active": true,
+            "cooldown_s": 37.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 938,
+            "wins": 480,
+            "win_rate": 0.5117,
+            "wilson_lb": 0.4798,
+            "score": 0.0471,
+            "wr_delta_pp": 7.91,
+            "avg_buy_time_s": 1977.3,
+            "phase": "late",
+            "avg_sell_time_s": 2320.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 970,
+                "avg_buy_time_min": 10.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 1118,
+                "avg_buy_time_min": 16.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 649,
+            "wins": 335,
+            "win_rate": 0.5162,
+            "wilson_lb": 0.4777,
+            "score": 0.0451,
+            "wr_delta_pp": 8.35,
+            "avg_buy_time_s": 2019.6,
+            "phase": "late",
+            "avg_sell_time_s": 2336.7,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 1815,
+                "avg_buy_time_min": 8.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2246,
+            "wins": 1071,
+            "win_rate": 0.4768,
+            "wilson_lb": 0.4562,
+            "score": 0.0236,
+            "wr_delta_pp": 4.42,
+            "avg_buy_time_s": 1665.8,
+            "phase": "late",
+            "avg_sell_time_s": 1461.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2418,
+            "wins": 1106,
+            "win_rate": 0.4574,
+            "wilson_lb": 0.4376,
+            "score": 0.005,
+            "wr_delta_pp": 2.47,
+            "avg_buy_time_s": 1615.7,
+            "phase": "late",
+            "avg_sell_time_s": 1849.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 2661,
+                "avg_buy_time_min": 15.5,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2954330093,
+                "imbue_target_share": 0.8
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1594,
+            "wins": 732,
+            "win_rate": 0.4592,
+            "wilson_lb": 0.4349,
+            "score": 0.0022,
+            "wr_delta_pp": 2.66,
+            "avg_buy_time_s": 1951.1,
+            "phase": "late",
+            "avg_sell_time_s": 2055.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 2338,
+                "avg_buy_time_min": 17.2,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2954330093,
+                "imbue_target_share": 0.5
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 2721,
+                "avg_buy_time_min": 21.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 600033864,
+            "name": "Majestic Leap",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2020,
+            "wins": 911,
+            "win_rate": 0.451,
+            "wilson_lb": 0.4294,
+            "score": -0.0033,
+            "wr_delta_pp": 1.83,
+            "avg_buy_time_s": 1186.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2415.9,
+            "is_active": true,
+            "cooldown_s": 45.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2454,
+            "wins": 1097,
+            "win_rate": 0.447,
+            "wilson_lb": 0.4275,
+            "score": -0.0052,
+            "wr_delta_pp": 1.44,
+            "avg_buy_time_s": 1518.5,
+            "phase": "late",
+            "avg_sell_time_s": 2451.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 1904,
+                "avg_buy_time_min": 21.3,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2081037738,
+            "name": "Mystic Vulnerability",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 788,
+            "wins": 363,
+            "win_rate": 0.4607,
+            "wilson_lb": 0.4261,
+            "score": -0.0065,
+            "wr_delta_pp": 2.8,
+            "avg_buy_time_s": 1093.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2073.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1483,
+            "wins": 663,
+            "win_rate": 0.4471,
+            "wilson_lb": 0.4219,
+            "score": -0.0107,
+            "wr_delta_pp": 1.44,
+            "avg_buy_time_s": 1101.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2310.1,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2948,
+            "wins": 1289,
+            "win_rate": 0.4372,
+            "wilson_lb": 0.4194,
+            "score": -0.0132,
+            "wr_delta_pp": 0.46,
+            "avg_buy_time_s": 1136.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2645.6,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 3090,
+                "avg_buy_time_min": 3.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1508,
+            "wins": 667,
+            "win_rate": 0.4423,
+            "wilson_lb": 0.4174,
+            "score": -0.0152,
+            "wr_delta_pp": 0.97,
+            "avg_buy_time_s": 790.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2281.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 2533252781,
+            "name": "Ethereal Shift",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 611,
+            "wins": 332,
+            "win_rate": 0.5434,
+            "wilson_lb": 0.5037,
+            "score": 0.0711,
+            "wr_delta_pp": 11.07,
+            "avg_buy_time_s": 2082.3,
+            "phase": "late",
+            "avg_sell_time_s": 2224.1,
+            "is_active": true,
+            "cooldown_s": 37.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 938,
+            "wins": 480,
+            "win_rate": 0.5117,
+            "wilson_lb": 0.4798,
+            "score": 0.0471,
+            "wr_delta_pp": 7.91,
+            "avg_buy_time_s": 1977.3,
+            "phase": "late",
+            "avg_sell_time_s": 2320.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 970,
+                "avg_buy_time_min": 10.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 1118,
+                "avg_buy_time_min": 16.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 649,
+            "wins": 335,
+            "win_rate": 0.5162,
+            "wilson_lb": 0.4777,
+            "score": 0.0451,
+            "wr_delta_pp": 8.35,
+            "avg_buy_time_s": 2019.6,
+            "phase": "late",
+            "avg_sell_time_s": 2336.7,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 1815,
+                "avg_buy_time_min": 8.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2246,
+            "wins": 1071,
+            "win_rate": 0.4768,
+            "wilson_lb": 0.4562,
+            "score": 0.0236,
+            "wr_delta_pp": 4.42,
+            "avg_buy_time_s": 1665.8,
+            "phase": "late",
+            "avg_sell_time_s": 1461.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2418,
+            "wins": 1106,
+            "win_rate": 0.4574,
+            "wilson_lb": 0.4376,
+            "score": 0.005,
+            "wr_delta_pp": 2.47,
+            "avg_buy_time_s": 1615.7,
+            "phase": "late",
+            "avg_sell_time_s": 1849.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 2661,
+                "avg_buy_time_min": 15.5,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2954330093,
+                "imbue_target_share": 0.8
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1594,
+            "wins": 732,
+            "win_rate": 0.4592,
+            "wilson_lb": 0.4349,
+            "score": 0.0022,
+            "wr_delta_pp": 2.66,
+            "avg_buy_time_s": 1951.1,
+            "phase": "late",
+            "avg_sell_time_s": 2055.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 2338,
+                "avg_buy_time_min": 17.2,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2954330093,
+                "imbue_target_share": 0.5
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 2721,
+                "avg_buy_time_min": 21.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 600033864,
+            "name": "Majestic Leap",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2020,
+            "wins": 911,
+            "win_rate": 0.451,
+            "wilson_lb": 0.4294,
+            "score": -0.0033,
+            "wr_delta_pp": 1.83,
+            "avg_buy_time_s": 1186.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2415.9,
+            "is_active": true,
+            "cooldown_s": 45.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2454,
+            "wins": 1097,
+            "win_rate": 0.447,
+            "wilson_lb": 0.4275,
+            "score": -0.0052,
+            "wr_delta_pp": 1.44,
+            "avg_buy_time_s": 1518.5,
+            "phase": "late",
+            "avg_sell_time_s": 2451.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 1904,
+                "avg_buy_time_min": 21.3,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1483,
+            "wins": 663,
+            "win_rate": 0.4471,
+            "wilson_lb": 0.4219,
+            "score": -0.0107,
+            "wr_delta_pp": 1.44,
+            "avg_buy_time_s": 1101.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2310.1,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2948,
+            "wins": 1289,
+            "win_rate": 0.4372,
+            "wilson_lb": 0.4194,
+            "score": -0.0132,
+            "wr_delta_pp": 0.46,
+            "avg_buy_time_s": 1136.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2645.6,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 3090,
+                "avg_buy_time_min": 3.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3862866912,
+            "name": "Restorative Shot",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1326,
+            "wins": 586,
+            "win_rate": 0.4419,
+            "wilson_lb": 0.4154,
+            "score": -0.0173,
+            "wr_delta_pp": 0.93,
+            "avg_buy_time_s": 170.7,
+            "phase": "early",
+            "avg_sell_time_s": 1691.2,
+            "is_active": false,
+            "cooldown_s": 6.0,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 709540378,
+            "name": "Cultist Sacrifice",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2170,
+            "wins": 926,
+            "win_rate": 0.4267,
+            "wilson_lb": 0.4061,
+            "score": -0.0266,
+            "wr_delta_pp": -0.59,
+            "avg_buy_time_s": 661.3,
+            "phase": "early",
+            "avg_sell_time_s": 2243.3,
+            "is_active": true,
+            "cooldown_s": 270.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1009965641,
+                "name": "Monster Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/monster_rounds.png",
+                "matches": 2267,
+                "avg_buy_time_min": 5.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2454,
+            "wins": 1097,
+            "win_rate": 0.447,
+            "wilson_lb": 0.4275,
+            "score": -0.0052,
+            "wr_delta_pp": 1.44,
+            "avg_buy_time_s": 1518.5,
+            "phase": "late",
+            "avg_sell_time_s": 2451.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 1904,
+                "avg_buy_time_min": 21.3,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2829638276,
+            "name": "Extra Regen",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1340,
+            "wins": 575,
+            "win_rate": 0.4291,
+            "wilson_lb": 0.4028,
+            "score": -0.0298,
+            "wr_delta_pp": -0.36,
+            "avg_buy_time_s": 168.0,
+            "phase": "early",
+            "avg_sell_time_s": 1714.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2948,
+            "wins": 1289,
+            "win_rate": 0.4372,
+            "wilson_lb": 0.4194,
+            "score": -0.0132,
+            "wr_delta_pp": 0.46,
+            "avg_buy_time_s": 1136.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2645.6,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 3090,
+                "avg_buy_time_min": 3.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2246,
+            "wins": 1071,
+            "win_rate": 0.4768,
+            "wilson_lb": 0.4562,
+            "score": 0.0236,
+            "wr_delta_pp": 4.42,
+            "avg_buy_time_s": 1665.8,
+            "phase": "late",
+            "avg_sell_time_s": 1461.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1483,
+            "wins": 663,
+            "win_rate": 0.4471,
+            "wilson_lb": 0.4219,
+            "score": -0.0107,
+            "wr_delta_pp": 1.44,
+            "avg_buy_time_s": 1101.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2310.1,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2418,
+            "wins": 1106,
+            "win_rate": 0.4574,
+            "wilson_lb": 0.4376,
+            "score": 0.005,
+            "wr_delta_pp": 2.47,
+            "avg_buy_time_s": 1615.7,
+            "phase": "late",
+            "avg_sell_time_s": 1849.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 2661,
+                "avg_buy_time_min": 15.5,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2954330093,
+                "imbue_target_share": 0.8
+              }
+            ]
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 649,
+            "wins": 335,
+            "win_rate": 0.5162,
+            "wilson_lb": 0.4777,
+            "score": 0.0451,
+            "wr_delta_pp": 8.35,
+            "avg_buy_time_s": 2019.6,
+            "phase": "late",
+            "avg_sell_time_s": 2336.7,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 1815,
+                "avg_buy_time_min": 8.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 709540378,
+            "name": "Cultist Sacrifice",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2170,
+            "wins": 926,
+            "win_rate": 0.4267,
+            "wilson_lb": 0.4061,
+            "score": -0.0266,
+            "wr_delta_pp": -0.59,
+            "avg_buy_time_s": 661.3,
+            "phase": "early",
+            "avg_sell_time_s": 2243.3,
+            "is_active": true,
+            "cooldown_s": 270.0,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1009965641,
+                "name": "Monster Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/monster_rounds.png",
+                "matches": 2267,
+                "avg_buy_time_min": 5.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1508,
+            "wins": 667,
+            "win_rate": 0.4423,
+            "wilson_lb": 0.4174,
+            "score": -0.0152,
+            "wr_delta_pp": 0.97,
+            "avg_buy_time_s": 790.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2281.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1235347618,
+            "name": "Battle Vest",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 971,
+            "wins": 405,
+            "win_rate": 0.4171,
+            "wilson_lb": 0.3865,
+            "score": -0.0462,
+            "wr_delta_pp": -1.56,
+            "avg_buy_time_s": 544.1,
+            "phase": "early",
+            "avg_sell_time_s": 2289.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2081037738,
+            "name": "Mystic Vulnerability",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 788,
+            "wins": 363,
+            "win_rate": 0.4607,
+            "wilson_lb": 0.4261,
+            "score": -0.0065,
+            "wr_delta_pp": 2.8,
+            "avg_buy_time_s": 1093.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2073.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 2533252781,
+            "name": "Ethereal Shift",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 611,
+            "wins": 332,
+            "win_rate": 0.5434,
+            "wilson_lb": 0.5037,
+            "score": 0.0711,
+            "wr_delta_pp": 11.07,
+            "avg_buy_time_s": 2082.3,
+            "phase": "late",
+            "avg_sell_time_s": 2224.1,
+            "is_active": true,
+            "cooldown_s": 37.0,
+            "imbue": null,
+            "build_freq_weight": 14.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 207750,
+            "name": "Dew",
+            "win_rate": 0.4748,
+            "matches": 238
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1009965641": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1998374645": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1976391348": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "709540378": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395867183": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1710079648": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "alternative to resto, should prolly buy",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2059712766": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2081037738": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1925087134": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "sell later once u get max satchel",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 2954330093,
+          "imbue_target_share": 0.5
+        },
+        "754480263": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 2954330093,
+          "imbue_target_share": 0.8
+        },
+        "3970837787": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "343572757": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2717651715": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "600033864": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2533252781": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3884003354": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "865846625": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3812615317": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361811174": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2820116164": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "good if you spec gold into ult bot",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2221211450": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "sell swift striker for this",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "619484391": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3190916303": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1235347618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3294954488": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "can go point blank/cultist instead",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 938149308,
+          "imbue_target_share": 1.0
+        },
+        "3357231760": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "can rush earlier (20-25k nw) if mo enemy team or hatecrimed",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "677738769": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if buy, must have expansion and duration",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "mo krill, curse",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "utility for someone strong",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 9,
+      "total_matches": 1272,
+      "ability_priority": [
+        {
+          "ability_id": 938149308,
+          "name": "Barrage",
+          "avg_ap_all_players": 3.96,
+          "avg_ap_winners": 3.95,
+          "winner_premium_ap": -0.0
+        },
+        {
+          "ability_id": 1976701714,
+          "name": "Flying Cloak",
+          "avg_ap_all_players": 3.93,
+          "avg_ap_winners": 3.93,
+          "winner_premium_ap": -0.01
+        },
+        {
+          "ability_id": 2954330093,
+          "name": "Affliction",
+          "avg_ap_all_players": 3.73,
+          "avg_ap_winners": 3.8,
+          "winner_premium_ap": 0.07
+        },
+        {
+          "ability_id": 3747867012,
+          "name": "Enchanter's Satchel",
+          "avg_ap_all_players": 3.6,
+          "avg_ap_winners": 3.69,
+          "winner_premium_ap": 0.08
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            1976701714,
+            1976701714,
+            3747867012,
+            3747867012,
+            938149308,
+            3747867012,
+            2954330093,
+            1976701714,
+            1976701714,
+            938149308,
+            938149308,
+            938149308,
+            3747867012,
+            2954330093,
+            2954330093
+          ],
+          "sequence_names": [
+            "Flying Cloak",
+            "Flying Cloak",
+            "Enchanter's Satchel",
+            "Enchanter's Satchel",
+            "Barrage",
+            "Enchanter's Satchel",
+            "Affliction",
+            "Flying Cloak",
+            "Flying Cloak",
+            "Barrage",
+            "Barrage",
+            "Barrage",
+            "Enchanter's Satchel",
+            "Affliction",
+            "Affliction"
+          ],
+          "wins": 97,
+          "losses": 128,
+          "matches": 225,
+          "players": 209,
+          "win_rate": 0.4311
+        },
+        {
+          "sequence_ids": [
+            1976701714,
+            1976701714,
+            3747867012,
+            3747867012,
+            938149308,
+            3747867012,
+            2954330093,
+            1976701714,
+            1976701714,
+            938149308,
+            938149308,
+            938149308,
+            2954330093,
+            2954330093,
+            2954330093
+          ],
+          "sequence_names": [
+            "Flying Cloak",
+            "Flying Cloak",
+            "Enchanter's Satchel",
+            "Enchanter's Satchel",
+            "Barrage",
+            "Enchanter's Satchel",
+            "Affliction",
+            "Flying Cloak",
+            "Flying Cloak",
+            "Barrage",
+            "Barrage",
+            "Barrage",
+            "Affliction",
+            "Affliction",
+            "Affliction"
+          ],
+          "wins": 137,
+          "losses": 187,
+          "matches": 324,
+          "players": 299,
+          "win_rate": 0.4228
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Flying Cloak",
+            "Flying Cloak",
+            "Enchanter's Satchel",
+            "Enchanter's Satchel"
+          ],
+          "wins": 514,
+          "matches": 1138,
+          "win_rate": 0.4517
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 938149308,
+          "name": "Barrage",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1976701714,
+          "name": "Flying Cloak",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3747867012,
+          "name": "Enchanter's Satchel",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2954330093,
+          "name": "Affliction",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 938149308,
+          "name": "Barrage",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1976701714,
+          "name": "Flying Cloak",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3747867012,
+          "name": "Enchanter's Satchel",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2954330093,
+          "name": "Affliction",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 938149308,
+          "name": "Barrage",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1976701714,
+          "name": "Flying Cloak",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3747867012,
+          "name": "Enchanter's Satchel",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2954330093,
+          "name": "Affliction",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

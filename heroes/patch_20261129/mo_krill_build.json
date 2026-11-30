@@ -1,0 +1,2006 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 18,
+    "name": "Mo & Krill",
+    "abilities": [
+      {
+        "id": 1454278799,
+        "name": "Scorn"
+      },
+      {
+        "id": 2406758797,
+        "name": "Burrow"
+      },
+      {
+        "id": 1914797280,
+        "name": "Sand Blast"
+      },
+      {
+        "id": 1917840730,
+        "name": "Combo"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4799,
+      "matches": 2882,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4342,
+      "matches": 76,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.5769,
+      "matches": 26,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.3333,
+      "matches": 6,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 1663,
+    "mean": {
+      "weapon": 0.22,
+      "vitality": 4.77,
+      "spirit": 7.01
+    },
+    "bounds": {
+      "weapon": [
+        0,
+        2
+      ],
+      "vitality": [
+        3,
+        7
+      ],
+      "spirit": [
+        5,
+        9
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Scorn",
+        "Burrow",
+        "Sand Blast",
+        "Combo"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 16,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 2417568017,
+            "name": "Scourge",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 628,
+            "wins": 372,
+            "win_rate": 0.5924,
+            "wilson_lb": 0.5535,
+            "score": 0.0736,
+            "wr_delta_pp": 11.25,
+            "avg_buy_time_s": 1905.8,
+            "phase": "late",
+            "avg_sell_time_s": 2098.9,
+            "is_active": true,
+            "cooldown_s": 35.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "nerfed but do not let anyone tell you its bad on mo now, still gives resist and has good damage"
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 606,
+            "wins": 355,
+            "win_rate": 0.5858,
+            "wilson_lb": 0.5462,
+            "score": 0.0663,
+            "wr_delta_pp": 10.59,
+            "avg_buy_time_s": 1906.1,
+            "phase": "late",
+            "avg_sell_time_s": 1871.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "spirit shred, makes you scale in long fights better, also pretty good spirit resist,",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 486,
+                "avg_buy_time_min": 23.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 934,
+            "wins": 509,
+            "win_rate": 0.545,
+            "wilson_lb": 0.5129,
+            "score": 0.033,
+            "wr_delta_pp": 6.51,
+            "avg_buy_time_s": 1787.1,
+            "phase": "late",
+            "avg_sell_time_s": 2246.8,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "use this directly after you scorn, deletes opponent's indom, and holds them inplace for entire burrow duration",
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 1630,
+                "avg_buy_time_min": 11.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1185,
+            "wins": 626,
+            "win_rate": 0.5283,
+            "wilson_lb": 0.4998,
+            "score": 0.0199,
+            "wr_delta_pp": 4.84,
+            "avg_buy_time_s": 1853.1,
+            "phase": "late",
+            "avg_sell_time_s": 1949.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "buy this if u have atleast 3 actives, or if ur hard hard slot locked and need to spend money",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 1579,
+                "avg_buy_time_min": 19.5,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1454278799,
+                "imbue_target_share": 0.8
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 1792,
+                "avg_buy_time_min": 23.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 584,
+            "wins": 306,
+            "win_rate": 0.524,
+            "wilson_lb": 0.4834,
+            "score": 0.0036,
+            "wr_delta_pp": 4.41,
+            "avg_buy_time_s": 1878.1,
+            "phase": "late",
+            "avg_sell_time_s": 2114.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "with duration, it technically has 2.88x scaling, BUT after 1.5 seconds of burrow people can freely dash out of it, so its not worth it",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 878,
+                "avg_buy_time_min": 11.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 842,
+                "avg_buy_time_min": 19.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2107,
+            "wins": 1045,
+            "win_rate": 0.496,
+            "wilson_lb": 0.4746,
+            "score": -0.0052,
+            "wr_delta_pp": 1.61,
+            "avg_buy_time_s": 856.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2900.2,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Torment is the most core core of any item mo can get, very good damage and your only way of passive damage."
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 638,
+            "wins": 326,
+            "win_rate": 0.511,
+            "wilson_lb": 0.4722,
+            "score": -0.0076,
+            "wr_delta_pp": 3.11,
+            "avg_buy_time_s": 1681.5,
+            "phase": "late",
+            "avg_sell_time_s": 2056.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "works on every single part of Mo's kit, aswell as actives like warpstone and scourge, increases healing almost as much as tankbuster",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 929,
+                "avg_buy_time_min": 6.3,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1454278799,
+                "imbue_target_share": 1.0
+              }
+            ]
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1145,
+            "wins": 571,
+            "win_rate": 0.4987,
+            "wilson_lb": 0.4698,
+            "score": -0.0101,
+            "wr_delta_pp": 1.88,
+            "avg_buy_time_s": 1186.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2311.9,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "good against fliers, mina, and seven, or just games you're struggling to get combo's"
+          },
+          {
+            "item_id": 3585132399,
+            "name": "Fortitude",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 605,
+            "wins": 308,
+            "win_rate": 0.5091,
+            "wilson_lb": 0.4693,
+            "score": -0.0106,
+            "wr_delta_pp": 2.92,
+            "avg_buy_time_s": 1158.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2408.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Faster rotates+start all fights at full hp, never have to reset, skip if behind",
+            "lineage_chain": [
+              {
+                "item_id": 3633614685,
+                "name": "Extra Health",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/extra_health.png",
+                "matches": 450,
+                "avg_buy_time_min": 12.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3074274290,
+            "name": "Trophy Collector",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1537,
+            "wins": 758,
+            "win_rate": 0.4932,
+            "wilson_lb": 0.4682,
+            "score": -0.0117,
+            "wr_delta_pp": 1.33,
+            "avg_buy_time_s": 527.6,
+            "phase": "early",
+            "avg_sell_time_s": 2374.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Only buy ONE of trophy collecter or enduring speed (im looking at you palmer)",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 1782,
+                "avg_buy_time_min": 7.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1123,
+            "wins": 557,
+            "win_rate": 0.496,
+            "wilson_lb": 0.4668,
+            "score": -0.0131,
+            "wr_delta_pp": 1.61,
+            "avg_buy_time_s": 1493.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2393.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "AMAZING CARD, very high base spirit res, highly discourage buying other spirit res INSTEAD of this card, buy it with other cards"
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1676,
+            "wins": 821,
+            "win_rate": 0.4899,
+            "wilson_lb": 0.466,
+            "score": -0.0139,
+            "wr_delta_pp": 1.0,
+            "avg_buy_time_s": 887.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2469.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "good heal and good antiheal, not much more to say, higher rank you are less optional this becomes, (sellable)"
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 2417568017,
+            "name": "Scourge",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 628,
+            "wins": 372,
+            "win_rate": 0.5924,
+            "wilson_lb": 0.5535,
+            "score": 0.0736,
+            "wr_delta_pp": 11.25,
+            "avg_buy_time_s": 1905.8,
+            "phase": "late",
+            "avg_sell_time_s": 2098.9,
+            "is_active": true,
+            "cooldown_s": 35.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "nerfed but do not let anyone tell you its bad on mo now, still gives resist and has good damage"
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 606,
+            "wins": 355,
+            "win_rate": 0.5858,
+            "wilson_lb": 0.5462,
+            "score": 0.0663,
+            "wr_delta_pp": 10.59,
+            "avg_buy_time_s": 1906.1,
+            "phase": "late",
+            "avg_sell_time_s": 1871.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "spirit shred, makes you scale in long fights better, also pretty good spirit resist,",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 486,
+                "avg_buy_time_min": 23.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 934,
+            "wins": 509,
+            "win_rate": 0.545,
+            "wilson_lb": 0.5129,
+            "score": 0.033,
+            "wr_delta_pp": 6.51,
+            "avg_buy_time_s": 1787.1,
+            "phase": "late",
+            "avg_sell_time_s": 2246.8,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "use this directly after you scorn, deletes opponent's indom, and holds them inplace for entire burrow duration",
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 1630,
+                "avg_buy_time_min": 11.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1185,
+            "wins": 626,
+            "win_rate": 0.5283,
+            "wilson_lb": 0.4998,
+            "score": 0.0199,
+            "wr_delta_pp": 4.84,
+            "avg_buy_time_s": 1853.1,
+            "phase": "late",
+            "avg_sell_time_s": 1949.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "buy this if u have atleast 3 actives, or if ur hard hard slot locked and need to spend money",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 1579,
+                "avg_buy_time_min": 19.5,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1454278799,
+                "imbue_target_share": 0.8
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 1792,
+                "avg_buy_time_min": 23.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 584,
+            "wins": 306,
+            "win_rate": 0.524,
+            "wilson_lb": 0.4834,
+            "score": 0.0036,
+            "wr_delta_pp": 4.41,
+            "avg_buy_time_s": 1878.1,
+            "phase": "late",
+            "avg_sell_time_s": 2114.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "with duration, it technically has 2.88x scaling, BUT after 1.5 seconds of burrow people can freely dash out of it, so its not worth it",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 878,
+                "avg_buy_time_min": 11.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 842,
+                "avg_buy_time_min": 19.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2107,
+            "wins": 1045,
+            "win_rate": 0.496,
+            "wilson_lb": 0.4746,
+            "score": -0.0052,
+            "wr_delta_pp": 1.61,
+            "avg_buy_time_s": 856.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2900.2,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Torment is the most core core of any item mo can get, very good damage and your only way of passive damage."
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 638,
+            "wins": 326,
+            "win_rate": 0.511,
+            "wilson_lb": 0.4722,
+            "score": -0.0076,
+            "wr_delta_pp": 3.11,
+            "avg_buy_time_s": 1681.5,
+            "phase": "late",
+            "avg_sell_time_s": 2056.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "works on every single part of Mo's kit, aswell as actives like warpstone and scourge, increases healing almost as much as tankbuster",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 929,
+                "avg_buy_time_min": 6.3,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1454278799,
+                "imbue_target_share": 1.0
+              }
+            ]
+          },
+          {
+            "item_id": 3074274290,
+            "name": "Trophy Collector",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1537,
+            "wins": 758,
+            "win_rate": 0.4932,
+            "wilson_lb": 0.4682,
+            "score": -0.0117,
+            "wr_delta_pp": 1.33,
+            "avg_buy_time_s": 527.6,
+            "phase": "early",
+            "avg_sell_time_s": 2374.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Only buy ONE of trophy collecter or enduring speed (im looking at you palmer)",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 1782,
+                "avg_buy_time_min": 7.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1123,
+            "wins": 557,
+            "win_rate": 0.496,
+            "wilson_lb": 0.4668,
+            "score": -0.0131,
+            "wr_delta_pp": 1.61,
+            "avg_buy_time_s": 1493.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2393.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "AMAZING CARD, very high base spirit res, highly discourage buying other spirit res INSTEAD of this card, buy it with other cards"
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1676,
+            "wins": 821,
+            "win_rate": 0.4899,
+            "wilson_lb": 0.466,
+            "score": -0.0139,
+            "wr_delta_pp": 1.0,
+            "avg_buy_time_s": 887.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2469.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "good heal and good antiheal, not much more to say, higher rank you are less optional this becomes, (sellable)"
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1315,
+            "wins": 644,
+            "win_rate": 0.4897,
+            "wilson_lb": 0.4628,
+            "score": -0.0171,
+            "wr_delta_pp": 0.99,
+            "avg_buy_time_s": 1545.6,
+            "phase": "late",
+            "avg_sell_time_s": 2302.1,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Buy earlier or later depending on if you can proc it (165 damage, 107 spirit power)",
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 2264,
+                "avg_buy_time_min": 2.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 84321454,
+            "name": "Quicksilver Reload",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1894,
+            "wins": 907,
+            "win_rate": 0.4789,
+            "wilson_lb": 0.4564,
+            "score": -0.0234,
+            "wr_delta_pp": -0.1,
+            "avg_buy_time_s": 381.8,
+            "phase": "early",
+            "avg_sell_time_s": 2234.4,
+            "is_active": false,
+            "cooldown_s": 18.0,
+            "imbue": "imbue_active",
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Adds hundreds of healing to each Scorn, scales nicely with spirit, but optional if u want it early",
+            "imbue_target_id": 1454278799,
+            "imbue_target_share": 1.0
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1676,
+            "wins": 821,
+            "win_rate": 0.4899,
+            "wilson_lb": 0.466,
+            "score": -0.0139,
+            "wr_delta_pp": 1.0,
+            "avg_buy_time_s": 887.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2469.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "good heal and good antiheal, not much more to say, higher rank you are less optional this becomes, (sellable)"
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1408,
+            "wins": 678,
+            "win_rate": 0.4815,
+            "wilson_lb": 0.4555,
+            "score": -0.0244,
+            "wr_delta_pp": 0.17,
+            "avg_buy_time_s": 1441.4,
+            "phase": "mid",
+            "avg_sell_time_s": 1929.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "If your too lazy to go to his twitch, the whole spiel is that duration is just unneeded on Mo, 99% of combos dont need that extra one second to kill, and that 1% isnt worth spending 3200 souls,",
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 1009,
+                "avg_buy_time_min": 20.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1917840730,
+                "imbue_target_share": 1.0
+              }
+            ]
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1123,
+            "wins": 557,
+            "win_rate": 0.496,
+            "wilson_lb": 0.4668,
+            "score": -0.0131,
+            "wr_delta_pp": 1.61,
+            "avg_buy_time_s": 1493.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2393.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "AMAZING CARD, very high base spirit res, highly discourage buying other spirit res INSTEAD of this card, buy it with other cards"
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 606,
+            "wins": 355,
+            "win_rate": 0.5858,
+            "wilson_lb": 0.5462,
+            "score": 0.0663,
+            "wr_delta_pp": 10.59,
+            "avg_buy_time_s": 1906.1,
+            "phase": "late",
+            "avg_sell_time_s": 1871.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "spirit shred, makes you scale in long fights better, also pretty good spirit resist,",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 486,
+                "avg_buy_time_min": 23.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2417568017,
+            "name": "Scourge",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 628,
+            "wins": 372,
+            "win_rate": 0.5924,
+            "wilson_lb": 0.5535,
+            "score": 0.0736,
+            "wr_delta_pp": 11.25,
+            "avg_buy_time_s": 1905.8,
+            "phase": "late",
+            "avg_sell_time_s": 2098.9,
+            "is_active": true,
+            "cooldown_s": 35.0,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "nerfed but do not let anyone tell you its bad on mo now, still gives resist and has good damage"
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1315,
+            "wins": 644,
+            "win_rate": 0.4897,
+            "wilson_lb": 0.4628,
+            "score": -0.0171,
+            "wr_delta_pp": 0.99,
+            "avg_buy_time_s": 1545.6,
+            "phase": "late",
+            "avg_sell_time_s": 2302.1,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Buy earlier or later depending on if you can proc it (165 damage, 107 spirit power)",
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 2264,
+                "avg_buy_time_min": 2.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 934,
+            "wins": 509,
+            "win_rate": 0.545,
+            "wilson_lb": 0.5129,
+            "score": 0.033,
+            "wr_delta_pp": 6.51,
+            "avg_buy_time_s": 1787.1,
+            "phase": "late",
+            "avg_sell_time_s": 2246.8,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "use this directly after you scorn, deletes opponent's indom, and holds them inplace for entire burrow duration",
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 1630,
+                "avg_buy_time_min": 11.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1145,
+            "wins": 571,
+            "win_rate": 0.4987,
+            "wilson_lb": 0.4698,
+            "score": -0.0101,
+            "wr_delta_pp": 1.88,
+            "avg_buy_time_s": 1186.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2311.9,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "good against fliers, mina, and seven, or just games you're struggling to get combo's"
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 638,
+            "wins": 326,
+            "win_rate": 0.511,
+            "wilson_lb": 0.4722,
+            "score": -0.0076,
+            "wr_delta_pp": 3.11,
+            "avg_buy_time_s": 1681.5,
+            "phase": "late",
+            "avg_sell_time_s": 2056.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "works on every single part of Mo's kit, aswell as actives like warpstone and scourge, increases healing almost as much as tankbuster",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 929,
+                "avg_buy_time_min": 6.3,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1454278799,
+                "imbue_target_share": 1.0
+              }
+            ]
+          },
+          {
+            "item_id": 84321454,
+            "name": "Quicksilver Reload",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1894,
+            "wins": 907,
+            "win_rate": 0.4789,
+            "wilson_lb": 0.4564,
+            "score": -0.0234,
+            "wr_delta_pp": -0.1,
+            "avg_buy_time_s": 381.8,
+            "phase": "early",
+            "avg_sell_time_s": 2234.4,
+            "is_active": false,
+            "cooldown_s": 18.0,
+            "imbue": "imbue_active",
+            "build_freq_weight": 10.6,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Adds hundreds of healing to each Scorn, scales nicely with spirit, but optional if u want it early",
+            "imbue_target_id": 1454278799,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 584,
+            "wins": 306,
+            "win_rate": 0.524,
+            "wilson_lb": 0.4834,
+            "score": 0.0036,
+            "wr_delta_pp": 4.41,
+            "avg_buy_time_s": 1878.1,
+            "phase": "late",
+            "avg_sell_time_s": 2114.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "with duration, it technically has 2.88x scaling, BUT after 1.5 seconds of burrow people can freely dash out of it, so its not worth it",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 878,
+                "avg_buy_time_min": 11.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 842,
+                "avg_buy_time_min": 19.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2107,
+            "wins": 1045,
+            "win_rate": 0.496,
+            "wilson_lb": 0.4746,
+            "score": -0.0052,
+            "wr_delta_pp": 1.61,
+            "avg_buy_time_s": 856.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2900.2,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "build_freq_weight": 10.6,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Torment is the most core core of any item mo can get, very good damage and your only way of passive damage."
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 540641,
+            "name": "She Mo's On My Krill Till I Burst [Annotated]",
+            "win_rate": 0.5123,
+            "matches": 203
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "754480263": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "you will hit scorns you would've never dreamt of hitting without it, builds into greater expansion",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 1454278799,
+          "imbue_target_share": 1.0
+        },
+        "1998374645": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "adds hundreds of healing to each Scorn, you can be a lot more free and agressive in lane now",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3399065363": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Much needed speed to rotate and roam, and early hp regen",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3074274290": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Only buy ONE of trophy collecter or enduring speed (im looking at you palmer)",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1976391348": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Use while burrowed to set up for your unburrow, or just use it while spinning, good to clear troops alongside a scorn (sellable)",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395944548": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Torment is the most core core of any item mo can get, very good damage and your only way of passive damage.",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "good heal and good antiheal, not much more to say, higher rank you are less optional this becomes, (sellable)",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3585132399": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Faster rotates+start all fights at full hp, never have to reset, skip if behind",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1439347412": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "can buy earlier if u need the regen early",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "968099481": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "did you know by technicality, burrow has x2.25 spirit scaling?-->",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "but that assumes u hit your whole burrow tho, which is 80% the time, but is only like 40% with duration. (sellable if can proc tankbuster without it)",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2447176615": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "just a worse trophy collecter lowkey but ill keep it here for now",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4204808176": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1813726886": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "I FUCKING HATE SHIVVVV",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1925087134": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "15% spirit resist is super needed, +2 regen, and a good bit of extra spirit power most of the time, sameish value to spirit lifesteal",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "84321454": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Adds hundreds of healing to each Scorn, scales nicely with spirit, but optional if u want it early",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 1454278799,
+          "imbue_target_share": 1.0
+        },
+        "3361075077": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "super good against gun heavy teams",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "good against fliers, mina, and seven, or just games you're struggling to get combo's",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2922054143": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "ouch ouch gun ouch ouch ouch",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Buy earlier or later depending on if you can proc it (165 damage, 107 spirit power)",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2947183272": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Very good healing, best in long fights that you will be able to proc it several times",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2417568017": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "nerfed but do not let anyone tell you its bad on mo now, still gives resist and has good damage",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3005970438": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "spirit shred, makes you scale in long fights better, also pretty good spirit resist,",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "just put this on scorn simple as, no other ability is worth putting it on",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 1454278799,
+          "imbue_target_share": 0.8
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "cooldown reduce is just nice to have, helps you stay more active in fights,",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "works on every single part of Mo's kit, aswell as actives like warpstone and scourge, increases healing almost as much as tankbuster",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2407781327": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "oh my god this is gen Invincibility at the push of the button, tysm fifthy for putting me on ts",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "buy this if u have atleast 3 actives, or if ur hard hard slot locked and need to spend money",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3812615317": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "use this directly after you scorn, deletes opponent's indom, and holds them inplace for entire burrow duration",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "biggest FUCK YOU you can do besides your ult, buy this if just one specific person on the enemy team is carrying",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "on par with bullet resilience, really up to personal preference idrk the situations that are ideal for each",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "unstoppable but ur broke",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3028234315": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "HOLYYYYYYYYYYYYYYY SHITTTTTTT, can actually be so fucking good, though best to buy when most of enemy team deals consecutive damage. Also buy with other resistancer, cuz it doesnt give a lotsss",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "so so so sososososoososoooooo goood esp in current meta with the plethora of CC, hard to describe when to buy, but just count how much cc the enemy has",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1932939246": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Legit the only orange item i will ever buy, saddens me to buy one at all, good damage for aoe, throw it in teamfights or under combo",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "AMAZING CARD, very high base spirit res, highly discourage buying other spirit res INSTEAD of this card, buy it with other cards",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "343572757": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "good damage and antiheal, combines well with escalating cuz of fire ticks, can sell healbane for it if you are slamming enemies",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2951612397": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "I know this is probably very shocking to new players, or those who simply dont know, but A full explanation of why not to use Duration items can be found at TTV/palmer13579",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": 1917840730,
+          "imbue_target_share": 1.0
+        },
+        "2717651715": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If your too lazy to go to his twitch, the whole spiel is that duration is just unneeded on Mo, 99% of combos dont need that extra one second to kill, and that 1% isnt worth spending 3200 souls,",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2095565695": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "I know you may want to try out 'GunMo' but its generally just worse than spirit in every possible way, any gun card is just statistically worse than its spirit alternatives",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2081037738": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "used instead of extra spirit as it can also proc tankbuster, teamwide damage, and gives spirit resist. Saving 6.4k and a slot without boundless",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "with duration, it technically has 2.88x scaling, BUT after 1.5 seconds of burrow people can freely dash out of it, so its not worth it",
+          "builds_appearing_in": 1,
+          "builds_total": 1,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 7,
+      "total_matches": 969,
+      "ability_priority": [
+        {
+          "ability_id": 1454278799,
+          "name": "Scorn",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2406758797,
+          "name": "Burrow",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1917840730,
+          "name": "Combo",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1914797280,
+          "name": "Sand Blast",
+          "avg_ap_all_players": 3.18,
+          "avg_ap_winners": 3.3,
+          "winner_premium_ap": 0.12
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            1454278799,
+            1454278799,
+            1914797280,
+            2406758797,
+            1454278799,
+            1914797280,
+            1917840730,
+            2406758797,
+            2406758797,
+            2406758797,
+            1454278799,
+            1917840730,
+            1917840730,
+            1917840730,
+            1914797280
+          ],
+          "sequence_names": [
+            "Scorn",
+            "Scorn",
+            "Sand Blast",
+            "Burrow",
+            "Scorn",
+            "Sand Blast",
+            "Combo",
+            "Burrow",
+            "Burrow",
+            "Burrow",
+            "Scorn",
+            "Combo",
+            "Combo",
+            "Combo",
+            "Sand Blast"
+          ],
+          "wins": 135,
+          "losses": 106,
+          "matches": 241,
+          "players": 227,
+          "win_rate": 0.5602
+        },
+        {
+          "sequence_ids": [
+            1454278799,
+            1454278799,
+            1914797280,
+            2406758797,
+            1454278799,
+            2406758797,
+            1917840730,
+            2406758797,
+            2406758797,
+            1917840730,
+            1917840730,
+            1454278799,
+            1917840730,
+            1914797280,
+            1914797280
+          ],
+          "sequence_names": [
+            "Scorn",
+            "Scorn",
+            "Sand Blast",
+            "Burrow",
+            "Scorn",
+            "Burrow",
+            "Combo",
+            "Burrow",
+            "Burrow",
+            "Combo",
+            "Combo",
+            "Scorn",
+            "Combo",
+            "Sand Blast",
+            "Sand Blast"
+          ],
+          "wins": 116,
+          "losses": 119,
+          "matches": 235,
+          "players": 219,
+          "win_rate": 0.4936
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Scorn",
+            "Scorn",
+            "Sand Blast",
+            "Burrow"
+          ],
+          "wins": 502,
+          "matches": 969,
+          "win_rate": 0.5181
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 1454278799,
+          "name": "Scorn",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2406758797,
+          "name": "Burrow",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1914797280,
+          "name": "Sand Blast",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1917840730,
+          "name": "Combo",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 1454278799,
+          "name": "Scorn",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2406758797,
+          "name": "Burrow",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1914797280,
+          "name": "Sand Blast",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1917840730,
+          "name": "Combo",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 1454278799,
+          "name": "Scorn",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2406758797,
+          "name": "Burrow",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1914797280,
+          "name": "Sand Blast",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1917840730,
+          "name": "Combo",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

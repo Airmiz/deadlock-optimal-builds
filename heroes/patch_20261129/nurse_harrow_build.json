@@ -1,0 +1,2273 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 87,
+    "name": "Nurse Harrow",
+    "abilities": [
+      {
+        "id": 267712790,
+        "name": "Leech Therapy"
+      },
+      {
+        "id": 3621314027,
+        "name": "Wretched Vapors"
+      },
+      {
+        "id": 683490631,
+        "name": "Healing Needles"
+      },
+      {
+        "id": 3427093887,
+        "name": "Lurking Terrors"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261129",
+    "title": "11-29-2026 Update",
+    "min_unix_timestamp": 1796004268
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.5163,
+      "matches": 4207,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4688,
+      "matches": 64,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.3333,
+      "matches": 18,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.5,
+      "matches": 4,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 2465,
+    "mean": {
+      "weapon": 3.36,
+      "vitality": 3.31,
+      "spirit": 5.32
+    },
+    "bounds": {
+      "weapon": [
+        1,
+        5
+      ],
+      "vitality": [
+        1,
+        5
+      ],
+      "spirit": [
+        3,
+        7
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Leech Therapy",
+        "Wretched Vapors",
+        "Healing Needles",
+        "Lurking Terrors"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 19,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1299,
+            "wins": 705,
+            "win_rate": 0.5427,
+            "wilson_lb": 0.5155,
+            "score": -0.0007,
+            "wr_delta_pp": 2.64,
+            "avg_buy_time_s": 1992.1,
+            "phase": "late",
+            "avg_sell_time_s": 2020.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if you got giga leeches",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 1965,
+                "avg_buy_time_min": 12.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 1906,
+                "avg_buy_time_min": 19.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 334300056,
+            "name": "Stamina Mastery",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 568,
+            "wins": 309,
+            "win_rate": 0.544,
+            "wilson_lb": 0.5029,
+            "score": -0.0134,
+            "wr_delta_pp": 2.77,
+            "avg_buy_time_s": 1386.4,
+            "phase": "mid",
+            "avg_sell_time_s": 2273.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "This allows us to abuse kdash ammo on 3 + give us giga movement to never die and roam around the map",
+            "lineage_chain": [
+              {
+                "item_id": 4139877411,
+                "name": "Extra Stamina",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/extra_stamina.png",
+                "matches": 2189,
+                "avg_buy_time_min": 7.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1672893796,
+            "name": "Grit",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 578,
+            "wins": 313,
+            "win_rate": 0.5415,
+            "wilson_lb": 0.5008,
+            "score": -0.0155,
+            "wr_delta_pp": 2.52,
+            "avg_buy_time_s": 960.4,
+            "phase": "mid",
+            "avg_sell_time_s": 1139.1,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "vs alot of burst in lane"
+          },
+          {
+            "item_id": 1427630806,
+            "name": "Healing Tempo",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1665,
+            "wins": 873,
+            "win_rate": 0.5243,
+            "wilson_lb": 0.5003,
+            "score": -0.016,
+            "wr_delta_pp": 0.8,
+            "avg_buy_time_s": 1714.1,
+            "phase": "late",
+            "avg_sell_time_s": 1961.8,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "If you dont have alot of heroes that benefit from this buy blood tribute instead",
+            "lineage_chain": [
+              {
+                "item_id": 2566692615,
+                "name": "Healing Booster",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/healing_booster.png",
+                "matches": 2556,
+                "avg_buy_time_min": 13.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 935,
+            "wins": 496,
+            "win_rate": 0.5305,
+            "wilson_lb": 0.4984,
+            "score": -0.0179,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 1617.7,
+            "phase": "late",
+            "avg_sell_time_s": 1921.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1088,
+                "avg_buy_time_min": 16.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3074274290,
+            "name": "Trophy Collector",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 919,
+            "wins": 486,
+            "win_rate": 0.5288,
+            "wilson_lb": 0.4965,
+            "score": -0.0198,
+            "wr_delta_pp": 1.26,
+            "avg_buy_time_s": 619.0,
+            "phase": "early",
+            "avg_sell_time_s": 2344.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 827,
+                "avg_buy_time_min": 6.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2356412290,
+            "name": "Titanic Magazine",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3394,
+            "wins": 1738,
+            "win_rate": 0.5121,
+            "wilson_lb": 0.4953,
+            "score": -0.021,
+            "wr_delta_pp": -0.42,
+            "avg_buy_time_s": 549.3,
+            "phase": "early",
+            "avg_sell_time_s": 2621.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "more heals",
+            "lineage_chain": [
+              {
+                "item_id": 1548066885,
+                "name": "Extended Magazine",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/basic_magazine.png",
+                "matches": 2776,
+                "avg_buy_time_min": 5.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2951612397,
+            "name": "Duration Extender",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2059,
+            "wins": 1064,
+            "win_rate": 0.5168,
+            "wilson_lb": 0.4952,
+            "score": -0.0211,
+            "wr_delta_pp": 0.05,
+            "avg_buy_time_s": 1111.9,
+            "phase": "mid",
+            "avg_sell_time_s": 1429.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": "imbue_modifier_value",
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 3427093887,
+            "imbue_target_share": 0.5
+          },
+          {
+            "item_id": 876563814,
+            "name": "Spirit Lifesteal",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 720,
+            "wins": 381,
+            "win_rate": 0.5292,
+            "wilson_lb": 0.4926,
+            "score": -0.0236,
+            "wr_delta_pp": 1.29,
+            "avg_buy_time_s": 1489.4,
+            "phase": "mid",
+            "avg_sell_time_s": 1936.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 84321454,
+            "name": "Quicksilver Reload",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1451,
+            "wins": 751,
+            "win_rate": 0.5176,
+            "wilson_lb": 0.4919,
+            "score": -0.0244,
+            "wr_delta_pp": 0.13,
+            "avg_buy_time_s": 795.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2173.1,
+            "is_active": false,
+            "cooldown_s": 18.0,
+            "imbue": "imbue_active",
+            "tag": "core_inherited",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "reloads your heals",
+            "imbue_target_id": 267712790,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 754480263,
+            "name": "Mystic Expansion",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1983,
+            "wins": 1019,
+            "win_rate": 0.5139,
+            "wilson_lb": 0.4919,
+            "score": -0.0244,
+            "wr_delta_pp": -0.24,
+            "avg_buy_time_s": 539.4,
+            "phase": "early",
+            "avg_sell_time_s": 1691.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": "imbue_modifier_value",
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 3427093887,
+            "imbue_target_share": 0.6
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 590,
+            "wins": 313,
+            "win_rate": 0.5305,
+            "wilson_lb": 0.4902,
+            "score": -0.0261,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 2103.4,
+            "phase": "late",
+            "avg_sell_time_s": 2112.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 1087,
+                "avg_buy_time_min": 20.4,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3427093887,
+                "imbue_target_share": 0.5
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 1409,
+                "avg_buy_time_min": 25.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1299,
+            "wins": 705,
+            "win_rate": 0.5427,
+            "wilson_lb": 0.5155,
+            "score": -0.0007,
+            "wr_delta_pp": 2.64,
+            "avg_buy_time_s": 1992.1,
+            "phase": "late",
+            "avg_sell_time_s": 2020.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if you got giga leeches",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 1965,
+                "avg_buy_time_min": 12.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 1906,
+                "avg_buy_time_min": 19.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 334300056,
+            "name": "Stamina Mastery",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 568,
+            "wins": 309,
+            "win_rate": 0.544,
+            "wilson_lb": 0.5029,
+            "score": -0.0134,
+            "wr_delta_pp": 2.77,
+            "avg_buy_time_s": 1386.4,
+            "phase": "mid",
+            "avg_sell_time_s": 2273.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "This allows us to abuse kdash ammo on 3 + give us giga movement to never die and roam around the map",
+            "lineage_chain": [
+              {
+                "item_id": 4139877411,
+                "name": "Extra Stamina",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/extra_stamina.png",
+                "matches": 2189,
+                "avg_buy_time_min": 7.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1672893796,
+            "name": "Grit",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 578,
+            "wins": 313,
+            "win_rate": 0.5415,
+            "wilson_lb": 0.5008,
+            "score": -0.0155,
+            "wr_delta_pp": 2.52,
+            "avg_buy_time_s": 960.4,
+            "phase": "mid",
+            "avg_sell_time_s": 1139.1,
+            "is_active": true,
+            "cooldown_s": 60.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "vs alot of burst in lane"
+          },
+          {
+            "item_id": 1427630806,
+            "name": "Healing Tempo",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1665,
+            "wins": 873,
+            "win_rate": 0.5243,
+            "wilson_lb": 0.5003,
+            "score": -0.016,
+            "wr_delta_pp": 0.8,
+            "avg_buy_time_s": 1714.1,
+            "phase": "late",
+            "avg_sell_time_s": 1961.8,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "If you dont have alot of heroes that benefit from this buy blood tribute instead",
+            "lineage_chain": [
+              {
+                "item_id": 2566692615,
+                "name": "Healing Booster",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/healing_booster.png",
+                "matches": 2556,
+                "avg_buy_time_min": 13.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 935,
+            "wins": 496,
+            "win_rate": 0.5305,
+            "wilson_lb": 0.4984,
+            "score": -0.0179,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 1617.7,
+            "phase": "late",
+            "avg_sell_time_s": 1921.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1088,
+                "avg_buy_time_min": 16.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3074274290,
+            "name": "Trophy Collector",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 919,
+            "wins": 486,
+            "win_rate": 0.5288,
+            "wilson_lb": 0.4965,
+            "score": -0.0198,
+            "wr_delta_pp": 1.26,
+            "avg_buy_time_s": 619.0,
+            "phase": "early",
+            "avg_sell_time_s": 2344.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 827,
+                "avg_buy_time_min": 6.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2356412290,
+            "name": "Titanic Magazine",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3394,
+            "wins": 1738,
+            "win_rate": 0.5121,
+            "wilson_lb": 0.4953,
+            "score": -0.021,
+            "wr_delta_pp": -0.42,
+            "avg_buy_time_s": 549.3,
+            "phase": "early",
+            "avg_sell_time_s": 2621.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "more heals",
+            "lineage_chain": [
+              {
+                "item_id": 1548066885,
+                "name": "Extended Magazine",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/basic_magazine.png",
+                "matches": 2776,
+                "avg_buy_time_min": 5.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2951612397,
+            "name": "Duration Extender",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2059,
+            "wins": 1064,
+            "win_rate": 0.5168,
+            "wilson_lb": 0.4952,
+            "score": -0.0211,
+            "wr_delta_pp": 0.05,
+            "avg_buy_time_s": 1111.9,
+            "phase": "mid",
+            "avg_sell_time_s": 1429.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": "imbue_modifier_value",
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 3427093887,
+            "imbue_target_share": 0.5
+          },
+          {
+            "item_id": 876563814,
+            "name": "Spirit Lifesteal",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 720,
+            "wins": 381,
+            "win_rate": 0.5292,
+            "wilson_lb": 0.4926,
+            "score": -0.0236,
+            "wr_delta_pp": 1.29,
+            "avg_buy_time_s": 1489.4,
+            "phase": "mid",
+            "avg_sell_time_s": 1936.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 84321454,
+            "name": "Quicksilver Reload",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1451,
+            "wins": 751,
+            "win_rate": 0.5176,
+            "wilson_lb": 0.4919,
+            "score": -0.0244,
+            "wr_delta_pp": 0.13,
+            "avg_buy_time_s": 795.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2173.1,
+            "is_active": false,
+            "cooldown_s": 18.0,
+            "imbue": "imbue_active",
+            "tag": "core_inherited",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "annotation": "reloads your heals",
+            "imbue_target_id": 267712790,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 754480263,
+            "name": "Mystic Expansion",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1983,
+            "wins": 1019,
+            "win_rate": 0.5139,
+            "wilson_lb": 0.4919,
+            "score": -0.0244,
+            "wr_delta_pp": -0.24,
+            "avg_buy_time_s": 539.4,
+            "phase": "early",
+            "avg_sell_time_s": 1691.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": "imbue_modifier_value",
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 3427093887,
+            "imbue_target_share": 0.6
+          },
+          {
+            "item_id": 2480592370,
+            "name": "Ricochet",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1370,
+            "wins": 705,
+            "win_rate": 0.5146,
+            "wilson_lb": 0.4881,
+            "score": -0.0282,
+            "wr_delta_pp": -0.17,
+            "avg_buy_time_s": 1756.3,
+            "phase": "late",
+            "avg_sell_time_s": 2696.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "aoe heals latgame really strong"
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2356412290,
+            "name": "Titanic Magazine",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3394,
+            "wins": 1738,
+            "win_rate": 0.5121,
+            "wilson_lb": 0.4953,
+            "score": -0.021,
+            "wr_delta_pp": -0.42,
+            "avg_buy_time_s": 549.3,
+            "phase": "early",
+            "avg_sell_time_s": 2621.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "more heals",
+            "lineage_chain": [
+              {
+                "item_id": 1548066885,
+                "name": "Extended Magazine",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/basic_magazine.png",
+                "matches": 2776,
+                "avg_buy_time_min": 5.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 935,
+            "wins": 496,
+            "win_rate": 0.5305,
+            "wilson_lb": 0.4984,
+            "score": -0.0179,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 1617.7,
+            "phase": "late",
+            "avg_sell_time_s": 1921.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 1088,
+                "avg_buy_time_min": 16.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 754480263,
+            "name": "Mystic Expansion",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1983,
+            "wins": 1019,
+            "win_rate": 0.5139,
+            "wilson_lb": 0.4919,
+            "score": -0.0244,
+            "wr_delta_pp": -0.24,
+            "avg_buy_time_s": 539.4,
+            "phase": "early",
+            "avg_sell_time_s": 1691.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": "imbue_modifier_value",
+            "build_freq_weight": 0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 3427093887,
+            "imbue_target_share": 0.6
+          },
+          {
+            "item_id": 4104549924,
+            "name": "Swift Striker",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 767,
+            "wins": 375,
+            "win_rate": 0.4889,
+            "wilson_lb": 0.4537,
+            "score": -0.0626,
+            "wr_delta_pp": -2.74,
+            "avg_buy_time_s": 852.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2320.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "PRRRRRR PRRRRR",
+            "lineage_chain": [
+              {
+                "item_id": 668299740,
+                "name": "Rapid Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/rapid_rounds.png",
+                "matches": 627,
+                "avg_buy_time_min": 11.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1299,
+            "wins": 705,
+            "win_rate": 0.5427,
+            "wilson_lb": 0.5155,
+            "score": -0.0007,
+            "wr_delta_pp": 2.64,
+            "avg_buy_time_s": 1992.1,
+            "phase": "late",
+            "avg_sell_time_s": 2020.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if you got giga leeches",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 1965,
+                "avg_buy_time_min": 12.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 1906,
+                "avg_buy_time_min": 19.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3696726732,
+            "name": "Toxic Bullets",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1718,
+            "wins": 875,
+            "win_rate": 0.5093,
+            "wilson_lb": 0.4857,
+            "score": -0.0306,
+            "wr_delta_pp": -0.7,
+            "avg_buy_time_s": 1117.6,
+            "phase": "mid",
+            "avg_sell_time_s": 2689.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Best Nurse Anti Heal Item"
+          },
+          {
+            "item_id": 1427630806,
+            "name": "Healing Tempo",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1665,
+            "wins": 873,
+            "win_rate": 0.5243,
+            "wilson_lb": 0.5003,
+            "score": -0.016,
+            "wr_delta_pp": 0.8,
+            "avg_buy_time_s": 1714.1,
+            "phase": "late",
+            "avg_sell_time_s": 1961.8,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "If you dont have alot of heroes that benefit from this buy blood tribute instead",
+            "lineage_chain": [
+              {
+                "item_id": 2566692615,
+                "name": "Healing Booster",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/healing_booster.png",
+                "matches": 2556,
+                "avg_buy_time_min": 13.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3862866912,
+            "name": "Restorative Shot",
+            "category": "weapon",
+            "tier": 1,
+            "cost": 800,
+            "matches": 1072,
+            "wins": 527,
+            "win_rate": 0.4916,
+            "wilson_lb": 0.4618,
+            "score": -0.0545,
+            "wr_delta_pp": -2.47,
+            "avg_buy_time_s": 249.7,
+            "phase": "early",
+            "avg_sell_time_s": 1904.6,
+            "is_active": false,
+            "cooldown_s": 6.0,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Buy if needed in lane (Buy later when you have healing tempo)"
+          },
+          {
+            "item_id": 2951612397,
+            "name": "Duration Extender",
+            "category": "spirit",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2059,
+            "wins": 1064,
+            "win_rate": 0.5168,
+            "wilson_lb": 0.4952,
+            "score": -0.0211,
+            "wr_delta_pp": 0.05,
+            "avg_buy_time_s": 1111.9,
+            "phase": "mid",
+            "avg_sell_time_s": 1429.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": "imbue_modifier_value",
+            "build_freq_weight": 0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "imbue_target_id": 3427093887,
+            "imbue_target_share": 0.5
+          },
+          {
+            "item_id": 2480592370,
+            "name": "Ricochet",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1370,
+            "wins": 705,
+            "win_rate": 0.5146,
+            "wilson_lb": 0.4881,
+            "score": -0.0282,
+            "wr_delta_pp": -0.17,
+            "avg_buy_time_s": 1756.3,
+            "phase": "late",
+            "avg_sell_time_s": 2696.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "aoe heals latgame really strong"
+          },
+          {
+            "item_id": 3074274290,
+            "name": "Trophy Collector",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 919,
+            "wins": 486,
+            "win_rate": 0.5288,
+            "wilson_lb": 0.4965,
+            "score": -0.0198,
+            "wr_delta_pp": 1.26,
+            "avg_buy_time_s": 619.0,
+            "phase": "early",
+            "avg_sell_time_s": 2344.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.5,
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 827,
+                "avg_buy_time_min": 6.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 590,
+            "wins": 313,
+            "win_rate": 0.5305,
+            "wilson_lb": 0.4902,
+            "score": -0.0261,
+            "wr_delta_pp": 1.42,
+            "avg_buy_time_s": 2103.4,
+            "phase": "late",
+            "avg_sell_time_s": 2112.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 1087,
+                "avg_buy_time_min": 20.4,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3427093887,
+                "imbue_target_share": 0.5
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 1409,
+                "avg_buy_time_min": 25.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 916079,
+            "name": "HARROWING MY NURSE  | GUN + HEAL  | L > R |",
+            "win_rate": 0.4843,
+            "matches": 254
+          },
+          {
+            "build_id": 918450,
+            "name": "Piggy`s Support Harrow (twitch.tv/piggyxdd)",
+            "win_rate": 0.4929,
+            "matches": 211
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "3862866912": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Buy if needed in lane (Buy later when you have healing tempo)",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2356412290": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "more heals",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3977876567": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "more heals",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "968099481": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "for scaling on 3",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4104549924": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "PRRRRRR PRRRRR",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2566692615": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "more heals",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3633614685": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1150006784": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "You need to arcane then use 3, then arcane again for it to work on 3 heals.",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "754480263": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": 3427093887,
+          "imbue_target_share": 0.6
+        },
+        "2951612397": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": 3427093887,
+          "imbue_target_share": 0.5
+        },
+        "3585132399": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2717651715": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "crazy on ult",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2480592370": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "aoe heals latgame really strong",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1427630806": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If you dont have alot of heroes that benefit from this buy blood tribute instead",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if you got giga leeches",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "or indom if they dont have 100x CC",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "proccs when you shoot teammates",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Or unstop if they have alot of cc",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3005970438": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1804594021": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if they have pick heroes like bebop, holliday ect",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1925087134": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Good item if vs Gun lane",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1254091416": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "vs flyers",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1102081447": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2061878743": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "vs m1 heroes",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1662311306": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if they are stacking anti heals",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "787198704": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1292979587": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": 683490631,
+          "imbue_target_share": 1.0
+        },
+        "1763073141": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Can be used instead of Swift Striker",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "381961617": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Can be used instead Swift Striker",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2064029594": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "989206714": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If you dont have close to 50 regen dont buy this",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3403085434": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Funny Item",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3696726732": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Best Nurse Anti Heal Item",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3074274290": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "857669956": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If you want / need a more supportive role. Becomes Divine Barrier",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "vs alot of debuffs",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Good Defensive Item into Heavy Gun (cof cof Haze)",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if you insta die",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1282141666": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1250307611": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361811174": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1055679805": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "HOW ITEM WORKS: Use the item in \"healing needles\" mode, it will increase ur healing ammo permanently until its used. You can stack it off cd. Only Item i find so niche maybe shouldnt be here. Bad Item",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2820116164": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "493591231": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "677738769": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1548066885": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "more heals",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1009965641": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2922054143": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs m1 lanes",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2829638276": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "Skip if you dont take alot of poke",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4204808176": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs melee + viscous",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1672893796": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs alot of burst in lane",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "84321454": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "reloads your heals",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": 267712790,
+          "imbue_target_share": 1.0
+        },
+        "334300056": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "This allows us to abuse kdash ammo on 3 + give us giga movement to never die and roam around the map",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3776945997": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2956256701": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "you can shoot teammates with max 3 and get this healing increased",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2108215830": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "if you have many gun heroes, you can guy instead of blood",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1813726886": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs mobility heroes",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3144988365": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "can use while healing + gives charges back (Skip if they have 0 tanky heroes / healing type heroes)",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "619484391": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs yam, pocket ect",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "805079544": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2059712766": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "good since we buying healing booster + spirit res good",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs alot of CC",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "112198670": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "vs spirit burst",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2417568017": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "can extend this with max 3",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2037039379": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1113837674": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "more heal scaling",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": 3427093887,
+          "imbue_target_share": 0.5
+        },
+        "3647584222": {
+          "tag": "flex",
+          "pick_rate": 0.5,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 2,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 8,
+      "total_matches": 832,
+      "ability_priority": [
+        {
+          "ability_id": 267712790,
+          "name": "Leech Therapy",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 3621314027,
+          "name": "Wretched Vapors",
+          "avg_ap_all_players": 3.94,
+          "avg_ap_winners": 3.93,
+          "winner_premium_ap": -0.01
+        },
+        {
+          "ability_id": 683490631,
+          "name": "Healing Needles",
+          "avg_ap_all_players": 3.79,
+          "avg_ap_winners": 3.81,
+          "winner_premium_ap": 0.02
+        },
+        {
+          "ability_id": 3427093887,
+          "name": "Lurking Terrors",
+          "avg_ap_all_players": 3.4,
+          "avg_ap_winners": 3.47,
+          "winner_premium_ap": 0.06
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            267712790,
+            267712790,
+            683490631,
+            3621314027,
+            267712790,
+            683490631,
+            3427093887,
+            267712790,
+            683490631,
+            3621314027,
+            683490631,
+            3621314027,
+            3621314027,
+            3427093887,
+            3427093887
+          ],
+          "sequence_names": [
+            "Leech Therapy",
+            "Leech Therapy",
+            "Healing Needles",
+            "Wretched Vapors",
+            "Leech Therapy",
+            "Healing Needles",
+            "Lurking Terrors",
+            "Leech Therapy",
+            "Healing Needles",
+            "Wretched Vapors",
+            "Healing Needles",
+            "Wretched Vapors",
+            "Wretched Vapors",
+            "Lurking Terrors",
+            "Lurking Terrors"
+          ],
+          "wins": 111,
+          "losses": 89,
+          "matches": 200,
+          "players": 187,
+          "win_rate": 0.555
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Leech Therapy",
+            "Leech Therapy",
+            "Healing Needles",
+            "Wretched Vapors"
+          ],
+          "wins": 397,
+          "matches": 690,
+          "win_rate": 0.5754
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 267712790,
+          "name": "Leech Therapy",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3621314027,
+          "name": "Wretched Vapors",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 683490631,
+          "name": "Healing Needles",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3427093887,
+          "name": "Lurking Terrors",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 267712790,
+          "name": "Leech Therapy",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3621314027,
+          "name": "Wretched Vapors",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 683490631,
+          "name": "Healing Needles",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3427093887,
+          "name": "Lurking Terrors",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 267712790,
+          "name": "Leech Therapy",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3621314027,
+          "name": "Wretched Vapors",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 683490631,
+          "name": "Healing Needles",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3427093887,
+          "name": "Lurking Terrors",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}
