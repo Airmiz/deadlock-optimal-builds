@@ -1,0 +1,2386 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 86,
+    "name": "Violet",
+    "abilities": [
+      {
+        "id": 836615329,
+        "name": "Living Ink"
+      },
+      {
+        "id": 3389503777,
+        "name": "Flow State"
+      },
+      {
+        "id": 3612874202,
+        "name": "Still Life"
+      },
+      {
+        "id": 2516700978,
+        "name": "Abstract Landscape"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261130",
+    "title": "11-30-2026 Update",
+    "min_unix_timestamp": 1796052223
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4969,
+      "matches": 10299,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.5316,
+      "matches": 237,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.4884,
+      "matches": 86,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.52,
+      "matches": 25,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 5960,
+    "mean": {
+      "weapon": 1.58,
+      "vitality": 3.85,
+      "spirit": 6.56
+    },
+    "bounds": {
+      "weapon": [
+        0,
+        4
+      ],
+      "vitality": [
+        2,
+        6
+      ],
+      "spirit": [
+        5,
+        9
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Living Ink",
+        "Flow State",
+        "Still Life",
+        "Abstract Landscape"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 37,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2824,
+            "wins": 1598,
+            "win_rate": 0.5659,
+            "wilson_lb": 0.5475,
+            "score": 0.0506,
+            "wr_delta_pp": 6.89,
+            "avg_buy_time_s": 2012.1,
+            "phase": "late",
+            "avg_sell_time_s": 2032.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Your entire kit can procc Spirit Burn at this point."
+          },
+          {
+            "item_id": 2820116164,
+            "name": "Diviner's Kevlar",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1158,
+            "wins": 667,
+            "win_rate": 0.576,
+            "wilson_lb": 0.5473,
+            "score": 0.0504,
+            "wr_delta_pp": 7.91,
+            "avg_buy_time_s": 2012.9,
+            "phase": "late",
+            "avg_sell_time_s": 2166.2,
+            "is_active": false,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "This item is really good on her because you kinda need to be in the middle of the fight to get a good ult off, even better if your team lacks frontline"
+          },
+          {
+            "item_id": 951866250,
+            "name": "Indomitable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1424,
+            "wins": 812,
+            "win_rate": 0.5702,
+            "wilson_lb": 0.5444,
+            "score": 0.0474,
+            "wr_delta_pp": 7.33,
+            "avg_buy_time_s": 2104.4,
+            "phase": "late",
+            "avg_sell_time_s": 1986.1,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "youre gonna buy this 90% of the time cause it upgrades from reactive.",
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 6866,
+                "avg_buy_time_min": 6.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 1644605047,
+                "name": "Reactive Barrier",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/reactive_barrier.png",
+                "matches": 2788,
+                "avg_buy_time_min": 18.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2644,
+            "wins": 1472,
+            "win_rate": 0.5567,
+            "wilson_lb": 0.5377,
+            "score": 0.0408,
+            "wr_delta_pp": 5.98,
+            "avg_buy_time_s": 1935.7,
+            "phase": "late",
+            "avg_sell_time_s": 2297.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Insane item for dealing max damage with your 3.",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 2969,
+                "avg_buy_time_min": 22.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2226497419,
+            "name": "Spiritual Overflow",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2624,
+            "wins": 1408,
+            "win_rate": 0.5366,
+            "wilson_lb": 0.5175,
+            "score": 0.0205,
+            "wr_delta_pp": 3.96,
+            "avg_buy_time_s": 1846.6,
+            "phase": "late",
+            "avg_sell_time_s": 1993.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "If you need to spike your weapon and get some extra damage with your 1. But I go full spirit.",
+            "lineage_chain": [
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 5129,
+                "avg_buy_time_min": 17.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 6706,
+            "wins": 3542,
+            "win_rate": 0.5282,
+            "wilson_lb": 0.5162,
+            "score": 0.0193,
+            "wr_delta_pp": 3.12,
+            "avg_buy_time_s": 1695.7,
+            "phase": "late",
+            "avg_sell_time_s": 1920.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Max spirit damage for all her abilities.",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 9807,
+                "avg_buy_time_min": 5.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 9910,
+                "avg_buy_time_min": 11.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2533252781,
+            "name": "Ethereal Shift",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 543,
+            "wins": 302,
+            "win_rate": 0.5562,
+            "wilson_lb": 0.5141,
+            "score": 0.0172,
+            "wr_delta_pp": 5.92,
+            "avg_buy_time_s": 2087.7,
+            "phase": "late",
+            "avg_sell_time_s": 2291.6,
+            "is_active": true,
+            "cooldown_s": 37.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3700,
+            "wins": 1942,
+            "win_rate": 0.5249,
+            "wilson_lb": 0.5088,
+            "score": 0.0118,
+            "wr_delta_pp": 2.79,
+            "avg_buy_time_s": 1910.9,
+            "phase": "late",
+            "avg_sell_time_s": 2027.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Max CD for your kit.",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4143,
+                "avg_buy_time_min": 20.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3612874202,
+                "imbue_target_share": 0.667
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 5739,
+                "avg_buy_time_min": 25.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3399065363,
+            "name": "Sprint Boots",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 588,
+            "wins": 322,
+            "win_rate": 0.5476,
+            "wilson_lb": 0.5072,
+            "score": 0.0103,
+            "wr_delta_pp": 5.07,
+            "avg_buy_time_s": 730.1,
+            "phase": "early",
+            "avg_sell_time_s": 841.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "stat_anomaly",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1776,
+            "wins": 935,
+            "win_rate": 0.5265,
+            "wilson_lb": 0.5032,
+            "score": 0.0063,
+            "wr_delta_pp": 2.95,
+            "avg_buy_time_s": 931.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2350.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.6
+          },
+          {
+            "item_id": 3812615317,
+            "name": "Arctic Blast",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2371,
+            "wins": 1237,
+            "win_rate": 0.5217,
+            "wilson_lb": 0.5016,
+            "score": 0.0047,
+            "wr_delta_pp": 2.48,
+            "avg_buy_time_s": 1468.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2066.2,
+            "is_active": true,
+            "cooldown_s": 24.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "this item is super sneaky OP.  You can use it to confirm the stun on 3 and 1 reduces the cooldown.",
+            "lineage_chain": [
+              {
+                "item_id": 1976391348,
+                "name": "Cold Front",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/cold_front.png",
+                "matches": 3016,
+                "avg_buy_time_min": 9.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1998374645,
+            "name": "Mystic Burst",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 5047,
+            "wins": 2573,
+            "win_rate": 0.5098,
+            "wilson_lb": 0.496,
+            "score": -0.0009,
+            "wr_delta_pp": 1.29,
+            "avg_buy_time_s": 767.4,
+            "phase": "mid",
+            "avg_sell_time_s": 1382.9,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2824,
+            "wins": 1598,
+            "win_rate": 0.5659,
+            "wilson_lb": 0.5475,
+            "score": 0.0506,
+            "wr_delta_pp": 6.89,
+            "avg_buy_time_s": 2012.1,
+            "phase": "late",
+            "avg_sell_time_s": 2032.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Your entire kit can procc Spirit Burn at this point."
+          },
+          {
+            "item_id": 2820116164,
+            "name": "Diviner's Kevlar",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1158,
+            "wins": 667,
+            "win_rate": 0.576,
+            "wilson_lb": 0.5473,
+            "score": 0.0504,
+            "wr_delta_pp": 7.91,
+            "avg_buy_time_s": 2012.9,
+            "phase": "late",
+            "avg_sell_time_s": 2166.2,
+            "is_active": false,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "This item is really good on her because you kinda need to be in the middle of the fight to get a good ult off, even better if your team lacks frontline"
+          },
+          {
+            "item_id": 951866250,
+            "name": "Indomitable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1424,
+            "wins": 812,
+            "win_rate": 0.5702,
+            "wilson_lb": 0.5444,
+            "score": 0.0474,
+            "wr_delta_pp": 7.33,
+            "avg_buy_time_s": 2104.4,
+            "phase": "late",
+            "avg_sell_time_s": 1986.1,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "youre gonna buy this 90% of the time cause it upgrades from reactive.",
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 6866,
+                "avg_buy_time_min": 6.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 1644605047,
+                "name": "Reactive Barrier",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/reactive_barrier.png",
+                "matches": 2788,
+                "avg_buy_time_min": 18.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2644,
+            "wins": 1472,
+            "win_rate": 0.5567,
+            "wilson_lb": 0.5377,
+            "score": 0.0408,
+            "wr_delta_pp": 5.98,
+            "avg_buy_time_s": 1935.7,
+            "phase": "late",
+            "avg_sell_time_s": 2297.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Insane item for dealing max damage with your 3.",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 2969,
+                "avg_buy_time_min": 22.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2226497419,
+            "name": "Spiritual Overflow",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2624,
+            "wins": 1408,
+            "win_rate": 0.5366,
+            "wilson_lb": 0.5175,
+            "score": 0.0205,
+            "wr_delta_pp": 3.96,
+            "avg_buy_time_s": 1846.6,
+            "phase": "late",
+            "avg_sell_time_s": 1993.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "If you need to spike your weapon and get some extra damage with your 1. But I go full spirit.",
+            "lineage_chain": [
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 5129,
+                "avg_buy_time_min": 17.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 6706,
+            "wins": 3542,
+            "win_rate": 0.5282,
+            "wilson_lb": 0.5162,
+            "score": 0.0193,
+            "wr_delta_pp": 3.12,
+            "avg_buy_time_s": 1695.7,
+            "phase": "late",
+            "avg_sell_time_s": 1920.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Max spirit damage for all her abilities.",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 9807,
+                "avg_buy_time_min": 5.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 9910,
+                "avg_buy_time_min": 11.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3700,
+            "wins": 1942,
+            "win_rate": 0.5249,
+            "wilson_lb": 0.5088,
+            "score": 0.0118,
+            "wr_delta_pp": 2.79,
+            "avg_buy_time_s": 1910.9,
+            "phase": "late",
+            "avg_sell_time_s": 2027.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Max CD for your kit.",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4143,
+                "avg_buy_time_min": 20.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3612874202,
+                "imbue_target_share": 0.667
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 5739,
+                "avg_buy_time_min": 25.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1998374645,
+            "name": "Mystic Burst",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 5047,
+            "wins": 2573,
+            "win_rate": 0.5098,
+            "wilson_lb": 0.496,
+            "score": -0.0009,
+            "wr_delta_pp": 1.29,
+            "avg_buy_time_s": 767.4,
+            "phase": "mid",
+            "avg_sell_time_s": 1382.9,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "stat",
+            "pick_rate_tag": "stat",
+            "pick_rate": 0.0
+          },
+          {
+            "item_id": 3776945997,
+            "name": "Extra Charge",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 10819,
+            "wins": 5388,
+            "win_rate": 0.498,
+            "wilson_lb": 0.4886,
+            "score": -0.0083,
+            "wr_delta_pp": 0.11,
+            "avg_buy_time_s": 333.9,
+            "phase": "early",
+            "avg_sell_time_s": 1119.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "+1 Charge for your 1."
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 5922,
+            "wins": 2967,
+            "win_rate": 0.501,
+            "wilson_lb": 0.4883,
+            "score": -0.0087,
+            "wr_delta_pp": 0.41,
+            "avg_buy_time_s": 876.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2356.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Healbane is insane now."
+          },
+          {
+            "item_id": 395867183,
+            "name": "Mystic Shot",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 5626,
+            "wins": 2819,
+            "win_rate": 0.5011,
+            "wilson_lb": 0.488,
+            "score": -0.0089,
+            "wr_delta_pp": 0.41,
+            "avg_buy_time_s": 689.2,
+            "phase": "early",
+            "avg_sell_time_s": 2481.9,
+            "is_active": false,
+            "cooldown_s": 8.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "perma proccing. also dont need gun spike unless you really want it and arent gonna be slot locked."
+          },
+          {
+            "item_id": 1439347412,
+            "name": "Mystic Regeneration",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 4090,
+            "wins": 2034,
+            "win_rate": 0.4973,
+            "wilson_lb": 0.482,
+            "score": -0.0149,
+            "wr_delta_pp": 0.04,
+            "avg_buy_time_s": 385.4,
+            "phase": "early",
+            "avg_sell_time_s": 964.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "situational",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.2
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 5922,
+            "wins": 2967,
+            "win_rate": 0.501,
+            "wilson_lb": 0.4883,
+            "score": -0.0087,
+            "wr_delta_pp": 0.41,
+            "avg_buy_time_s": 876.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2356.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Healbane is insane now."
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1766,
+            "wins": 868,
+            "win_rate": 0.4915,
+            "wilson_lb": 0.4682,
+            "score": -0.0287,
+            "wr_delta_pp": -0.54,
+            "avg_buy_time_s": 1690.1,
+            "phase": "late",
+            "avg_sell_time_s": 2448.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "if lots of spirit"
+          },
+          {
+            "item_id": 951866250,
+            "name": "Indomitable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1424,
+            "wins": 812,
+            "win_rate": 0.5702,
+            "wilson_lb": 0.5444,
+            "score": 0.0474,
+            "wr_delta_pp": 7.33,
+            "avg_buy_time_s": 2104.4,
+            "phase": "late",
+            "avg_sell_time_s": 1986.1,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "youre gonna buy this 90% of the time cause it upgrades from reactive.",
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 6866,
+                "avg_buy_time_min": 6.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 1644605047,
+                "name": "Reactive Barrier",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/reactive_barrier.png",
+                "matches": 2788,
+                "avg_buy_time_min": 18.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1414025773,
+            "name": "Counterspell",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1284,
+            "wins": 606,
+            "win_rate": 0.472,
+            "wilson_lb": 0.4448,
+            "score": -0.0522,
+            "wr_delta_pp": -2.5,
+            "avg_buy_time_s": 1407.3,
+            "phase": "mid",
+            "avg_sell_time_s": 2082.1,
+            "is_active": false,
+            "cooldown_s": 23.0,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0
+          },
+          {
+            "item_id": 1955841979,
+            "name": "Spellbreaker",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 677,
+            "wins": 341,
+            "win_rate": 0.5037,
+            "wilson_lb": 0.4661,
+            "score": -0.0308,
+            "wr_delta_pp": 0.68,
+            "avg_buy_time_s": 2211.8,
+            "phase": "late",
+            "avg_sell_time_s": 1841.0,
+            "is_active": false,
+            "cooldown_s": 9.0,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "lineage_chain": [
+              {
+                "item_id": 1047818222,
+                "name": "Debuff Reducer",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                "matches": 455,
+                "avg_buy_time_min": 30.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 6706,
+            "wins": 3542,
+            "win_rate": 0.5282,
+            "wilson_lb": 0.5162,
+            "score": 0.0193,
+            "wr_delta_pp": 3.12,
+            "avg_buy_time_s": 1695.7,
+            "phase": "late",
+            "avg_sell_time_s": 1920.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Max spirit damage for all her abilities.",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 9807,
+                "avg_buy_time_min": 5.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 9910,
+                "avg_buy_time_min": 11.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3776945997,
+            "name": "Extra Charge",
+            "category": "spirit",
+            "tier": 1,
+            "cost": 800,
+            "matches": 10819,
+            "wins": 5388,
+            "win_rate": 0.498,
+            "wilson_lb": 0.4886,
+            "score": -0.0083,
+            "wr_delta_pp": 0.11,
+            "avg_buy_time_s": 333.9,
+            "phase": "early",
+            "avg_sell_time_s": 1119.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "+1 Charge for your 1."
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3700,
+            "wins": 1942,
+            "win_rate": 0.5249,
+            "wilson_lb": 0.5088,
+            "score": 0.0118,
+            "wr_delta_pp": 2.79,
+            "avg_buy_time_s": 1910.9,
+            "phase": "late",
+            "avg_sell_time_s": 2027.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 50.9,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Max CD for your kit.",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4143,
+                "avg_buy_time_min": 20.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3612874202,
+                "imbue_target_share": 0.667
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 5739,
+                "avg_buy_time_min": 25.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3731635960,
+            "name": "Dispel Magic",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 910,
+            "wins": 433,
+            "win_rate": 0.4758,
+            "wilson_lb": 0.4435,
+            "score": -0.0534,
+            "wr_delta_pp": -2.11,
+            "avg_buy_time_s": 1521.1,
+            "phase": "late",
+            "avg_sell_time_s": 2186.2,
+            "is_active": true,
+            "cooldown_s": 52.0,
+            "imbue": null,
+            "build_freq_weight": 42.2,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "so much bullshit in the game you kinda need this"
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2644,
+            "wins": 1472,
+            "win_rate": 0.5567,
+            "wilson_lb": 0.5377,
+            "score": 0.0408,
+            "wr_delta_pp": 5.98,
+            "avg_buy_time_s": 1935.7,
+            "phase": "late",
+            "avg_sell_time_s": 2297.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 37.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Insane item for dealing max damage with your 3.",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 2969,
+                "avg_buy_time_min": 22.1,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2226497419,
+            "name": "Spiritual Overflow",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2624,
+            "wins": 1408,
+            "win_rate": 0.5366,
+            "wilson_lb": 0.5175,
+            "score": 0.0205,
+            "wr_delta_pp": 3.96,
+            "avg_buy_time_s": 1846.6,
+            "phase": "late",
+            "avg_sell_time_s": 1993.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 37.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "If you need to spike your weapon and get some extra damage with your 1. But I go full spirit.",
+            "lineage_chain": [
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 5129,
+                "avg_buy_time_min": 17.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2824,
+            "wins": 1598,
+            "win_rate": 0.5659,
+            "wilson_lb": 0.5475,
+            "score": 0.0506,
+            "wr_delta_pp": 6.89,
+            "avg_buy_time_s": 2012.1,
+            "phase": "late",
+            "avg_sell_time_s": 2032.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 37.8,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Your entire kit can procc Spirit Burn at this point."
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 902738,
+            "name": "Eido Violet",
+            "win_rate": 0.4946,
+            "matches": 742
+          },
+          {
+            "build_id": 898509,
+            "name": "Paint the town Violet - deadlocked.gg",
+            "win_rate": 0.4976,
+            "matches": 422
+          },
+          {
+            "build_id": 896111,
+            "name": "MAX SPIRIT VIOLET [Lockbuilds.com]",
+            "win_rate": 0.5108,
+            "matches": 370
+          },
+          {
+            "build_id": 880597,
+            "name": "NA #1 ARTIST - SHMUCK",
+            "win_rate": 0.5244,
+            "matches": 349
+          },
+          {
+            "build_id": 896136,
+            "name": "The Violet build that was promised 3000 years ago.",
+            "win_rate": 0.4677,
+            "matches": 201
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "3862866912": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Basic healing.",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2922054143": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1672893796": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "builds into 2 of your main greens, good buy early.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3776945997": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "+1 Charge for your 1.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "968099481": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "More spirit power for all your abilities.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2061878743": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "if u dont need can skip or replace with silence wave",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "112198670": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Free shield and spirit resist whenever you take spirit damage. Also you need 4.8k on green.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395867183": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "perma proccing. also dont need gun spike unless you really want it and arent gonna be slot locked.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "805079544": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "if heavy gun lane",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "787198704": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "You need max charges on your 1 because not only are you going to use it for dealing damage but also for painting blockades.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Allows great escapablity when combined with your 2.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "More spirit damage.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "619484391": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": 3612874202,
+          "imbue_target_share": 0.667
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "CD reduction is important for all her abilities. Works really well with your 1 in helping reduce the CD of your entire kit.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Max CD for your kit.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2417568017": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2717651715": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2533252781": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2108215830": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1932939246": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "so much bullshit in the game you kinda need this",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3144988365": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Insane when paired with Healbane.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1813726886": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "replace extra/imp spirit with this",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Max spirit damage for all her abilities.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Look at your abilities in their current level and state. If it says that an ability deals 165 or damage, it will proc TB. Using your 1 lowers the CD.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "youre gonna buy this 90% of the time cause it upgrades from reactive.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2142980412": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3812615317": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "this item is super sneaky OP.  You can use it to confirm the stun on 3 and 1 reduces the cooldown.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2951612397": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": 3612874202,
+          "imbue_target_share": 1.0
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "most commonly bought because it builds grom grit and builds into indom. but if you need one of the green options for ur lane swap this one out",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "if lots of spirit",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "if lots of M1 losers",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Healbane is insane now.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Basic healing to start the game.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1439347412": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2947183272": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4139877411": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3077079169": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Really important early",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "876563814": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1292979587": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": 836615329,
+          "imbue_target_share": 1.0
+        },
+        "2081037738": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1144549437": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "334300056": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3140772621": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3005970438": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Insane item for dealing max damage with your 3.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "If you need to spike your weapon and get some extra damage with your 1. But I go full spirit.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4075861416": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "343572757": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Your entire kit can procc Spirit Burn at this point.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4104549924": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "If you need more fire rate.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3696726732": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "For Rat King.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2820116164": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "This item is really good on her because you kinda need to be in the middle of the fight to get a good ult off, even better if your team lacks frontline",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1797283378": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Activate it before jumping in any fight. Insane healing.",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "677738769": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3919289022": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": 836615329,
+          "imbue_target_share": 1.0
+        },
+        "2739107182": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4053935515": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "365620721": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1282141666": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1396247347": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1113837674": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2064029594": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "weapon damage and spirit power for 1 scaling, can skip if u want to rush spirit and green spikes",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395944548": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "buy if you have trouble procing radient",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3028234315": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2221211450": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "857669956": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "hit ur 1s and spam off CD",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1047818222": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "if they have alot of cc and you want unstoppable.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1976391348": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2566692615": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1662311306": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "hit your 1s and spam",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1427630806": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "493591231": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1254091416": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1925087134": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "865846625": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 22,
+      "total_matches": 2671,
+      "ability_priority": [
+        {
+          "ability_id": 836615329,
+          "name": "Living Ink",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2516700978,
+          "name": "Abstract Landscape",
+          "avg_ap_all_players": 3.96,
+          "avg_ap_winners": 3.98,
+          "winner_premium_ap": 0.02
+        },
+        {
+          "ability_id": 3612874202,
+          "name": "Still Life",
+          "avg_ap_all_players": 3.8,
+          "avg_ap_winners": 3.8,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 3389503777,
+          "name": "Flow State",
+          "avg_ap_all_players": 3.16,
+          "avg_ap_winners": 3.24,
+          "winner_premium_ap": 0.08
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            836615329,
+            836615329,
+            3612874202,
+            3612874202,
+            3389503777,
+            836615329,
+            2516700978,
+            836615329,
+            2516700978,
+            2516700978,
+            2516700978,
+            3612874202,
+            3612874202,
+            3389503777,
+            3389503777
+          ],
+          "sequence_names": [
+            "Living Ink",
+            "Living Ink",
+            "Still Life",
+            "Still Life",
+            "Flow State",
+            "Living Ink",
+            "Abstract Landscape",
+            "Living Ink",
+            "Abstract Landscape",
+            "Abstract Landscape",
+            "Abstract Landscape",
+            "Still Life",
+            "Still Life",
+            "Flow State",
+            "Flow State"
+          ],
+          "wins": 140,
+          "losses": 114,
+          "matches": 254,
+          "players": 223,
+          "win_rate": 0.5512
+        },
+        {
+          "sequence_ids": [
+            3612874202,
+            3612874202,
+            836615329,
+            836615329,
+            3389503777,
+            836615329,
+            2516700978,
+            836615329,
+            3612874202,
+            3612874202,
+            3389503777,
+            2516700978,
+            2516700978,
+            2516700978,
+            3389503777
+          ],
+          "sequence_names": [
+            "Still Life",
+            "Still Life",
+            "Living Ink",
+            "Living Ink",
+            "Flow State",
+            "Living Ink",
+            "Abstract Landscape",
+            "Living Ink",
+            "Still Life",
+            "Still Life",
+            "Flow State",
+            "Abstract Landscape",
+            "Abstract Landscape",
+            "Abstract Landscape",
+            "Flow State"
+          ],
+          "wins": 264,
+          "losses": 246,
+          "matches": 510,
+          "players": 466,
+          "win_rate": 0.5176
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Living Ink",
+            "Living Ink",
+            "Still Life",
+            "Still Life"
+          ],
+          "wins": 288,
+          "matches": 533,
+          "win_rate": 0.5403
+        },
+        {
+          "sequence_names": [
+            "Still Life",
+            "Still Life",
+            "Living Ink",
+            "Living Ink"
+          ],
+          "wins": 697,
+          "matches": 1364,
+          "win_rate": 0.511
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 836615329,
+          "name": "Living Ink",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3389503777,
+          "name": "Flow State",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3612874202,
+          "name": "Still Life",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2516700978,
+          "name": "Abstract Landscape",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 836615329,
+          "name": "Living Ink",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3389503777,
+          "name": "Flow State",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3612874202,
+          "name": "Still Life",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2516700978,
+          "name": "Abstract Landscape",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 836615329,
+          "name": "Living Ink",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3389503777,
+          "name": "Flow State",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3612874202,
+          "name": "Still Life",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2516700978,
+          "name": "Abstract Landscape",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

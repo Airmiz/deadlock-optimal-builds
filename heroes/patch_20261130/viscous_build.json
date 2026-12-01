@@ -1,0 +1,2706 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 35,
+    "name": "Viscous",
+    "abilities": [
+      {
+        "id": 3247040238,
+        "name": "Splatter"
+      },
+      {
+        "id": 3788152387,
+        "name": "The Cube"
+      },
+      {
+        "id": 1020817390,
+        "name": "Puddle Punch"
+      },
+      {
+        "id": 4206531918,
+        "name": "Goo Ball"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261130",
+    "title": "11-30-2026 Update",
+    "min_unix_timestamp": 1796052223
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4669,
+      "matches": 7439,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4741,
+      "matches": 251,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.4133,
+      "matches": 75,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.1765,
+      "matches": 17,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 4277,
+    "mean": {
+      "weapon": 2.08,
+      "vitality": 3.82,
+      "spirit": 6.1
+    },
+    "bounds": {
+      "weapon": [
+        0,
+        4
+      ],
+      "vitality": [
+        2,
+        6
+      ],
+      "spirit": [
+        4,
+        8
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Splatter",
+        "Puddle Punch",
+        "Goo Ball",
+        "The Cube"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 32,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 3028234315,
+            "name": "Witchmail",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 519,
+            "wins": 298,
+            "win_rate": 0.5742,
+            "wilson_lb": 0.5312,
+            "score": 0.0644,
+            "wr_delta_pp": 10.73,
+            "avg_buy_time_s": 2208.2,
+            "phase": "late",
+            "avg_sell_time_s": 2551.2,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "You'll take a lot of Spirit Damage late game, so this will proc a lot, granting you a lot more charges of Puddle Punch (3)!"
+          },
+          {
+            "item_id": 2820116164,
+            "name": "Diviner's Kevlar",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 645,
+            "wins": 367,
+            "win_rate": 0.569,
+            "wilson_lb": 0.5305,
+            "score": 0.0636,
+            "wr_delta_pp": 10.21,
+            "avg_buy_time_s": 1964.1,
+            "phase": "late",
+            "avg_sell_time_s": 2144.0,
+            "is_active": false,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.2
+          },
+          {
+            "item_id": 800008313,
+            "name": "Crushing Fists",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2348,
+            "wins": 1245,
+            "win_rate": 0.5302,
+            "wilson_lb": 0.51,
+            "score": 0.0432,
+            "wr_delta_pp": 6.34,
+            "avg_buy_time_s": 1637.5,
+            "phase": "late",
+            "avg_sell_time_s": 1957.9,
+            "is_active": false,
+            "cooldown_s": 5.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "The biggest melee item in this build!",
+            "lineage_chain": [
+              {
+                "item_id": 26002154,
+                "name": "Melee Charge",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/melee_charge.png",
+                "matches": 2787,
+                "avg_buy_time_min": 14.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 904,
+            "wins": 476,
+            "win_rate": 0.5265,
+            "wilson_lb": 0.494,
+            "score": 0.0271,
+            "wr_delta_pp": 5.97,
+            "avg_buy_time_s": 1982.6,
+            "phase": "late",
+            "avg_sell_time_s": 3545.0,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Extra burst potential, along with a strong slow and lifesteal when using Splatter (1).",
+            "imbue_target_id": 3247040238,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1466,
+            "wins": 760,
+            "win_rate": 0.5184,
+            "wilson_lb": 0.4928,
+            "score": 0.026,
+            "wr_delta_pp": 5.16,
+            "avg_buy_time_s": 2006.8,
+            "phase": "late",
+            "avg_sell_time_s": 2149.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Anti-Healing and Extra Burst. Easily triggered by your burst damage. |Replaces Healbane in Late Game|"
+          },
+          {
+            "item_id": 1371725689,
+            "name": "Phantom Strike",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 928,
+            "wins": 485,
+            "win_rate": 0.5226,
+            "wilson_lb": 0.4905,
+            "score": 0.0236,
+            "wr_delta_pp": 5.58,
+            "avg_buy_time_s": 1920.4,
+            "phase": "late",
+            "avg_sell_time_s": 2243.9,
+            "is_active": true,
+            "cooldown_s": 35.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "no one else is buying it for the vindicta... time for you to"
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3091,
+            "wins": 1567,
+            "win_rate": 0.507,
+            "wilson_lb": 0.4893,
+            "score": 0.0225,
+            "wr_delta_pp": 4.01,
+            "avg_buy_time_s": 1952.6,
+            "phase": "late",
+            "avg_sell_time_s": 1937.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Greatly boosts uptime of all abilities!",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4126,
+                "avg_buy_time_min": 20.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3247040238,
+                "imbue_target_share": 0.5
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 4584,
+                "avg_buy_time_min": 25.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2553,
+            "wins": 1286,
+            "win_rate": 0.5037,
+            "wilson_lb": 0.4843,
+            "score": 0.0175,
+            "wr_delta_pp": 3.69,
+            "avg_buy_time_s": 1828.4,
+            "phase": "late",
+            "avg_sell_time_s": 1908.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "More damage. Makes your entire kit stronger. The 15% Spirit increase works with Spirit Snatch.",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 2337,
+                "avg_buy_time_min": 14.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 3460,
+                "avg_buy_time_min": 16.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2095565695,
+            "name": "Point Blank",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1554,
+            "wins": 782,
+            "win_rate": 0.5032,
+            "wilson_lb": 0.4784,
+            "score": 0.0115,
+            "wr_delta_pp": 3.64,
+            "avg_buy_time_s": 1174.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2579.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "This adds a lot of extra damage on the puddle punch.",
+            "lineage_chain": [
+              {
+                "item_id": 1342610602,
+                "name": "Close Quarters",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/close_quarters.png",
+                "matches": 2147,
+                "avg_buy_time_min": 5.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1252627263,
+            "name": "Lifestrike",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2838,
+            "wins": 1400,
+            "win_rate": 0.4933,
+            "wilson_lb": 0.4749,
+            "score": 0.0081,
+            "wr_delta_pp": 2.64,
+            "avg_buy_time_s": 1161.4,
+            "phase": "mid",
+            "avg_sell_time_s": 2431.1,
+            "is_active": false,
+            "cooldown_s": 4.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "This adds some extra healing & movement slow on the puddle punch. This is also important for hitting green spike. Can swap out for a different T3 green if needed.",
+            "lineage_chain": [
+              {
+                "item_id": 1437614329,
+                "name": "Melee Lifesteal",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/melee_lifesteal.png",
+                "matches": 3053,
+                "avg_buy_time_min": 5.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1066,
+            "wins": 538,
+            "win_rate": 0.5047,
+            "wilson_lb": 0.4747,
+            "score": 0.0078,
+            "wr_delta_pp": 3.78,
+            "avg_buy_time_s": 870.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2240.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.6,
+            "annotation": "Survival, sustain, cooldown reduction and damage! Keep as long as possible, then replace with better resistance."
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5306,
+            "wins": 2568,
+            "win_rate": 0.484,
+            "wilson_lb": 0.4706,
+            "score": 0.0037,
+            "wr_delta_pp": 1.71,
+            "avg_buy_time_s": 1554.0,
+            "phase": "late",
+            "avg_sell_time_s": 1820.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "get early for cube if needed (bebop, krill, lash, etc) - range sucks without cuz of cube nerf",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 6102,
+                "avg_buy_time_min": 13.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1020817390,
+                "imbue_target_share": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 2820116164,
+            "name": "Diviner's Kevlar",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 645,
+            "wins": 367,
+            "win_rate": 0.569,
+            "wilson_lb": 0.5305,
+            "score": 0.0636,
+            "wr_delta_pp": 10.21,
+            "avg_buy_time_s": 1964.1,
+            "phase": "late",
+            "avg_sell_time_s": 2144.0,
+            "is_active": false,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "tech_pick",
+            "pick_rate_tag": "situational",
+            "pick_rate": 0.2
+          },
+          {
+            "item_id": 800008313,
+            "name": "Crushing Fists",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2348,
+            "wins": 1245,
+            "win_rate": 0.5302,
+            "wilson_lb": 0.51,
+            "score": 0.0432,
+            "wr_delta_pp": 6.34,
+            "avg_buy_time_s": 1637.5,
+            "phase": "late",
+            "avg_sell_time_s": 1957.9,
+            "is_active": false,
+            "cooldown_s": 5.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "The biggest melee item in this build!",
+            "lineage_chain": [
+              {
+                "item_id": 26002154,
+                "name": "Melee Charge",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/melee_charge.png",
+                "matches": 2787,
+                "avg_buy_time_min": 14.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1466,
+            "wins": 760,
+            "win_rate": 0.5184,
+            "wilson_lb": 0.4928,
+            "score": 0.026,
+            "wr_delta_pp": 5.16,
+            "avg_buy_time_s": 2006.8,
+            "phase": "late",
+            "avg_sell_time_s": 2149.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Anti-Healing and Extra Burst. Easily triggered by your burst damage. |Replaces Healbane in Late Game|"
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3091,
+            "wins": 1567,
+            "win_rate": 0.507,
+            "wilson_lb": 0.4893,
+            "score": 0.0225,
+            "wr_delta_pp": 4.01,
+            "avg_buy_time_s": 1952.6,
+            "phase": "late",
+            "avg_sell_time_s": 1937.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Greatly boosts uptime of all abilities!",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4126,
+                "avg_buy_time_min": 20.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3247040238,
+                "imbue_target_share": 0.5
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 4584,
+                "avg_buy_time_min": 25.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2553,
+            "wins": 1286,
+            "win_rate": 0.5037,
+            "wilson_lb": 0.4843,
+            "score": 0.0175,
+            "wr_delta_pp": 3.69,
+            "avg_buy_time_s": 1828.4,
+            "phase": "late",
+            "avg_sell_time_s": 1908.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "More damage. Makes your entire kit stronger. The 15% Spirit increase works with Spirit Snatch.",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 2337,
+                "avg_buy_time_min": 14.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 3460,
+                "avg_buy_time_min": 16.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2095565695,
+            "name": "Point Blank",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1554,
+            "wins": 782,
+            "win_rate": 0.5032,
+            "wilson_lb": 0.4784,
+            "score": 0.0115,
+            "wr_delta_pp": 3.64,
+            "avg_buy_time_s": 1174.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2579.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "This adds a lot of extra damage on the puddle punch.",
+            "lineage_chain": [
+              {
+                "item_id": 1342610602,
+                "name": "Close Quarters",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/close_quarters.png",
+                "matches": 2147,
+                "avg_buy_time_min": 5.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1252627263,
+            "name": "Lifestrike",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2838,
+            "wins": 1400,
+            "win_rate": 0.4933,
+            "wilson_lb": 0.4749,
+            "score": 0.0081,
+            "wr_delta_pp": 2.64,
+            "avg_buy_time_s": 1161.4,
+            "phase": "mid",
+            "avg_sell_time_s": 2431.1,
+            "is_active": false,
+            "cooldown_s": 4.0,
+            "imbue": null,
+            "tag": "flex",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.4,
+            "annotation": "This adds some extra healing & movement slow on the puddle punch. This is also important for hitting green spike. Can swap out for a different T3 green if needed.",
+            "lineage_chain": [
+              {
+                "item_id": 1437614329,
+                "name": "Melee Lifesteal",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/melee_lifesteal.png",
+                "matches": 3053,
+                "avg_buy_time_min": 5.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5306,
+            "wins": 2568,
+            "win_rate": 0.484,
+            "wilson_lb": 0.4706,
+            "score": 0.0037,
+            "wr_delta_pp": 1.71,
+            "avg_buy_time_s": 1554.0,
+            "phase": "late",
+            "avg_sell_time_s": 1820.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "get early for cube if needed (bebop, krill, lash, etc) - range sucks without cuz of cube nerf",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 6102,
+                "avg_buy_time_min": 13.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1020817390,
+                "imbue_target_share": 0.5
+              }
+            ]
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3177,
+            "wins": 1544,
+            "win_rate": 0.486,
+            "wilson_lb": 0.4686,
+            "score": 0.0018,
+            "wr_delta_pp": 1.91,
+            "avg_buy_time_s": 1364.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2086.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.6,
+            "annotation": "SO MANY PUNCHES AAAA",
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 3644,
+                "avg_buy_time_min": 10.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3190916303,
+            "name": "Spirit Snatch",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5272,
+            "wins": 2532,
+            "win_rate": 0.4803,
+            "wilson_lb": 0.4668,
+            "score": -0.0001,
+            "wr_delta_pp": 1.34,
+            "avg_buy_time_s": 1248.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2373.2,
+            "is_active": false,
+            "cooldown_s": 6.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Core item.",
+            "lineage_chain": [
+              {
+                "item_id": 465043967,
+                "name": "Spirit Strike",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/spirit_strike.png",
+                "matches": 4861,
+                "avg_buy_time_min": 12.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5531,
+            "wins": 2607,
+            "win_rate": 0.4713,
+            "wilson_lb": 0.4582,
+            "score": -0.0087,
+            "wr_delta_pp": 0.45,
+            "avg_buy_time_s": 1281.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2284.1,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Even though this isn't a splatter build, this still adds a lot of helpful late game poke.",
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 6614,
+                "avg_buy_time_min": 3.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3074274290,
+            "name": "Trophy Collector",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2932,
+            "wins": 1368,
+            "win_rate": 0.4666,
+            "wilson_lb": 0.4486,
+            "score": -0.0183,
+            "wr_delta_pp": -0.03,
+            "avg_buy_time_s": 579.1,
+            "phase": "early",
+            "avg_sell_time_s": 2374.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Broken item, this is the main source of your economy.",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 2141,
+                "avg_buy_time_min": 8.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5531,
+            "wins": 2607,
+            "win_rate": 0.4713,
+            "wilson_lb": 0.4582,
+            "score": -0.0087,
+            "wr_delta_pp": 0.45,
+            "avg_buy_time_s": 1281.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2284.1,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "build_freq_weight": 34.5,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Even though this isn't a splatter build, this still adds a lot of helpful late game poke.",
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 6614,
+                "avg_buy_time_min": 3.9,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3190916303,
+            "name": "Spirit Snatch",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5272,
+            "wins": 2532,
+            "win_rate": 0.4803,
+            "wilson_lb": 0.4668,
+            "score": -0.0001,
+            "wr_delta_pp": 1.34,
+            "avg_buy_time_s": 1248.7,
+            "phase": "mid",
+            "avg_sell_time_s": 2373.2,
+            "is_active": false,
+            "cooldown_s": 6.0,
+            "imbue": null,
+            "build_freq_weight": 34.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Core item.",
+            "lineage_chain": [
+              {
+                "item_id": 465043967,
+                "name": "Spirit Strike",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/spirit_strike.png",
+                "matches": 4861,
+                "avg_buy_time_min": 12.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3091,
+            "wins": 1567,
+            "win_rate": 0.507,
+            "wilson_lb": 0.4893,
+            "score": 0.0225,
+            "wr_delta_pp": 4.01,
+            "avg_buy_time_s": 1952.6,
+            "phase": "late",
+            "avg_sell_time_s": 1937.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 34.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Greatly boosts uptime of all abilities!",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4126,
+                "avg_buy_time_min": 20.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 3247040238,
+                "imbue_target_share": 0.5
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 4584,
+                "avg_buy_time_min": 25.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 1802,
+            "wins": 833,
+            "win_rate": 0.4623,
+            "wilson_lb": 0.4393,
+            "score": -0.0275,
+            "wr_delta_pp": -0.46,
+            "avg_buy_time_s": 1176.9,
+            "phase": "mid",
+            "avg_sell_time_s": 2325.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "An easy to trigger anti-heal. Gives you a nice heal when you kill someone, as long as they had the effect on them. This can be used against Victor."
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3177,
+            "wins": 1544,
+            "win_rate": 0.486,
+            "wilson_lb": 0.4686,
+            "score": 0.0018,
+            "wr_delta_pp": 1.91,
+            "avg_buy_time_s": 1364.5,
+            "phase": "mid",
+            "avg_sell_time_s": 2086.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.3,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.6,
+            "annotation": "SO MANY PUNCHES AAAA",
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 3644,
+                "avg_buy_time_min": 10.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3074274290,
+            "name": "Trophy Collector",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2932,
+            "wins": 1368,
+            "win_rate": 0.4666,
+            "wilson_lb": 0.4486,
+            "score": -0.0183,
+            "wr_delta_pp": -0.03,
+            "avg_buy_time_s": 579.1,
+            "phase": "early",
+            "avg_sell_time_s": 2374.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.3,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Broken item, this is the main source of your economy.",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 2141,
+                "avg_buy_time_min": 8.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1225,
+            "wins": 576,
+            "win_rate": 0.4702,
+            "wilson_lb": 0.4424,
+            "score": -0.0245,
+            "wr_delta_pp": 0.33,
+            "avg_buy_time_s": 1751.6,
+            "phase": "late",
+            "avg_sell_time_s": 2378.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 25.1,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Very useful if the enemy team is mostly Spirit oriented. (Check the colored bars when holding TAB!)"
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1466,
+            "wins": 760,
+            "win_rate": 0.5184,
+            "wilson_lb": 0.4928,
+            "score": 0.026,
+            "wr_delta_pp": 5.16,
+            "avg_buy_time_s": 2006.8,
+            "phase": "late",
+            "avg_sell_time_s": 2149.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 23.7,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Anti-Healing and Extra Burst. Easily triggered by your burst damage. |Replaces Healbane in Late Game|"
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5306,
+            "wins": 2568,
+            "win_rate": 0.484,
+            "wilson_lb": 0.4706,
+            "score": 0.0037,
+            "wr_delta_pp": 1.71,
+            "avg_buy_time_s": 1554.0,
+            "phase": "late",
+            "avg_sell_time_s": 1820.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 23.7,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "get early for cube if needed (bebop, krill, lash, etc) - range sucks without cuz of cube nerf",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 6102,
+                "avg_buy_time_min": 13.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1020817390,
+                "imbue_target_share": 0.5
+              }
+            ]
+          },
+          {
+            "item_id": 3270001687,
+            "name": "Warp Stone",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 1748,
+            "wins": 836,
+            "win_rate": 0.4783,
+            "wilson_lb": 0.4549,
+            "score": -0.0119,
+            "wr_delta_pp": 1.14,
+            "avg_buy_time_s": 1179.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2245.1,
+            "is_active": true,
+            "cooldown_s": 16.0,
+            "imbue": null,
+            "build_freq_weight": 23.7,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "To engage or escape. Grants some nice bullet resistance! Use it vertically for even easier escapes. You can also use it in Goo Ball (4) to change directions."
+          },
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 904,
+            "wins": 476,
+            "win_rate": 0.5265,
+            "wilson_lb": 0.494,
+            "score": 0.0271,
+            "wr_delta_pp": 5.97,
+            "avg_buy_time_s": 1982.6,
+            "phase": "late",
+            "avg_sell_time_s": 3545.0,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "build_freq_weight": 23.7,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "Extra burst potential, along with a strong slow and lifesteal when using Splatter (1).",
+            "imbue_target_id": 3247040238,
+            "imbue_target_share": 1.0
+          },
+          {
+            "item_id": 395867183,
+            "name": "Mystic Shot",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3040,
+            "wins": 1388,
+            "win_rate": 0.4566,
+            "wilson_lb": 0.4389,
+            "score": -0.0279,
+            "wr_delta_pp": -1.03,
+            "avg_buy_time_s": 584.3,
+            "phase": "early",
+            "avg_sell_time_s": 2382.7,
+            "is_active": false,
+            "cooldown_s": 8.0,
+            "imbue": null,
+            "build_freq_weight": 23.7,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.8,
+            "annotation": "An increased in burst damage, especially when used with Express Shot. Both share the same cooldown!"
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 773705,
+            "name": "Lomein VISCOUS edit",
+            "win_rate": 0.4773,
+            "matches": 308
+          },
+          {
+            "build_id": 275231,
+            "name": "AndrewChicken's NEW Fistcous Build (Annotated)",
+            "win_rate": 0.4831,
+            "matches": 296
+          },
+          {
+            "build_id": 861807,
+            "name": "Goober Ball Hybrid",
+            "win_rate": 0.4765,
+            "matches": 277
+          },
+          {
+            "build_id": 317843,
+            "name": "Viscous - Spirit-Crowd Control [50% WR] [tracklock.gg]",
+            "win_rate": 0.4176,
+            "matches": 273
+          },
+          {
+            "build_id": 5756,
+            "name": "Concerns of The Deep? I'm Punchin'",
+            "win_rate": 0.4708,
+            "matches": 257
+          }
+        ]
+      },
+      "joint_archetypes": [],
+      "item_metadata": {
+        "2010028405": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "consistent burst dmg in lane (sell for slots)",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1009965641": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "if your laner can't clear wave (sell for slots)",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1998374645": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Sell later.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395867183": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "An increased in burst damage, especially when used with Express Shot. Both share the same cooldown!",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3077079169": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Helps with securing/denying souls. |Upgrades into: Express Shot|",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "690458959": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If you really like this item, go for it. I don't though :(",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3399065363": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "The out of combat regen will help with sustain, while the sprint speed can help you move around to get boxes! |Upgrade into: Trophy Collector|",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3074274290": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Broken item, this is the main source of your economy.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1804594021": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "If you want to be more of a Support. You can pull an ally who is in The Cube (2).",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Pick Rate: 73%\nWR: +0%",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Even though this isn't a splatter build, this still adds a lot of helpful late game poke.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3190916303": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Core item.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "754480263": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Imbue on Puddle Punch. Upgrade to Ballistic Enchantment.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": 1020817390,
+          "imbue_target_share": 0.5
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "More damage. Makes your entire kit stronger. The 15% Spirit increase works with Spirit Snatch.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "get early for cube if needed (bebop, krill, lash, etc) - range sucks without cuz of cube nerf",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Use your whole kit more often! |Upgrade into: Transcendent Cooldown|",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Greatly boosts uptime of all abilities!",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3577481646": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Extra burst potential, along with a strong slow and lifesteal when using Splatter (1).",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": 3247040238,
+          "imbue_target_share": 1.0
+        },
+        "343572757": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Anti-Healing and Extra Burst. Easily triggered by your burst damage. |Replaces Healbane in Late Game|",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3005970438": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2417568017": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Another great item if you want to get in the thick of a fight.",
+          "builds_appearing_in": 5,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2533252781": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Allows you to keep the Cube (2) for your teammates, while this acts as your own \"Cube\". Very useful against telegraphed ultimates, like Lash's.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4204808176": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "funny time",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "112198670": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Taking too much SPIRIT damage too quickly? Take this. This item will grant you a nice Barrier and out of combat regen.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Useful against Mirage's Tornado, Bebop's Hook, Abrams' Charge, Haze's Sleep, Paige's immobilize, any stuns (Including getting parried!) and more!",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Survival, sustain, cooldown reduction and damage! Keep as long as possible, then replace with better resistance.",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2447176615": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "More move speed, and also regen! |Upgrade into: Juggernaut|",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "An easy to trigger anti-heal. Gives you a nice heal when you kill someone, as long as they had the effect on them. This can be used against Victor.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Parry ANYTHING. This means almost any abilities such as Geist's Ultimate, Shiv's Ultimate, Lash's Ultimate, etc...",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Removes Bebop's Bomb, Infernus' Burn, and more! Does NOT remove Pocket's Affliction.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "To engage or escape. Grants some nice bullet resistance! Use it vertically for even easier escapes. You can also use it in Goo Ball (4) to change directions.",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2061878743": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "vyper, ven, silver, vindicta, etc",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "787198704": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "SO MANY PUNCHES AAAA",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "630839635": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "for a really BS comp",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": 3788152387,
+          "imbue_target_share": 0.667
+        },
+        "2617435668": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "For shutting down one target in particular. Really great active item!",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Basically an Automatic Counterspell against CC. Works against Cursed Relic. If facing many CC, buy Unstoppable. Very useful against Lash's Ult, Vyper's Ult, Bebop's Hook, Doorman's Ult and much more!",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1371725689": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "no one else is buying it for the vindicta... time for you to",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1662311306": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "pocket... grrr",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "A better pick than Metal Skin when facing enemies with On-Hit effects (Toxic Bullets, Tesla Bullets...)",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "865958998": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "can swap for rescue beam depending on comp, roam and look for burst dmg",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1342610602": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "More damage on your puddle punch. Upgrade to Point Blank.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1437614329": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Upgrade to Lifestrike. Great early healing.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3776945997": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Upgrade to Rapid Recharge.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "465043967": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Upgrade to Spirit Snatch.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2064029594": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "This adds bullet velocity and a lot of damage against high HP targets.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "26002154": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Upgrade to Crushing Fists. Core item!",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2095565695": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "This adds a lot of extra damage on the puddle punch.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1252627263": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "This adds some extra healing & movement slow on the puddle punch. This is also important for hitting green spike. Can swap out for a different T3 green if needed.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "800008313": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "The biggest melee item in this build!",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3294954488": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Huge range & dmg on the puddle punch.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": 1020817390,
+          "imbue_target_share": 0.667
+        },
+        "1763073141": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "If you really want more punches! Honestly, not necessary after the CD buff.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3791587546": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Lots of extra dmg and debuff resist. Movement penalty sucks, but it is what it is.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "98582110": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Good early item for the reveal and resist shred.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3140772621": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Very useful if the enemy team is mostly Bullet oriented. (Check the colored bars when holding TAB!)",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 0.8,
+          "annotation": "Very useful if the enemy team is mostly Spirit oriented. (Check the colored bars when holding TAB!)",
+          "builds_appearing_in": 4,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "334300056": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "A lot more mobility!",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2407781327": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Secret broken item maybe?",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2221211450": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "This is a great item for buffing our gun. Viscous uses abilities frequently so he has no trouble keeping this up.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "339443430": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "If you really want to get in the thick of a fight, this is helpful.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3884003354": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Resist shred & anti-heal.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1113837674": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Secretly broken item.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "805079544": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Taking too much GUN damage, too quickly? Take this. It'll give you a nice Barrier and out of combat regen.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1150006784": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "To boost Splatter (1), Cube (2) and Goo Ball (4), but also get extra mobility. |Can be sold for a slot|",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Lower the cooldown of Splatter (1). |Upgrade into: Superior Cooldown|",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": 3247040238,
+          "imbue_target_share": 0.5
+        },
+        "2820116164": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2717651715": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361075077": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Send back some of the damage you take. Useful when facing gun-oriented heroes.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3812615317": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "More damage. A strong burst of damage that interrupts movement. If you tend to be close enough to your target, this can help a lot.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "You cannot get stunned by parries while this is active! (Damage will still be negated) This is your pick against many CC in the late game.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3028234315": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "You'll take a lot of Spirit Damage late game, so this will proc a lot, granting you a lot more charges of Puddle Punch (3)!",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1250307611": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "Very useful against gun-focused characters like Haze, Drifter, Wraith, Vyper and more.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1797283378": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2800629741": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "677738769": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3144988365": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "A decent anti-heal that deals damage scaling with Spirit. Useful against: Abrams, Billy, Mo&Krill, Shiv, Silver and more. DO NOT USE AGAINST VICTOR.",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1254091416": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "To shutdown ultimates or flying enemies! Useful against: Bebop, Celeste, Grey Talon, Kelvin, Lash, Seven and more.",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "619484391": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "This item can counter Indomitable. Useful against anyone who relies on their abilities, such as Apollo, Calico, Pocket, Lady Geist, Victor and more.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2081037738": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1813726886": {
+          "tag": "flex",
+          "pick_rate": 0.6,
+          "annotation": "Slows those pesky mobility heroes. Useful against: Apollo, Calico, Celeste, Mina, Pocket, Rem and more.",
+          "builds_appearing_in": 3,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1710079648": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "A decent amount of healing, useful when facing burst damage. Just make sure to hide when using this. |Upgrades into: Rescue Beam|",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "968099481": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Pick Rate: 57%\nWR: +0%",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4139877411": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "More stamina! |Upgrade into: Stamina Mastery|",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "857669956": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "If you want to Support an ally, this will help them survive more! |Upgrade into: Divine Barrier|",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1672893796": {
+          "tag": "flex",
+          "pick_rate": 0.4,
+          "annotation": "A barrier on demand. Useful when going in, or trying to get out. Upgrades into many different barrier items.",
+          "builds_appearing_in": 2,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2829638276": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Some decent sustain. Will get upgraded. |Upgrades into: Healing Booster|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1235347618": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Sustain, survival, fire rate and damage! You can buy a different Tier 2 Vitality item instead. |Can be sold for a slot|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2481177645": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "More shredding to get the upperhand during fights, especially at close range.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1798666702": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Roam around with ease, but also jump unexpected people with nice bonuses!",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Become immune to bullets! But mind the on-hit effects like Tesla Bullets or Mercurial Magnum! Useful against: Drifter, Haze, Silver, Venator, Vyper, Wraith and more.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "365620721": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "A ton more damage with your gun, which also affects Puddle Punch (3).",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2037039379": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Incredibly useful to lower the enemies' healing but also damage. Works perfectly against Victor.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Allows you to survive with burst spirit damage. Very useful against Apollo, Bebop, Grey Talon, Lash, Mirage, and more.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361811174": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "This allows you to Goo Ball (4) away for free.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2922054143": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Makes laning more difficult for your enemies. You'll also deal more damage to them. Useful against: Haze, Wraith, Drifter, Infernus, Mina, Silver and more.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1219329868": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Use it before engaging to debuff your target. Can be replaced by other Tier 2 Spirit items in the Alternative category. |Upgrades into: Focus Lens|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1152158042": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Throw a SQUID from the DEEP. Pull them in! Useful against: Apollo, Calico, Celeste, Holliday, Infernus and many more.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2142980412": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Increases your burst damage considerably, allowing you to secure kills.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1770441818": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Lower bullet resistance means more melee damage. |Upgrade into: Crippling Headshot|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3403085434": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Use this to do some Heavy Melee Cancels! After starting a heavy melee, activate Fleetfoot to cancel it! This will allow you to trick your opponent.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "393974127": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Only 4 shots are required to slow down your enemy. |Upgrade into: Weighted Shots|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3977876567": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "More fire rate but also one more stamina!",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3696726732": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "If you tend to use your gun a lot, this will help deal with tanky enemies such as: Shiv, Abrams, Silver, Mo&Krill, Victor, and more.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2678489038": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Some resist shredding, and damage, but only at high health. Thankfully, Lifestrike will keep you topped up! Puddle Punch (3) does not trigger this, so make sure to shoot the enemy!",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414319208": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "The more damage you take, the stronger you'll get. This increases your melee damage!",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "More damage. You can easily trigger it by shooting the enemy around 5 times or so.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2566692615": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Increases the lifesteal of Puddle Punch (3) but also the efficiency of Lifestrike and Radiant Regen. |Upgrades into: Healing Tempo|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1047818222": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Lowers the duration of Infernus' Burn, any form of stuns, silence, immobilize and more. |Upgrade into: Spellbreaker|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2059712766": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Health but also Stamina upon use. Only take if you tend to frontline a lot and facing ability-spamming enemies. |Can be sold for a slot|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3585132399": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "This means you don't have to go back to base to heal!",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1427630806": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "A lot of fire rate whenever you use your Cube (2) or use Lifestrike.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1282141666": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "To deal with tanky enemies!",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2971868509": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Splatter (1), Mystic Shot and Spirit Snatch will trigger this. Allowing you to deal more damage with your melee or gun. |Can be sold for a slot|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1976391348": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Extra burst of damage but requires you to be up close. |Upgrade into: Arctic Blast|",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395944548": {
+          "tag": "situational",
+          "pick_rate": 0.2,
+          "annotation": "Consider Scourge instead. Will help you deal extra damage when in melee range.",
+          "builds_appearing_in": 1,
+          "builds_total": 5,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 20,
+      "total_matches": 2104,
+      "ability_priority": [
+        {
+          "ability_id": 1020817390,
+          "name": "Puddle Punch",
+          "avg_ap_all_players": 3.94,
+          "avg_ap_winners": 3.95,
+          "winner_premium_ap": 0.01
+        },
+        {
+          "ability_id": 3788152387,
+          "name": "The Cube",
+          "avg_ap_all_players": 3.77,
+          "avg_ap_winners": 3.8,
+          "winner_premium_ap": 0.04
+        },
+        {
+          "ability_id": 3247040238,
+          "name": "Splatter",
+          "avg_ap_all_players": 3.73,
+          "avg_ap_winners": 3.74,
+          "winner_premium_ap": 0.01
+        },
+        {
+          "ability_id": 4206531918,
+          "name": "Goo Ball",
+          "avg_ap_all_players": 3.59,
+          "avg_ap_winners": 3.65,
+          "winner_premium_ap": 0.06
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            3247040238,
+            3247040238,
+            3788152387,
+            1020817390,
+            3247040238,
+            4206531918,
+            4206531918,
+            4206531918,
+            3247040238,
+            4206531918,
+            1020817390,
+            1020817390,
+            1020817390,
+            3788152387,
+            3788152387
+          ],
+          "sequence_names": [
+            "Splatter",
+            "Splatter",
+            "The Cube",
+            "Puddle Punch",
+            "Splatter",
+            "Goo Ball",
+            "Goo Ball",
+            "Goo Ball",
+            "Splatter",
+            "Goo Ball",
+            "Puddle Punch",
+            "Puddle Punch",
+            "Puddle Punch",
+            "The Cube",
+            "The Cube"
+          ],
+          "wins": 107,
+          "losses": 104,
+          "matches": 211,
+          "players": 189,
+          "win_rate": 0.5071
+        },
+        {
+          "sequence_ids": [
+            3247040238,
+            3247040238,
+            3788152387,
+            1020817390,
+            3247040238,
+            4206531918,
+            3247040238,
+            1020817390,
+            3788152387,
+            3788152387,
+            3788152387,
+            1020817390,
+            1020817390,
+            4206531918,
+            4206531918
+          ],
+          "sequence_names": [
+            "Splatter",
+            "Splatter",
+            "The Cube",
+            "Puddle Punch",
+            "Splatter",
+            "Goo Ball",
+            "Splatter",
+            "Puddle Punch",
+            "The Cube",
+            "The Cube",
+            "The Cube",
+            "Puddle Punch",
+            "Puddle Punch",
+            "Goo Ball",
+            "Goo Ball"
+          ],
+          "wins": 126,
+          "losses": 145,
+          "matches": 271,
+          "players": 238,
+          "win_rate": 0.4649
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Puddle Punch",
+            "Puddle Punch",
+            "Splatter",
+            "Splatter"
+          ],
+          "wins": 213,
+          "matches": 402,
+          "win_rate": 0.5299
+        },
+        {
+          "sequence_names": [
+            "Splatter",
+            "Splatter",
+            "The Cube",
+            "Puddle Punch"
+          ],
+          "wins": 817,
+          "matches": 1637,
+          "win_rate": 0.4991
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 1,
+      "total_matches": 20,
+      "ability_priority": [
+        {
+          "ability_id": 3247040238,
+          "name": "Splatter",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1020817390,
+          "name": "Puddle Punch",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 4206531918,
+          "name": "Goo Ball",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 3788152387,
+          "name": "The Cube",
+          "avg_ap_all_players": 3.0,
+          "avg_ap_winners": 3.0,
+          "winner_premium_ap": 0.0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3247040238,
+          "name": "Splatter",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3788152387,
+          "name": "The Cube",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1020817390,
+          "name": "Puddle Punch",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 4206531918,
+          "name": "Goo Ball",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 3247040238,
+          "name": "Splatter",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3788152387,
+          "name": "The Cube",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1020817390,
+          "name": "Puddle Punch",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 4206531918,
+          "name": "Goo Ball",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

@@ -1,0 +1,2765 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 12,
+    "name": "Kelvin",
+    "abilities": [
+      {
+        "id": 18921423,
+        "name": "Frost Grenade"
+      },
+      {
+        "id": 1963397252,
+        "name": "Ice Path"
+      },
+      {
+        "id": 2351041382,
+        "name": "Arctic Beam"
+      },
+      {
+        "id": 3826390464,
+        "name": "Frozen Shelter"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261130",
+    "title": "11-30-2026 Update",
+    "min_unix_timestamp": 1796052223
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.4895,
+      "matches": 7302,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4195,
+      "matches": 236,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.3594,
+      "matches": 64,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.0909,
+      "matches": 11,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 4040,
+    "mean": {
+      "weapon": 0.18,
+      "vitality": 3.98,
+      "spirit": 7.85
+    },
+    "bounds": {
+      "weapon": [
+        0,
+        2
+      ],
+      "vitality": [
+        2,
+        6
+      ],
+      "spirit": [
+        6,
+        10
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Frost Grenade",
+        "Ice Path",
+        "Arctic Beam",
+        "Frozen Shelter"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 25,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1037,
+            "wins": 623,
+            "win_rate": 0.6008,
+            "wilson_lb": 0.5706,
+            "score": 0.0812,
+            "wr_delta_pp": 11.13,
+            "avg_buy_time_s": 2066.1,
+            "phase": "late",
+            "avg_sell_time_s": 2212.6,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.667,
+            "annotation": "This one is for grenade, ironically but will help supplement your beam's damage and sustain",
+            "imbue_target_id": 18921423,
+            "imbue_target_share": 0.833
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2774,
+            "wins": 1565,
+            "win_rate": 0.5642,
+            "wilson_lb": 0.5456,
+            "score": 0.0562,
+            "wr_delta_pp": 7.47,
+            "avg_buy_time_s": 1947.9,
+            "phase": "late",
+            "avg_sell_time_s": 2080.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Can replace Healbane or added on top, great for nuking enemies' heal and deal even more damage"
+          },
+          {
+            "item_id": 1427630806,
+            "name": "Healing Tempo",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1197,
+            "wins": 672,
+            "win_rate": 0.5614,
+            "wilson_lb": 0.5331,
+            "score": 0.0437,
+            "wr_delta_pp": 7.19,
+            "avg_buy_time_s": 2042.7,
+            "phase": "late",
+            "avg_sell_time_s": 2230.8,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Great on teams full of gunners or you're slot locked",
+            "lineage_chain": [
+              {
+                "item_id": 2566692615,
+                "name": "Healing Booster",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/healing_booster.png",
+                "matches": 2853,
+                "avg_buy_time_min": 16.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 5153,
+            "wins": 2727,
+            "win_rate": 0.5292,
+            "wilson_lb": 0.5156,
+            "score": 0.0261,
+            "wr_delta_pp": 3.98,
+            "avg_buy_time_s": 1696.4,
+            "phase": "late",
+            "avg_sell_time_s": 1851.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Try to rush this after selling egg, the appetizer of your beam's power spike",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 7012,
+                "avg_buy_time_min": 5.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 6928,
+                "avg_buy_time_min": 12.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4579,
+            "wins": 2422,
+            "win_rate": 0.5289,
+            "wilson_lb": 0.5145,
+            "score": 0.025,
+            "wr_delta_pp": 3.95,
+            "avg_buy_time_s": 1635.0,
+            "phase": "late",
+            "avg_sell_time_s": 2013.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "The 2nd power spike and the main course of the build, they no longer views you as a problem, but a REAL THREAT.",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 5431,
+                "avg_buy_time_min": 18.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1797283378,
+            "name": "Infuser",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 746,
+            "wins": 410,
+            "win_rate": 0.5496,
+            "wilson_lb": 0.5137,
+            "score": 0.0243,
+            "wr_delta_pp": 6.01,
+            "avg_buy_time_s": 2156.7,
+            "phase": "late",
+            "avg_sell_time_s": 2364.4,
+            "is_active": true,
+            "cooldown_s": 30.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.667,
+            "annotation": "Slight power boost, big heal, can't go wrong with this especially if you already bought Spirit Lifesteal",
+            "lineage_chain": [
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 2188,
+                "avg_buy_time_min": 20.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2399,
+            "wins": 1279,
+            "win_rate": 0.5331,
+            "wilson_lb": 0.5131,
+            "score": 0.0237,
+            "wr_delta_pp": 4.37,
+            "avg_buy_time_s": 2005.0,
+            "phase": "late",
+            "avg_sell_time_s": 2062.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Reduces all your abilities AND items' cooldown, consider this when you're slot locked or have many actives.",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4383,
+                "avg_buy_time_min": 20.4,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1963397252,
+                "imbue_target_share": 0.3
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 5385,
+                "avg_buy_time_min": 24.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1250307611,
+            "name": "Juggernaut",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 637,
+            "wins": 348,
+            "win_rate": 0.5463,
+            "wilson_lb": 0.5075,
+            "score": 0.018,
+            "wr_delta_pp": 5.69,
+            "avg_buy_time_s": 2125.0,
+            "phase": "late",
+            "avg_sell_time_s": 2153.6,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.667,
+            "annotation": "Too many guns, too much slow",
+            "lineage_chain": [
+              {
+                "item_id": 3399065363,
+                "name": "Sprint Boots",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/sprint_boots.png",
+                "matches": 3930,
+                "avg_buy_time_min": 8.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 2447176615,
+                "name": "Enduring Speed",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/enduring_speed.png",
+                "matches": 2277,
+                "avg_buy_time_min": 16.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4471,
+            "wins": 2321,
+            "win_rate": 0.5191,
+            "wilson_lb": 0.5045,
+            "score": 0.015,
+            "wr_delta_pp": 2.97,
+            "avg_buy_time_s": 1608.6,
+            "phase": "late",
+            "avg_sell_time_s": 2356.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Extends duration for dome, beam and items",
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 4072,
+                "avg_buy_time_min": 21.1,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2351041382,
+                "imbue_target_share": 0.875
+              }
+            ]
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5226,
+            "wins": 2699,
+            "win_rate": 0.5165,
+            "wilson_lb": 0.5029,
+            "score": 0.0134,
+            "wr_delta_pp": 2.7,
+            "avg_buy_time_s": 1570.5,
+            "phase": "late",
+            "avg_sell_time_s": 1866.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "For larger dome and longer beam",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 5731,
+                "avg_buy_time_min": 13.0,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2351041382,
+                "imbue_target_share": 0.571
+              }
+            ]
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5888,
+            "wins": 2985,
+            "win_rate": 0.507,
+            "wilson_lb": 0.4942,
+            "score": 0.0047,
+            "wr_delta_pp": 1.75,
+            "avg_buy_time_s": 1193.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2134.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Gives you 2 extra healnades for big damage burst.",
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 7178,
+                "avg_buy_time_min": 3.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3082,
+            "wins": 1577,
+            "win_rate": 0.5117,
+            "wilson_lb": 0.494,
+            "score": 0.0046,
+            "wr_delta_pp": 2.22,
+            "avg_buy_time_s": 939.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2211.4,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Helps you farm faster and stack Escalating Exposure. If enemy team have too much Spirit Resist, buy Tankbuster instead."
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1037,
+            "wins": 623,
+            "win_rate": 0.6008,
+            "wilson_lb": 0.5706,
+            "score": 0.0812,
+            "wr_delta_pp": 11.13,
+            "avg_buy_time_s": 2066.1,
+            "phase": "late",
+            "avg_sell_time_s": 2212.6,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.667,
+            "annotation": "This one is for grenade, ironically but will help supplement your beam's damage and sustain",
+            "imbue_target_id": 18921423,
+            "imbue_target_share": 0.833
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2774,
+            "wins": 1565,
+            "win_rate": 0.5642,
+            "wilson_lb": 0.5456,
+            "score": 0.0562,
+            "wr_delta_pp": 7.47,
+            "avg_buy_time_s": 1947.9,
+            "phase": "late",
+            "avg_sell_time_s": 2080.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Can replace Healbane or added on top, great for nuking enemies' heal and deal even more damage"
+          },
+          {
+            "item_id": 1427630806,
+            "name": "Healing Tempo",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1197,
+            "wins": 672,
+            "win_rate": 0.5614,
+            "wilson_lb": 0.5331,
+            "score": 0.0437,
+            "wr_delta_pp": 7.19,
+            "avg_buy_time_s": 2042.7,
+            "phase": "late",
+            "avg_sell_time_s": 2230.8,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Great on teams full of gunners or you're slot locked",
+            "lineage_chain": [
+              {
+                "item_id": 2566692615,
+                "name": "Healing Booster",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/healing_booster.png",
+                "matches": 2853,
+                "avg_buy_time_min": 16.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 5153,
+            "wins": 2727,
+            "win_rate": 0.5292,
+            "wilson_lb": 0.5156,
+            "score": 0.0261,
+            "wr_delta_pp": 3.98,
+            "avg_buy_time_s": 1696.4,
+            "phase": "late",
+            "avg_sell_time_s": 1851.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Try to rush this after selling egg, the appetizer of your beam's power spike",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 7012,
+                "avg_buy_time_min": 5.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 6928,
+                "avg_buy_time_min": 12.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4579,
+            "wins": 2422,
+            "win_rate": 0.5289,
+            "wilson_lb": 0.5145,
+            "score": 0.025,
+            "wr_delta_pp": 3.95,
+            "avg_buy_time_s": 1635.0,
+            "phase": "late",
+            "avg_sell_time_s": 2013.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "The 2nd power spike and the main course of the build, they no longer views you as a problem, but a REAL THREAT.",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 5431,
+                "avg_buy_time_min": 18.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2399,
+            "wins": 1279,
+            "win_rate": 0.5331,
+            "wilson_lb": 0.5131,
+            "score": 0.0237,
+            "wr_delta_pp": 4.37,
+            "avg_buy_time_s": 2005.0,
+            "phase": "late",
+            "avg_sell_time_s": 2062.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Reduces all your abilities AND items' cooldown, consider this when you're slot locked or have many actives.",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4383,
+                "avg_buy_time_min": 20.4,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1963397252,
+                "imbue_target_share": 0.3
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 5385,
+                "avg_buy_time_min": 24.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4471,
+            "wins": 2321,
+            "win_rate": 0.5191,
+            "wilson_lb": 0.5045,
+            "score": 0.015,
+            "wr_delta_pp": 2.97,
+            "avg_buy_time_s": 1608.6,
+            "phase": "late",
+            "avg_sell_time_s": 2356.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Extends duration for dome, beam and items",
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 4072,
+                "avg_buy_time_min": 21.1,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2351041382,
+                "imbue_target_share": 0.875
+              }
+            ]
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5226,
+            "wins": 2699,
+            "win_rate": 0.5165,
+            "wilson_lb": 0.5029,
+            "score": 0.0134,
+            "wr_delta_pp": 2.7,
+            "avg_buy_time_s": 1570.5,
+            "phase": "late",
+            "avg_sell_time_s": 1866.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "For larger dome and longer beam",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 5731,
+                "avg_buy_time_min": 13.0,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2351041382,
+                "imbue_target_share": 0.571
+              }
+            ]
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5888,
+            "wins": 2985,
+            "win_rate": 0.507,
+            "wilson_lb": 0.4942,
+            "score": 0.0047,
+            "wr_delta_pp": 1.75,
+            "avg_buy_time_s": 1193.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2134.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Gives you 2 extra healnades for big damage burst.",
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 7178,
+                "avg_buy_time_min": 3.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3082,
+            "wins": 1577,
+            "win_rate": 0.5117,
+            "wilson_lb": 0.494,
+            "score": 0.0046,
+            "wr_delta_pp": 2.22,
+            "avg_buy_time_s": 939.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2211.4,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Helps you farm faster and stack Escalating Exposure. If enemy team have too much Spirit Resist, buy Tankbuster instead."
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 4475,
+            "wins": 2269,
+            "win_rate": 0.507,
+            "wilson_lb": 0.4924,
+            "score": 0.0029,
+            "wr_delta_pp": 1.76,
+            "avg_buy_time_s": 685.1,
+            "phase": "early",
+            "avg_sell_time_s": 2302.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.667,
+            "annotation": "If your lane have spirit nukers, this will help you ease off some of their pressure"
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 5187,
+            "wins": 2620,
+            "win_rate": 0.5051,
+            "wilson_lb": 0.4915,
+            "score": 0.002,
+            "wr_delta_pp": 1.57,
+            "avg_buy_time_s": 970.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2388.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Let your beam out-damage enemy's lifesteal or heal, also gives heal on kills and assists."
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 5187,
+            "wins": 2620,
+            "win_rate": 0.5051,
+            "wilson_lb": 0.4915,
+            "score": 0.002,
+            "wr_delta_pp": 1.57,
+            "avg_buy_time_s": 970.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2388.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Let your beam out-damage enemy's lifesteal or heal, also gives heal on kills and assists."
+          },
+          {
+            "item_id": 2717651715,
+            "name": "Superior Duration",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4471,
+            "wins": 2321,
+            "win_rate": 0.5191,
+            "wilson_lb": 0.5045,
+            "score": 0.015,
+            "wr_delta_pp": 2.97,
+            "avg_buy_time_s": 1608.6,
+            "phase": "late",
+            "avg_sell_time_s": 2356.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Extends duration for dome, beam and items",
+            "lineage_chain": [
+              {
+                "item_id": 2951612397,
+                "name": "Duration Extender",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                "matches": 4072,
+                "avg_buy_time_min": 21.1,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2351041382,
+                "imbue_target_share": 0.875
+              }
+            ]
+          },
+          {
+            "item_id": 2829638276,
+            "name": "Extra Regen",
+            "category": "vitality",
+            "tier": 1,
+            "cost": 800,
+            "matches": 2377,
+            "wins": 1112,
+            "win_rate": 0.4678,
+            "wilson_lb": 0.4478,
+            "score": -0.0416,
+            "wr_delta_pp": -2.16,
+            "avg_buy_time_s": 243.0,
+            "phase": "early",
+            "avg_sell_time_s": 1719.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Cheap sustain on top of your own grenades. First thing you sell"
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4579,
+            "wins": 2422,
+            "win_rate": 0.5289,
+            "wilson_lb": 0.5145,
+            "score": 0.025,
+            "wr_delta_pp": 3.95,
+            "avg_buy_time_s": 1635.0,
+            "phase": "late",
+            "avg_sell_time_s": 2013.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "The 2nd power spike and the main course of the build, they no longer views you as a problem, but a REAL THREAT.",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 5431,
+                "avg_buy_time_min": 18.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2774,
+            "wins": 1565,
+            "win_rate": 0.5642,
+            "wilson_lb": 0.5456,
+            "score": 0.0562,
+            "wr_delta_pp": 7.47,
+            "avg_buy_time_s": 1947.9,
+            "phase": "late",
+            "avg_sell_time_s": 2080.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Can replace Healbane or added on top, great for nuking enemies' heal and deal even more damage"
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5226,
+            "wins": 2699,
+            "win_rate": 0.5165,
+            "wilson_lb": 0.5029,
+            "score": 0.0134,
+            "wr_delta_pp": 2.7,
+            "avg_buy_time_s": 1570.5,
+            "phase": "late",
+            "avg_sell_time_s": 1866.4,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "For larger dome and longer beam",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 5731,
+                "avg_buy_time_min": 13.0,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2351041382,
+                "imbue_target_share": 0.571
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 5153,
+            "wins": 2727,
+            "win_rate": 0.5292,
+            "wilson_lb": 0.5156,
+            "score": 0.0261,
+            "wr_delta_pp": 3.98,
+            "avg_buy_time_s": 1696.4,
+            "phase": "late",
+            "avg_sell_time_s": 1851.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Try to rush this after selling egg, the appetizer of your beam's power spike",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 7012,
+                "avg_buy_time_min": 5.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 6928,
+                "avg_buy_time_min": 12.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1427630806,
+            "name": "Healing Tempo",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1197,
+            "wins": 672,
+            "win_rate": 0.5614,
+            "wilson_lb": 0.5331,
+            "score": 0.0437,
+            "wr_delta_pp": 7.19,
+            "avg_buy_time_s": 2042.7,
+            "phase": "late",
+            "avg_sell_time_s": 2230.8,
+            "is_active": false,
+            "cooldown_s": 1.0,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Great on teams full of gunners or you're slot locked",
+            "lineage_chain": [
+              {
+                "item_id": 2566692615,
+                "name": "Healing Booster",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/healing_booster.png",
+                "matches": 2853,
+                "avg_buy_time_min": 16.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 395944548,
+            "name": "Torment Pulse",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3082,
+            "wins": 1577,
+            "win_rate": 0.5117,
+            "wilson_lb": 0.494,
+            "score": 0.0046,
+            "wr_delta_pp": 2.22,
+            "avg_buy_time_s": 939.1,
+            "phase": "mid",
+            "avg_sell_time_s": 2211.4,
+            "is_active": false,
+            "cooldown_s": 1.4,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Helps you farm faster and stack Escalating Exposure. If enemy team have too much Spirit Resist, buy Tankbuster instead."
+          },
+          {
+            "item_id": 787198704,
+            "name": "Rapid Recharge",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 5888,
+            "wins": 2985,
+            "win_rate": 0.507,
+            "wilson_lb": 0.4942,
+            "score": 0.0047,
+            "wr_delta_pp": 1.75,
+            "avg_buy_time_s": 1193.2,
+            "phase": "mid",
+            "avg_sell_time_s": 2134.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Gives you 2 extra healnades for big damage burst.",
+            "lineage_chain": [
+              {
+                "item_id": 3776945997,
+                "name": "Extra Charge",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                "matches": 7178,
+                "avg_buy_time_min": 3.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 915014646,
+            "name": "Transcendent Cooldown",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 2399,
+            "wins": 1279,
+            "win_rate": 0.5331,
+            "wilson_lb": 0.5131,
+            "score": 0.0237,
+            "wr_delta_pp": 4.37,
+            "avg_buy_time_s": 2005.0,
+            "phase": "late",
+            "avg_sell_time_s": 2062.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 26.5,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "Reduces all your abilities AND items' cooldown, consider this when you're slot locked or have many actives.",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 4383,
+                "avg_buy_time_min": 20.4,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1963397252,
+                "imbue_target_share": 0.3
+              },
+              {
+                "item_id": 3261353684,
+                "name": "Superior Cooldown",
+                "tier": 3,
+                "cost": 3200,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                "matches": 5385,
+                "avg_buy_time_min": 24.3,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 591,
+            "wins": 275,
+            "win_rate": 0.4653,
+            "wilson_lb": 0.4255,
+            "score": -0.064,
+            "wr_delta_pp": -2.41,
+            "avg_buy_time_s": 1790.1,
+            "phase": "late",
+            "avg_sell_time_s": 2498.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 23.0,
+            "tag": "trap_popular",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.667,
+            "annotation": "Against a spirit heavy team comp you might want a bit more armor"
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 722326,
+            "name": "Kelvin - THE CARRY MACHINE - deadlocked.gg",
+            "win_rate": 0.4868,
+            "matches": 380
+          },
+          {
+            "build_id": 923538,
+            "name": "KELVIN BEAM AND DOME [63% WR] [deadlocklabs.gg]",
+            "win_rate": 0.4801,
+            "matches": 327
+          },
+          {
+            "build_id": 241631,
+            "name": "Cirno's Medi-Beam",
+            "win_rate": 0.5227,
+            "matches": 308
+          }
+        ]
+      },
+      "joint_archetypes": [
+        {
+          "archetype_id": 1,
+          "fingerprint_ability_ids": [
+            18921423,
+            2351041382,
+            1963397252
+          ],
+          "fingerprint_ability_names": [
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path"
+          ],
+          "n_builds": 2,
+          "total_matches": 707,
+          "total_wins": 342,
+          "mean_win_rate": 0.4837,
+          "win_rate_lift_pp": -0.57,
+          "consensus_ladder_ids": [
+            18921423,
+            2351041382,
+            1963397252,
+            3826390464,
+            18921423,
+            18921423,
+            2351041382,
+            1963397252,
+            1963397252,
+            18921423,
+            2351041382,
+            2351041382,
+            1963397252,
+            3826390464,
+            3826390464,
+            3826390464
+          ],
+          "consensus_ladder_names": [
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path",
+            "Frozen Shelter",
+            "Frost Grenade",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path",
+            "Ice Path",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Arctic Beam",
+            "Ice Path",
+            "Frozen Shelter",
+            "Frozen Shelter",
+            "Frozen Shelter"
+          ],
+          "modal_full_ladder_ids": [
+            18921423,
+            2351041382,
+            1963397252,
+            3826390464,
+            18921423,
+            18921423,
+            2351041382,
+            1963397252,
+            1963397252,
+            18921423,
+            2351041382,
+            2351041382,
+            1963397252,
+            3826390464,
+            3826390464,
+            3826390464
+          ],
+          "modal_full_ladder_names": [
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path",
+            "Frozen Shelter",
+            "Frost Grenade",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path",
+            "Ice Path",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Arctic Beam",
+            "Ice Path",
+            "Frozen Shelter",
+            "Frozen Shelter",
+            "Frozen Shelter"
+          ],
+          "items": [
+            {
+              "item_id": 2603935618,
+              "name": "Healbane",
+              "category": "vitality",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 5187,
+              "wins": 2620,
+              "win_rate": 0.5051,
+              "wilson_lb": 0.4915,
+              "score": 0.002,
+              "wr_delta_pp": 1.57,
+              "avg_buy_time_s": 970.2,
+              "phase": "mid",
+              "avg_sell_time_s": 2388.2,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Let your beam out-damage enemy's lifesteal or heal, also gives heal on kills and assists."
+            },
+            {
+              "item_id": 2717651715,
+              "name": "Superior Duration",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 4471,
+              "wins": 2321,
+              "win_rate": 0.5191,
+              "wilson_lb": 0.5045,
+              "score": 0.015,
+              "wr_delta_pp": 2.97,
+              "avg_buy_time_s": 1608.6,
+              "phase": "late",
+              "avg_sell_time_s": 2356.0,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Extends duration for dome, beam and items",
+              "lineage_chain": [
+                {
+                  "item_id": 2951612397,
+                  "name": "Duration Extender",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/duration_extender.png",
+                  "matches": 4072,
+                  "avg_buy_time_min": 21.1,
+                  "imbue": "imbue_modifier_value",
+                  "imbue_target_id": 2351041382,
+                  "imbue_target_share": 0.875
+                }
+              ]
+            },
+            {
+              "item_id": 2829638276,
+              "name": "Extra Regen",
+              "category": "vitality",
+              "tier": 1,
+              "cost": 800,
+              "matches": 2377,
+              "wins": 1112,
+              "win_rate": 0.4678,
+              "wilson_lb": 0.4478,
+              "score": -0.0416,
+              "wr_delta_pp": -2.16,
+              "avg_buy_time_s": 243.0,
+              "phase": "early",
+              "avg_sell_time_s": 1719.0,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "trap_popular",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Cheap sustain on top of your own grenades. First thing you sell"
+            },
+            {
+              "item_id": 3005970438,
+              "name": "Escalating Exposure",
+              "category": "spirit",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 4579,
+              "wins": 2422,
+              "win_rate": 0.5289,
+              "wilson_lb": 0.5145,
+              "score": 0.025,
+              "wr_delta_pp": 3.95,
+              "avg_buy_time_s": 1635.0,
+              "phase": "late",
+              "avg_sell_time_s": 2013.7,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "The 2nd power spike and the main course of the build, they no longer views you as a problem, but a REAL THREAT.",
+              "lineage_chain": [
+                {
+                  "item_id": 2081037738,
+                  "name": "Mystic Vulnerability",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                  "matches": 5431,
+                  "avg_buy_time_min": 18.8,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 343572757,
+              "name": "Spirit Burn",
+              "category": "spirit",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 2774,
+              "wins": 1565,
+              "win_rate": 0.5642,
+              "wilson_lb": 0.5456,
+              "score": 0.0562,
+              "wr_delta_pp": 7.47,
+              "avg_buy_time_s": 1947.9,
+              "phase": "late",
+              "avg_sell_time_s": 2080.1,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Can replace Healbane or added on top, great for nuking enemies' heal and deal even more damage"
+            },
+            {
+              "item_id": 1193964439,
+              "name": "Greater Expansion",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 5226,
+              "wins": 2699,
+              "win_rate": 0.5165,
+              "wilson_lb": 0.5029,
+              "score": 0.0134,
+              "wr_delta_pp": 2.7,
+              "avg_buy_time_s": 1570.5,
+              "phase": "late",
+              "avg_sell_time_s": 1866.4,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "For larger dome and longer beam",
+              "lineage_chain": [
+                {
+                  "item_id": 754480263,
+                  "name": "Mystic Expansion",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                  "matches": 5731,
+                  "avg_buy_time_min": 13.0,
+                  "imbue": "imbue_modifier_value",
+                  "imbue_target_id": 2351041382,
+                  "imbue_target_share": 0.571
+                }
+              ]
+            },
+            {
+              "item_id": 2519598785,
+              "name": "Boundless Spirit",
+              "category": "spirit",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 5153,
+              "wins": 2727,
+              "win_rate": 0.5292,
+              "wilson_lb": 0.5156,
+              "score": 0.0261,
+              "wr_delta_pp": 3.98,
+              "avg_buy_time_s": 1696.4,
+              "phase": "late",
+              "avg_sell_time_s": 1851.5,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Try to rush this after selling egg, the appetizer of your beam's power spike",
+              "lineage_chain": [
+                {
+                  "item_id": 968099481,
+                  "name": "Extra Spirit",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                  "matches": 7012,
+                  "avg_buy_time_min": 5.2,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                },
+                {
+                  "item_id": 7409189,
+                  "name": "Improved Spirit",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                  "matches": 6928,
+                  "avg_buy_time_min": 12.8,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 1427630806,
+              "name": "Healing Tempo",
+              "category": "vitality",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 1197,
+              "wins": 672,
+              "win_rate": 0.5614,
+              "wilson_lb": 0.5331,
+              "score": 0.0437,
+              "wr_delta_pp": 7.19,
+              "avg_buy_time_s": 2042.7,
+              "phase": "late",
+              "avg_sell_time_s": 2230.8,
+              "is_active": false,
+              "cooldown_s": 1.0,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Great on teams full of gunners or you're slot locked",
+              "lineage_chain": [
+                {
+                  "item_id": 2566692615,
+                  "name": "Healing Booster",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/healing_booster.png",
+                  "matches": 2853,
+                  "avg_buy_time_min": 16.8,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 395944548,
+              "name": "Torment Pulse",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 3082,
+              "wins": 1577,
+              "win_rate": 0.5117,
+              "wilson_lb": 0.494,
+              "score": 0.0046,
+              "wr_delta_pp": 2.22,
+              "avg_buy_time_s": 939.1,
+              "phase": "mid",
+              "avg_sell_time_s": 2211.4,
+              "is_active": false,
+              "cooldown_s": 1.4,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Helps you farm faster and stack Escalating Exposure. If enemy team have too much Spirit Resist, buy Tankbuster instead."
+            },
+            {
+              "item_id": 787198704,
+              "name": "Rapid Recharge",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 5888,
+              "wins": 2985,
+              "win_rate": 0.507,
+              "wilson_lb": 0.4942,
+              "score": 0.0047,
+              "wr_delta_pp": 1.75,
+              "avg_buy_time_s": 1193.2,
+              "phase": "mid",
+              "avg_sell_time_s": 2134.9,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Gives you 2 extra healnades for big damage burst.",
+              "lineage_chain": [
+                {
+                  "item_id": 3776945997,
+                  "name": "Extra Charge",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_charge.png",
+                  "matches": 7178,
+                  "avg_buy_time_min": 3.5,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 915014646,
+              "name": "Transcendent Cooldown",
+              "category": "spirit",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 2399,
+              "wins": 1279,
+              "win_rate": 0.5331,
+              "wilson_lb": 0.5131,
+              "score": 0.0237,
+              "wr_delta_pp": 4.37,
+              "avg_buy_time_s": 2005.0,
+              "phase": "late",
+              "avg_sell_time_s": 2062.1,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 10.1,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "Reduces all your abilities AND items' cooldown, consider this when you're slot locked or have many actives.",
+              "lineage_chain": [
+                {
+                  "item_id": 380806748,
+                  "name": "Compress Cooldown",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                  "matches": 4383,
+                  "avg_buy_time_min": 20.4,
+                  "imbue": "imbue_modifier_value",
+                  "imbue_target_id": 1963397252,
+                  "imbue_target_share": 0.3
+                },
+                {
+                  "item_id": 3261353684,
+                  "name": "Superior Cooldown",
+                  "tier": 3,
+                  "cost": 3200,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/superior_cooldown.png",
+                  "matches": 5385,
+                  "avg_buy_time_min": 24.3,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 2163598980,
+              "name": "Spirit Resilience",
+              "category": "vitality",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 591,
+              "wins": 275,
+              "win_rate": 0.4653,
+              "wilson_lb": 0.4255,
+              "score": -0.064,
+              "wr_delta_pp": -2.41,
+              "avg_buy_time_s": 1790.1,
+              "phase": "late",
+              "avg_sell_time_s": 2498.8,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 6.6,
+              "tag": "trap_popular",
+              "pick_rate_tag": "flex",
+              "pick_rate": 0.667,
+              "annotation": "Against a spirit heavy team comp you might want a bit more armor"
+            }
+          ],
+          "source_builds": [
+            {
+              "build_id": 722326,
+              "name": "Kelvin - THE CARRY MACHINE - deadlocked.gg",
+              "win_rate": 0.4868,
+              "matches": 380
+            },
+            {
+              "build_id": 923538,
+              "name": "KELVIN BEAM AND DOME [63% WR] [deadlocklabs.gg]",
+              "win_rate": 0.4801,
+              "matches": 327
+            }
+          ]
+        }
+      ],
+      "item_metadata": {
+        "3776945997": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Can be skipped if you aren't interested in extra grenades at 20 mins .",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "968099481": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Grenade damage and grenade heal both scale with spirit",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Cheap sustain on top of your own grenades. First thing you sell",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "754480263": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Imbue Arctic Beam. 20% more reach, so people backing off stay frozen in it. Fine to hold until Greater Expansion",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": 2351041382,
+          "imbue_target_share": 0.571
+        },
+        "3399065363": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Buy for Trophy Collector and rush it or just save for  Enduring Speed in mid game",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1150006784": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Can be sold late-game for better items",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Let your beam out-damage enemy's lifesteal or heal, also gives heal on kills and assists.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3074274290": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If you managed to stomp a lane, buy this instead of Enduring Speed and get stacks by helping other lanes.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1710079648": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Buy it if you're getting bullied in lane and need to survive",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2081037738": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "If you need spirit shred earlier i guess this can be an option",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395944548": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Helps you farm faster and stack Escalating Exposure. If enemy team have too much Spirit Resist, buy Tankbuster instead.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2447176615": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Lets you run faster and resisting slow.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2951612397": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Imbue on either Dome or Ice Path so they last longer",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": 2351041382,
+          "imbue_target_share": 0.875
+        },
+        "787198704": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Gives you 2 extra healnades for big damage burst.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "876563814": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Gives you some lee way on the tanky department.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Reduces all your abilities' cooldown for better uptime which also means better tempo",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Try to rush this after selling egg, the appetizer of your beam's power spike",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Against a spirit heavy team comp you might want a bit more armor",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3140772621": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Great against huge, chunky damage from the likes of Venator, Silver, etc...",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1378931225": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Better than Bullet Resilience in most cases. Great for disengaging and fighting against M1 heroes like Haze, Venator, etc.",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3005970438": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "The 2nd power spike and the main course of the build, they no longer views you as a problem, but a REAL THREAT.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "For larger dome and longer beam",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2717651715": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Extends duration for dome, beam and items",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Reduces all your abilities AND items' cooldown, consider this when you're slot locked or have many actives.",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1797283378": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Slight power boost, big heal, can't go wrong with this especially if you already bought Spirit Lifesteal",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "343572757": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Can replace Healbane or added on top, great for nuking enemies' heal and deal even more damage",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1427630806": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "Great on teams full of gunners or you're slot locked",
+          "builds_appearing_in": 3,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "865846625": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Buy it instead of the infuser",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1998374645": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Your next grenade every 14s hits harder. Cheap poke that becomes Tankbuster if you want it",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "If your lane have spirit nukers, this will help you ease off some of their pressure",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2566692615": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Boosts all of your heal by a decent margin",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1009965641": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Hard lane or slow farm. Less damage from minions and you clear camps faster",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Imbue on Ice Path so it'll be available sooner and enhance your tempo, a stepping stone to Superior Cooldown",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": 1963397252,
+          "imbue_target_share": 0.3
+        },
+        "7409189": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Cheap 18 spirit for grenade heals and beam ticks. Becomes Boundless Spirit late",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Counters Spirit Resist and high HP damage sponge such as Mo & Krill, Abrams, Billy, etc...",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3577481646": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "This one is for grenade, ironically but will help supplement your beam's damage and sustain",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": 18921423,
+          "imbue_target_share": 0.833
+        },
+        "677738769": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "A second dome can turn around a fight quickly, but hugely depend on the situation.",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3028234315": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "OP against teams with consistent spirit damage from heroes like Infernus, Abrams, Shiv, etc... otherwise go Infuser or Spellbreaker against Spirit burst damage",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "This one spirit guy kept nuking your HP bar?",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Safety net against occassional CCs like Knockdown or Cursed Relic",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1250307611": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Too many guns, too much slow",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "flex",
+          "pick_rate": 0.667,
+          "annotation": "Great against CC-heavy team or Knockdown/Curse stacking.",
+          "builds_appearing_in": 2,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2462046703": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "There ain't much happening early game so you can run this, sell at around 15 mins in then rush Escalating Exposure",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1102081447": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Slow enemies down, ruin their day even more! Can be sold for slots late-game",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1804594021": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "More support-pivoting, allows you to save teammates who stepped into the deathball quicksand",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Enemy team have too many debuffs? This will at least help you breathe better",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "If enemy team has a ton of burst spirit damage or predictable CC like Lash, this can be really useful",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1662311306": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Buy this against ult debuffers like Pocket",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2417568017": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Great for frontliners, huge damage.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2617435668": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "If nothing else works against a particular foe, this is the last resort.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1925087134": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Buy this against gun-heavy teams.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "709540378": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Greed-maxxing item, buy if you want to hoard as much soul as possible.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "619484391": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Buy this to keep ability spammer down a tad or to proc enemy's Indomitable.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2061878743": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "This is a proactive counter to keep an enemy gunner in check, not a passive answer to an already fed gunner.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1254091416": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Disable flyers such as Vindicta, Gray Talon, can also be bought to interrupt channeling abilities like Seven's Ult and Bebop's Ult.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1047818222": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361075077": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Gun heroes' deterrent.",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "You can use this to warp yourself out of dome mid-casting, trapping enemies inside while you escape elsewhere",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Bullet hell and gun debuffers really grind your gear?",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2407781327": {
+          "tag": "flex",
+          "pick_rate": 0.333,
+          "annotation": "Tankmaxxing so you can screw them up even more",
+          "builds_appearing_in": 1,
+          "builds_total": 3,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 13,
+      "total_matches": 1737,
+      "ability_priority": [
+        {
+          "ability_id": 18921423,
+          "name": "Frost Grenade",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1963397252,
+          "name": "Ice Path",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 2351041382,
+          "name": "Arctic Beam",
+          "avg_ap_all_players": 3.96,
+          "avg_ap_winners": 3.97,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 3826390464,
+          "name": "Frozen Shelter",
+          "avg_ap_all_players": 3.2,
+          "avg_ap_winners": 3.28,
+          "winner_premium_ap": 0.08
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            18921423,
+            18921423,
+            2351041382,
+            1963397252,
+            18921423,
+            2351041382,
+            3826390464,
+            1963397252,
+            1963397252,
+            18921423,
+            2351041382,
+            2351041382,
+            1963397252,
+            3826390464,
+            3826390464,
+            3826390464
+          ],
+          "sequence_names": [
+            "Frost Grenade",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Frozen Shelter",
+            "Ice Path",
+            "Ice Path",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Arctic Beam",
+            "Ice Path",
+            "Frozen Shelter",
+            "Frozen Shelter",
+            "Frozen Shelter"
+          ],
+          "wins": 175,
+          "losses": 83,
+          "matches": 258,
+          "players": 238,
+          "win_rate": 0.6783
+        },
+        {
+          "sequence_ids": [
+            18921423,
+            18921423,
+            2351041382,
+            1963397252,
+            18921423,
+            2351041382,
+            3826390464,
+            1963397252,
+            1963397252,
+            18921423,
+            2351041382,
+            2351041382,
+            1963397252,
+            3826390464,
+            3826390464
+          ],
+          "sequence_names": [
+            "Frost Grenade",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Frozen Shelter",
+            "Ice Path",
+            "Ice Path",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Arctic Beam",
+            "Ice Path",
+            "Frozen Shelter",
+            "Frozen Shelter"
+          ],
+          "wins": 207,
+          "losses": 218,
+          "matches": 425,
+          "players": 388,
+          "win_rate": 0.4871
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Frost Grenade",
+            "Frost Grenade",
+            "Arctic Beam",
+            "Ice Path"
+          ],
+          "wins": 822,
+          "matches": 1480,
+          "win_rate": 0.5554
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 18921423,
+          "name": "Frost Grenade",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1963397252,
+          "name": "Ice Path",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2351041382,
+          "name": "Arctic Beam",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3826390464,
+          "name": "Frozen Shelter",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 18921423,
+          "name": "Frost Grenade",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1963397252,
+          "name": "Ice Path",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2351041382,
+          "name": "Arctic Beam",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3826390464,
+          "name": "Frozen Shelter",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 18921423,
+          "name": "Frost Grenade",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1963397252,
+          "name": "Ice Path",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 2351041382,
+          "name": "Arctic Beam",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 3826390464,
+          "name": "Frozen Shelter",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}

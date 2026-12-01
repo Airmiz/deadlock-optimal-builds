@@ -1,0 +1,2844 @@
+{
+  "spec_version": "1.3.0",
+  "hero": {
+    "id": 78,
+    "name": "Deadman Danny",
+    "abilities": [
+      {
+        "id": 2603013853,
+        "name": "Strix Salvo"
+      },
+      {
+        "id": 1904698842,
+        "name": "Chimera Mk1"
+      },
+      {
+        "id": 374042410,
+        "name": "Jettison Fuel"
+      },
+      {
+        "id": 1026127931,
+        "name": "Close The Deal"
+      }
+    ]
+  },
+  "patch": {
+    "id": "patch_20261130",
+    "title": "11-30-2026 Update",
+    "min_unix_timestamp": 1796052223
+  },
+  "mmr_slices": {
+    "all_mmr": {
+      "filter": "no MMR filter",
+      "baseline_win_rate": 0.515,
+      "matches": 9804,
+      "players": null
+    },
+    "high_mmr": {
+      "filter": "min_average_badge=91 (Phantom+)",
+      "baseline_win_rate": 0.4645,
+      "matches": 183,
+      "players": null
+    },
+    "ascendant_plus": {
+      "filter": "min_average_badge=101 (Ascendant+)",
+      "baseline_win_rate": 0.4,
+      "matches": 50,
+      "players": null
+    },
+    "eternus_plus": {
+      "filter": "min_average_badge=111 (Eternus+)",
+      "baseline_win_rate": 0.75,
+      "matches": 4,
+      "players": null
+    }
+  },
+  "category_bands": {
+    "source": "hero",
+    "inventories": 5613,
+    "mean": {
+      "weapon": 2.91,
+      "vitality": 3.73,
+      "spirit": 5.36
+    },
+    "bounds": {
+      "weapon": [
+        1,
+        5
+      ],
+      "vitality": [
+        2,
+        6
+      ],
+      "spirit": [
+        3,
+        7
+      ]
+    }
+  },
+  "recommended": {
+    "items": {
+      "method": "synergy_ilp",
+      "mmr_slice": "high_mmr",
+      "total_cost": 0,
+      "phases": {
+        "early": [],
+        "mid": [],
+        "late": []
+      }
+    },
+    "abilities": {
+      "ap_priority_order": [
+        "Strix Salvo",
+        "Chimera Mk1",
+        "Jettison Fuel",
+        "Close The Deal"
+      ],
+      "best_full_order": null,
+      "best_opener_first4": null
+    }
+  },
+  "items": {
+    "all_mmr": {
+      "candidate_count": 29,
+      "min_matches_filter": 500,
+      "wilson_greedy": {
+        "picks": [
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4064,
+            "wins": 2370,
+            "win_rate": 0.5832,
+            "wilson_lb": 0.5679,
+            "score": 0.0529,
+            "wr_delta_pp": 6.82,
+            "avg_buy_time_s": 1933.0,
+            "phase": "late",
+            "avg_sell_time_s": 1863.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442,\u043f\u043e\u0441\u043b\u0435 \u043d\u0435\u0433\u043e \u043c\u043e\u0436\u043d\u043e \u0431\u0440\u0430\u0442\u044c \u0440\u0430\u0441\u0442\u0443\u0449\u0435\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0438\u043b\u0438 \u043c\u0438\u0441\u0442\u0438\u043a \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u044c"
+          },
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1486,
+            "wins": 873,
+            "win_rate": 0.5875,
+            "wilson_lb": 0.5623,
+            "score": 0.0473,
+            "wr_delta_pp": 7.25,
+            "avg_buy_time_s": 2045.8,
+            "phase": "late",
+            "avg_sell_time_s": 2339.3,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.714,
+            "annotation": "Imbue Chimera Mk1. The dive heals you, slows them and hits everyone around again",
+            "imbue_target_id": 1904698842,
+            "imbue_target_share": 0.857
+          },
+          {
+            "item_id": 3005970438,
+            "name": "Escalating Exposure",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 581,
+            "wins": 342,
+            "win_rate": 0.5886,
+            "wilson_lb": 0.5482,
+            "score": 0.0332,
+            "wr_delta_pp": 7.36,
+            "avg_buy_time_s": 2195.4,
+            "phase": "late",
+            "avg_sell_time_s": 2331.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.571,
+            "annotation": "\u043f\u043e\u0441\u043b\u0435 \u0441\u043f\u0438\u0440\u0438\u0442 \u0431\u0435\u0440\u043d\u0430 \u043e\u0442\u043b\u0438\u0447\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442",
+            "lineage_chain": [
+              {
+                "item_id": 2081037738,
+                "name": "Mystic Vulnerability",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_vulnerability.png",
+                "matches": 979,
+                "avg_buy_time_min": 25.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2226497419,
+            "name": "Spiritual Overflow",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1543,
+            "wins": 869,
+            "win_rate": 0.5632,
+            "wilson_lb": 0.5383,
+            "score": 0.0233,
+            "wr_delta_pp": 4.82,
+            "avg_buy_time_s": 2091.9,
+            "phase": "late",
+            "avg_sell_time_s": 2081.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.857,
+            "annotation": "\u043b\u0435\u0439\u0442 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439,\u043d\u043e \u044f \u0447\u0430\u0449\u0435 \u0431\u0435\u0440\u0443 \u0435\u0441\u043a\u0430\u043b\u0435\u0439\u0442\u0438\u043d\u0433 \u0432\u043c\u0435\u0441\u0442\u043e \u043d\u0435\u0433\u043e.",
+            "lineage_chain": [
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 2733,
+                "avg_buy_time_min": 21.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2820116164,
+            "name": "Diviner's Kevlar",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 891,
+            "wins": 508,
+            "win_rate": 0.5701,
+            "wilson_lb": 0.5374,
+            "score": 0.0224,
+            "wr_delta_pp": 5.52,
+            "avg_buy_time_s": 2245.0,
+            "phase": "late",
+            "avg_sell_time_s": 2069.4,
+            "is_active": false,
+            "cooldown_s": 40.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "flex",
+            "pick_rate": 0.571,
+            "annotation": "Grab someone, land with a barrier and extra spirit for the rest of the fight"
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 7071,
+            "wins": 3873,
+            "win_rate": 0.5477,
+            "wilson_lb": 0.5361,
+            "score": 0.0211,
+            "wr_delta_pp": 3.27,
+            "avg_buy_time_s": 1716.6,
+            "phase": "late",
+            "avg_sell_time_s": 1828.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0430\u043f\u0433\u0440\u0435\u0439\u0434 \u0441\u043f\u0438\u0440\u0438\u0442 (core \u043f\u0440\u0435\u0434\u043c\u0435\u0442)",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 8375,
+                "avg_buy_time_min": 6.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 10043,
+                "avg_buy_time_min": 10.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 951866250,
+            "name": "Indomitable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3742,
+            "wins": 2038,
+            "win_rate": 0.5446,
+            "wilson_lb": 0.5286,
+            "score": 0.0136,
+            "wr_delta_pp": 2.96,
+            "avg_buy_time_s": 1958.4,
+            "phase": "late",
+            "avg_sell_time_s": 2044.3,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0431\u0430\u0437\u043e\u0432\u044b\u0439 \u0441\u0435\u0439\u0432 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043d\u0430 \u0434\u0435\u043d\u043d\u0438",
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 6499,
+                "avg_buy_time_min": 6.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 1644605047,
+                "name": "Reactive Barrier",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/reactive_barrier.png",
+                "matches": 7464,
+                "avg_buy_time_min": 13.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3261353684,
+            "name": "Superior Cooldown",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 7470,
+            "wins": 3959,
+            "win_rate": 0.53,
+            "wilson_lb": 0.5187,
+            "score": 0.0037,
+            "wr_delta_pp": 1.5,
+            "avg_buy_time_s": 1429.3,
+            "phase": "mid",
+            "avg_sell_time_s": 1977.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0434\u0430\u0435\u043c \u043c\u043e\u0449\u043d\u044b\u0439 \u043f\u0440\u043e\u043a\u0430\u0441\u0442 \u0438 \u0447\u0430\u0449\u0435 \u044e\u0437\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 5784,
+                "avg_buy_time_min": 17.9,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2603013853,
+                "imbue_target_share": 0.571
+              }
+            ]
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 8329,
+            "wins": 4378,
+            "win_rate": 0.5256,
+            "wilson_lb": 0.5149,
+            "score": -0.0001,
+            "wr_delta_pp": 1.06,
+            "avg_buy_time_s": 1373.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2017.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0440\u0430\u0434\u0438\u0443\u0441 \u0442\u044b\u0447\u043a\u0438 + \u0440\u0430\u0434\u0438\u0443\u0441 \u0430\u0431\u0438\u043b\u043e\u043a(\u043b\u0435\u0433\u0447\u0435 \u043e\u0445\u043b\u0430\u0436\u0434\u0430\u0442\u044c\u0441\u044f \u0438 \u0434\u0430\u0432\u0430\u0442\u044c \u043c\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u043a\u0430\u0441\u0442\u043e\u0432 \u0441 3 \u0441\u043a\u0438\u043b\u0430)",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 8029,
+                "avg_buy_time_min": 11.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1904698842,
+                "imbue_target_share": 0.4
+              }
+            ]
+          },
+          {
+            "item_id": 3731635960,
+            "name": "Dispel Magic",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3921,
+            "wins": 2071,
+            "win_rate": 0.5282,
+            "wilson_lb": 0.5125,
+            "score": -0.0025,
+            "wr_delta_pp": 1.32,
+            "avg_buy_time_s": 1378.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2090.9,
+            "is_active": true,
+            "cooldown_s": 52.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0441\u0435\u0439\u0447\u0430\u0441 \u043e\u0447\u0435\u043d\u044c \u043d\u0443\u0436\u0435\u043d \u043f\u0440\u043e\u0442\u0438\u0432 \u0437\u0430\u043c\u0435\u0434\u043b\u0435\u043d\u0438\u0439/\u0444\u0430\u043d\u0442\u043e\u043c \u0441\u0442\u0440\u0430\u0439\u043a\u043e\u0432 \u0438 \u0432\u043e\u043e\u0431\u0449\u0435\u043c \u0434\u0435\u0431\u0430\u0444\u0444\u043e\u0432+\u0437\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0433\u0440\u0438\u043d \u0438\u043d\u0432\u0435\u0441\u0442\u0430"
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2940,
+            "wins": 1558,
+            "win_rate": 0.5299,
+            "wilson_lb": 0.5119,
+            "score": -0.0031,
+            "wr_delta_pp": 1.49,
+            "avg_buy_time_s": 772.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2292.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.714,
+            "annotation": "\u043a\u0434 \u0430\u0431\u0438\u043b\u043e\u043a+\u0440\u0435\u0437\u0438\u0441\u0442+\u0441\u043f\u0438\u0440\u0438\u0442(\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442)"
+          },
+          {
+            "item_id": 3696726732,
+            "name": "Toxic Bullets",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4388,
+            "wins": 2309,
+            "win_rate": 0.5262,
+            "wilson_lb": 0.5114,
+            "score": -0.0036,
+            "wr_delta_pp": 1.12,
+            "avg_buy_time_s": 1232.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2387.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.857,
+            "annotation": "\u043d\u0430\u0441\u0442\u0430\u043a\u0438\u0432\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b\u043e\u043c+\u0430\u043d\u0442\u0438\u0445\u0438\u043b+\u0437\u0430\u043a\u0440\u044b\u0432\u0430\u0435\u043c \u0433\u0430\u043d \u0438\u043d\u0432\u0435\u0441\u0442"
+          }
+        ]
+      },
+      "synergy_ilp": {
+        "picks": [
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4064,
+            "wins": 2370,
+            "win_rate": 0.5832,
+            "wilson_lb": 0.5679,
+            "score": 0.0529,
+            "wr_delta_pp": 6.82,
+            "avg_buy_time_s": 1933.0,
+            "phase": "late",
+            "avg_sell_time_s": 1863.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442,\u043f\u043e\u0441\u043b\u0435 \u043d\u0435\u0433\u043e \u043c\u043e\u0436\u043d\u043e \u0431\u0440\u0430\u0442\u044c \u0440\u0430\u0441\u0442\u0443\u0449\u0435\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0438\u043b\u0438 \u043c\u0438\u0441\u0442\u0438\u043a \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u044c"
+          },
+          {
+            "item_id": 3577481646,
+            "name": "Mystic Reverb",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1486,
+            "wins": 873,
+            "win_rate": 0.5875,
+            "wilson_lb": 0.5623,
+            "score": 0.0473,
+            "wr_delta_pp": 7.25,
+            "avg_buy_time_s": 2045.8,
+            "phase": "late",
+            "avg_sell_time_s": 2339.3,
+            "is_active": false,
+            "cooldown_s": 6.25,
+            "imbue": "imbue_active",
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.714,
+            "annotation": "Imbue Chimera Mk1. The dive heals you, slows them and hits everyone around again",
+            "imbue_target_id": 1904698842,
+            "imbue_target_share": 0.857
+          },
+          {
+            "item_id": 2226497419,
+            "name": "Spiritual Overflow",
+            "category": "weapon",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 1543,
+            "wins": 869,
+            "win_rate": 0.5632,
+            "wilson_lb": 0.5383,
+            "score": 0.0233,
+            "wr_delta_pp": 4.82,
+            "avg_buy_time_s": 2091.9,
+            "phase": "late",
+            "avg_sell_time_s": 2081.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.857,
+            "annotation": "\u043b\u0435\u0439\u0442 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439,\u043d\u043e \u044f \u0447\u0430\u0449\u0435 \u0431\u0435\u0440\u0443 \u0435\u0441\u043a\u0430\u043b\u0435\u0439\u0442\u0438\u043d\u0433 \u0432\u043c\u0435\u0441\u0442\u043e \u043d\u0435\u0433\u043e.",
+            "lineage_chain": [
+              {
+                "item_id": 876563814,
+                "name": "Spirit Lifesteal",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/spirit_lifesteal.png",
+                "matches": 2733,
+                "avg_buy_time_min": 21.0,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 7071,
+            "wins": 3873,
+            "win_rate": 0.5477,
+            "wilson_lb": 0.5361,
+            "score": 0.0211,
+            "wr_delta_pp": 3.27,
+            "avg_buy_time_s": 1716.6,
+            "phase": "late",
+            "avg_sell_time_s": 1828.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0430\u043f\u0433\u0440\u0435\u0439\u0434 \u0441\u043f\u0438\u0440\u0438\u0442 (core \u043f\u0440\u0435\u0434\u043c\u0435\u0442)",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 8375,
+                "avg_buy_time_min": 6.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 10043,
+                "avg_buy_time_min": 10.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 951866250,
+            "name": "Indomitable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3742,
+            "wins": 2038,
+            "win_rate": 0.5446,
+            "wilson_lb": 0.5286,
+            "score": 0.0136,
+            "wr_delta_pp": 2.96,
+            "avg_buy_time_s": 1958.4,
+            "phase": "late",
+            "avg_sell_time_s": 2044.3,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0431\u0430\u0437\u043e\u0432\u044b\u0439 \u0441\u0435\u0439\u0432 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043d\u0430 \u0434\u0435\u043d\u043d\u0438",
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 6499,
+                "avg_buy_time_min": 6.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 1644605047,
+                "name": "Reactive Barrier",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/reactive_barrier.png",
+                "matches": 7464,
+                "avg_buy_time_min": 13.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3261353684,
+            "name": "Superior Cooldown",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 7470,
+            "wins": 3959,
+            "win_rate": 0.53,
+            "wilson_lb": 0.5187,
+            "score": 0.0037,
+            "wr_delta_pp": 1.5,
+            "avg_buy_time_s": 1429.3,
+            "phase": "mid",
+            "avg_sell_time_s": 1977.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0434\u0430\u0435\u043c \u043c\u043e\u0449\u043d\u044b\u0439 \u043f\u0440\u043e\u043a\u0430\u0441\u0442 \u0438 \u0447\u0430\u0449\u0435 \u044e\u0437\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 5784,
+                "avg_buy_time_min": 17.9,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2603013853,
+                "imbue_target_share": 0.571
+              }
+            ]
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 8329,
+            "wins": 4378,
+            "win_rate": 0.5256,
+            "wilson_lb": 0.5149,
+            "score": -0.0001,
+            "wr_delta_pp": 1.06,
+            "avg_buy_time_s": 1373.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2017.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0440\u0430\u0434\u0438\u0443\u0441 \u0442\u044b\u0447\u043a\u0438 + \u0440\u0430\u0434\u0438\u0443\u0441 \u0430\u0431\u0438\u043b\u043e\u043a(\u043b\u0435\u0433\u0447\u0435 \u043e\u0445\u043b\u0430\u0436\u0434\u0430\u0442\u044c\u0441\u044f \u0438 \u0434\u0430\u0432\u0430\u0442\u044c \u043c\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u043a\u0430\u0441\u0442\u043e\u0432 \u0441 3 \u0441\u043a\u0438\u043b\u0430)",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 8029,
+                "avg_buy_time_min": 11.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1904698842,
+                "imbue_target_share": 0.4
+              }
+            ]
+          },
+          {
+            "item_id": 3731635960,
+            "name": "Dispel Magic",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3921,
+            "wins": 2071,
+            "win_rate": 0.5282,
+            "wilson_lb": 0.5125,
+            "score": -0.0025,
+            "wr_delta_pp": 1.32,
+            "avg_buy_time_s": 1378.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2090.9,
+            "is_active": true,
+            "cooldown_s": 52.0,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0441\u0435\u0439\u0447\u0430\u0441 \u043e\u0447\u0435\u043d\u044c \u043d\u0443\u0436\u0435\u043d \u043f\u0440\u043e\u0442\u0438\u0432 \u0437\u0430\u043c\u0435\u0434\u043b\u0435\u043d\u0438\u0439/\u0444\u0430\u043d\u0442\u043e\u043c \u0441\u0442\u0440\u0430\u0439\u043a\u043e\u0432 \u0438 \u0432\u043e\u043e\u0431\u0449\u0435\u043c \u0434\u0435\u0431\u0430\u0444\u0444\u043e\u0432+\u0437\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0433\u0440\u0438\u043d \u0438\u043d\u0432\u0435\u0441\u0442\u0430"
+          },
+          {
+            "item_id": 3970837787,
+            "name": "Enchanter's Emblem",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 2940,
+            "wins": 1558,
+            "win_rate": 0.5299,
+            "wilson_lb": 0.5119,
+            "score": -0.0031,
+            "wr_delta_pp": 1.49,
+            "avg_buy_time_s": 772.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2292.1,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.714,
+            "annotation": "\u043a\u0434 \u0430\u0431\u0438\u043b\u043e\u043a+\u0440\u0435\u0437\u0438\u0441\u0442+\u0441\u043f\u0438\u0440\u0438\u0442(\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442)"
+          },
+          {
+            "item_id": 3696726732,
+            "name": "Toxic Bullets",
+            "category": "weapon",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 4388,
+            "wins": 2309,
+            "win_rate": 0.5262,
+            "wilson_lb": 0.5114,
+            "score": -0.0036,
+            "wr_delta_pp": 1.12,
+            "avg_buy_time_s": 1232.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2387.3,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.857,
+            "annotation": "\u043d\u0430\u0441\u0442\u0430\u043a\u0438\u0432\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b\u043e\u043c+\u0430\u043d\u0442\u0438\u0445\u0438\u043b+\u0437\u0430\u043a\u0440\u044b\u0432\u0430\u0435\u043c \u0433\u0430\u043d \u0438\u043d\u0432\u0435\u0441\u0442"
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 9344,
+            "wins": 4862,
+            "win_rate": 0.5203,
+            "wilson_lb": 0.5102,
+            "score": -0.0048,
+            "wr_delta_pp": 0.53,
+            "avg_buy_time_s": 1097.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2379.0,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0438\u0433\u043d\u043e\u0440 \u0440\u0435\u0437\u0438\u0441\u0442\u0430 \u0438 \u0443\u0440\u043e\u043d \u043f\u043e \u0442\u0430\u043d\u043a\u0430\u043c+\u043f\u043e\u0434 \u0443\u043b\u044c\u0442",
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 8321,
+                "avg_buy_time_min": 8.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2064029594,
+            "name": "Opening Rounds",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 7817,
+            "wins": 4049,
+            "win_rate": 0.518,
+            "wilson_lb": 0.5069,
+            "score": -0.0081,
+            "wr_delta_pp": 0.3,
+            "avg_buy_time_s": 453.7,
+            "phase": "early",
+            "avg_sell_time_s": 2430.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0443\u0440\u043e\u043d+\u0441\u043f\u0438\u0440\u0438\u0442 \u043c\u043e\u0449\u044c+\u0434\u043e\u043f \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0442\u044b\u0447\u043a\u0438(\u043f\u043e\u0441\u043b\u0435 \u043e\u0431\u043d\u043e\u0432\u044b \u043d\u0430\u0434\u043e \u0431\u0440\u0430\u0442\u044c \u043f\u043e\u0441\u043b\u0435 \u043c\u0438\u0441\u0442\u0438\u043a \u0431\u0435\u0440\u0441\u0442\u0430)",
+            "lineage_chain": [
+              {
+                "item_id": 3077079169,
+                "name": "High-Velocity Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                "matches": 9934,
+                "avg_buy_time_min": 2.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ]
+      },
+      "build_replication": {
+        "picks": [
+          {
+            "item_id": 951866250,
+            "name": "Indomitable",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 3742,
+            "wins": 2038,
+            "win_rate": 0.5446,
+            "wilson_lb": 0.5286,
+            "score": 0.0136,
+            "wr_delta_pp": 2.96,
+            "avg_buy_time_s": 1958.4,
+            "phase": "late",
+            "avg_sell_time_s": 2044.3,
+            "is_active": false,
+            "cooldown_s": 55.0,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0431\u0430\u0437\u043e\u0432\u044b\u0439 \u0441\u0435\u0439\u0432 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043d\u0430 \u0434\u0435\u043d\u043d\u0438",
+            "lineage_chain": [
+              {
+                "item_id": 1672893796,
+                "name": "Grit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                "matches": 6499,
+                "avg_buy_time_min": 6.6,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 1644605047,
+                "name": "Reactive Barrier",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/reactive_barrier.png",
+                "matches": 7464,
+                "avg_buy_time_min": 13.8,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 2121044373,
+            "name": "Tankbuster",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 9344,
+            "wins": 4862,
+            "win_rate": 0.5203,
+            "wilson_lb": 0.5102,
+            "score": -0.0048,
+            "wr_delta_pp": 0.53,
+            "avg_buy_time_s": 1097.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2379.0,
+            "is_active": false,
+            "cooldown_s": 14.0,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0438\u0433\u043d\u043e\u0440 \u0440\u0435\u0437\u0438\u0441\u0442\u0430 \u0438 \u0443\u0440\u043e\u043d \u043f\u043e \u0442\u0430\u043d\u043a\u0430\u043c+\u043f\u043e\u0434 \u0443\u043b\u044c\u0442",
+            "lineage_chain": [
+              {
+                "item_id": 1998374645,
+                "name": "Mystic Burst",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                "matches": 8321,
+                "avg_buy_time_min": 8.2,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 343572757,
+            "name": "Spirit Burn",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 4064,
+            "wins": 2370,
+            "win_rate": 0.5832,
+            "wilson_lb": 0.5679,
+            "score": 0.0529,
+            "wr_delta_pp": 6.82,
+            "avg_buy_time_s": 1933.0,
+            "phase": "late",
+            "avg_sell_time_s": 1863.2,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442,\u043f\u043e\u0441\u043b\u0435 \u043d\u0435\u0433\u043e \u043c\u043e\u0436\u043d\u043e \u0431\u0440\u0430\u0442\u044c \u0440\u0430\u0441\u0442\u0443\u0449\u0435\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0438\u043b\u0438 \u043c\u0438\u0441\u0442\u0438\u043a \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u044c"
+          },
+          {
+            "item_id": 1193964439,
+            "name": "Greater Expansion",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 8329,
+            "wins": 4378,
+            "win_rate": 0.5256,
+            "wilson_lb": 0.5149,
+            "score": -0.0001,
+            "wr_delta_pp": 1.06,
+            "avg_buy_time_s": 1373.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2017.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0440\u0430\u0434\u0438\u0443\u0441 \u0442\u044b\u0447\u043a\u0438 + \u0440\u0430\u0434\u0438\u0443\u0441 \u0430\u0431\u0438\u043b\u043e\u043a(\u043b\u0435\u0433\u0447\u0435 \u043e\u0445\u043b\u0430\u0436\u0434\u0430\u0442\u044c\u0441\u044f \u0438 \u0434\u0430\u0432\u0430\u0442\u044c \u043c\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u043a\u0430\u0441\u0442\u043e\u0432 \u0441 3 \u0441\u043a\u0438\u043b\u0430)",
+            "lineage_chain": [
+              {
+                "item_id": 754480263,
+                "name": "Mystic Expansion",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                "matches": 8029,
+                "avg_buy_time_min": 11.6,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 1904698842,
+                "imbue_target_share": 0.4
+              }
+            ]
+          },
+          {
+            "item_id": 2064029594,
+            "name": "Opening Rounds",
+            "category": "weapon",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 7817,
+            "wins": 4049,
+            "win_rate": 0.518,
+            "wilson_lb": 0.5069,
+            "score": -0.0081,
+            "wr_delta_pp": 0.3,
+            "avg_buy_time_s": 453.7,
+            "phase": "early",
+            "avg_sell_time_s": 2430.8,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0443\u0440\u043e\u043d+\u0441\u043f\u0438\u0440\u0438\u0442 \u043c\u043e\u0449\u044c+\u0434\u043e\u043f \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0442\u044b\u0447\u043a\u0438(\u043f\u043e\u0441\u043b\u0435 \u043e\u0431\u043d\u043e\u0432\u044b \u043d\u0430\u0434\u043e \u0431\u0440\u0430\u0442\u044c \u043f\u043e\u0441\u043b\u0435 \u043c\u0438\u0441\u0442\u0438\u043a \u0431\u0435\u0440\u0441\u0442\u0430)",
+            "lineage_chain": [
+              {
+                "item_id": 3077079169,
+                "name": "High-Velocity Rounds",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                "matches": 9934,
+                "avg_buy_time_min": 2.4,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 1414025773,
+            "name": "Counterspell",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 988,
+            "wins": 489,
+            "win_rate": 0.4949,
+            "wilson_lb": 0.4638,
+            "score": -0.0512,
+            "wr_delta_pp": -2.01,
+            "avg_buy_time_s": 1506.5,
+            "phase": "late",
+            "avg_sell_time_s": 2172.7,
+            "is_active": false,
+            "cooldown_s": 23.0,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "trap_popular",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u043a\u043e\u043d\u0442\u0440\u0441\u043f\u0435\u043b\u043b \u0435\u0431\u0430\u0442\u044c"
+          },
+          {
+            "item_id": 2519598785,
+            "name": "Boundless Spirit",
+            "category": "spirit",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 7071,
+            "wins": 3873,
+            "win_rate": 0.5477,
+            "wilson_lb": 0.5361,
+            "score": 0.0211,
+            "wr_delta_pp": 3.27,
+            "avg_buy_time_s": 1716.6,
+            "phase": "late",
+            "avg_sell_time_s": 1828.7,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0430\u043f\u0433\u0440\u0435\u0439\u0434 \u0441\u043f\u0438\u0440\u0438\u0442 (core \u043f\u0440\u0435\u0434\u043c\u0435\u0442)",
+            "lineage_chain": [
+              {
+                "item_id": 968099481,
+                "name": "Extra Spirit",
+                "tier": 1,
+                "cost": 800,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                "matches": 8375,
+                "avg_buy_time_min": 6.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              },
+              {
+                "item_id": 7409189,
+                "name": "Improved Spirit",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                "matches": 10043,
+                "avg_buy_time_min": 10.7,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          },
+          {
+            "item_id": 3261353684,
+            "name": "Superior Cooldown",
+            "category": "spirit",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 7470,
+            "wins": 3959,
+            "win_rate": 0.53,
+            "wilson_lb": 0.5187,
+            "score": 0.0037,
+            "wr_delta_pp": 1.5,
+            "avg_buy_time_s": 1429.3,
+            "phase": "mid",
+            "avg_sell_time_s": 1977.5,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0434\u0430\u0435\u043c \u043c\u043e\u0449\u043d\u044b\u0439 \u043f\u0440\u043e\u043a\u0430\u0441\u0442 \u0438 \u0447\u0430\u0449\u0435 \u044e\u0437\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b",
+            "lineage_chain": [
+              {
+                "item_id": 380806748,
+                "name": "Compress Cooldown",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                "matches": 5784,
+                "avg_buy_time_min": 17.9,
+                "imbue": "imbue_modifier_value",
+                "imbue_target_id": 2603013853,
+                "imbue_target_share": 0.571
+              }
+            ]
+          },
+          {
+            "item_id": 3731635960,
+            "name": "Dispel Magic",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 3921,
+            "wins": 2071,
+            "win_rate": 0.5282,
+            "wilson_lb": 0.5125,
+            "score": -0.0025,
+            "wr_delta_pp": 1.32,
+            "avg_buy_time_s": 1378.0,
+            "phase": "mid",
+            "avg_sell_time_s": 2090.9,
+            "is_active": true,
+            "cooldown_s": 52.0,
+            "imbue": null,
+            "build_freq_weight": 81.0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 1.0,
+            "annotation": "\u0441\u0435\u0439\u0447\u0430\u0441 \u043e\u0447\u0435\u043d\u044c \u043d\u0443\u0436\u0435\u043d \u043f\u0440\u043e\u0442\u0438\u0432 \u0437\u0430\u043c\u0435\u0434\u043b\u0435\u043d\u0438\u0439/\u0444\u0430\u043d\u0442\u043e\u043c \u0441\u0442\u0440\u0430\u0439\u043a\u043e\u0432 \u0438 \u0432\u043e\u043e\u0431\u0449\u0435\u043c \u0434\u0435\u0431\u0430\u0444\u0444\u043e\u0432+\u0437\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0433\u0440\u0438\u043d \u0438\u043d\u0432\u0435\u0441\u0442\u0430"
+          },
+          {
+            "item_id": 2603935618,
+            "name": "Healbane",
+            "category": "vitality",
+            "tier": 2,
+            "cost": 1600,
+            "matches": 3296,
+            "wins": 1702,
+            "win_rate": 0.5164,
+            "wilson_lb": 0.4993,
+            "score": -0.0157,
+            "wr_delta_pp": 0.14,
+            "avg_buy_time_s": 1024.8,
+            "phase": "mid",
+            "avg_sell_time_s": 2343.9,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 76.4,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.857,
+            "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u0441\u0435\u0439\u0447\u0430\u0441(\u0441\u0442\u0430\u043a\u0430\u0435\u0442\u0441\u044f \u043e\u0442 \u0432\u0441\u0435\u0439 \u043a\u043e\u043c\u0430\u043d\u0434\u044b),\u0435\u0441\u043b\u0438 \u0431\u0440\u0430\u0442\u044c \u0442\u043e \u0432\u043c\u0435\u0441\u0442\u043e \u044d\u043c\u0431\u043b\u0435\u043c\u044b \u0434\u043b\u044f \u0438\u043d\u0432\u0435\u0441\u0442\u0430"
+          },
+          {
+            "item_id": 2163598980,
+            "name": "Spirit Resilience",
+            "category": "vitality",
+            "tier": 3,
+            "cost": 3200,
+            "matches": 2106,
+            "wins": 1098,
+            "win_rate": 0.5214,
+            "wilson_lb": 0.5,
+            "score": -0.015,
+            "wr_delta_pp": 0.64,
+            "avg_buy_time_s": 1746.3,
+            "phase": "late",
+            "avg_sell_time_s": 2231.0,
+            "is_active": false,
+            "cooldown_s": null,
+            "imbue": null,
+            "build_freq_weight": 68.0,
+            "tag": "core_inherited",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.857,
+            "annotation": "\u0441\u043f\u0438\u0440\u0438\u0442 \u0430\u0440\u043c\u043e\u0440(\u043d\u0435\u0447\u0435\u0433\u043e \u0441\u043a\u0430\u0437\u0430\u0442\u044c)"
+          },
+          {
+            "item_id": 1955841979,
+            "name": "Spellbreaker",
+            "category": "vitality",
+            "tier": 4,
+            "cost": 6400,
+            "matches": 548,
+            "wins": 303,
+            "win_rate": 0.5529,
+            "wilson_lb": 0.5111,
+            "score": -0.0039,
+            "wr_delta_pp": 3.79,
+            "avg_buy_time_s": 2246.1,
+            "phase": "late",
+            "avg_sell_time_s": 2467.9,
+            "is_active": false,
+            "cooldown_s": 9.0,
+            "imbue": null,
+            "build_freq_weight": 68.0,
+            "tag": "core_proven",
+            "pick_rate_tag": "core",
+            "pick_rate": 0.857,
+            "annotation": "\u0435\u0441\u043b\u0438 \u043e\u0447\u0435\u043d\u044c \u043c\u043d\u043e\u0433\u043e \u0431\u0435\u0440\u0441\u0442 \u0443\u0440\u043e\u043d\u0430 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u0431\u0435\u0440\u0435\u043c",
+            "lineage_chain": [
+              {
+                "item_id": 1047818222,
+                "name": "Debuff Reducer",
+                "tier": 2,
+                "cost": 1600,
+                "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/debuff_reducer.png",
+                "matches": 573,
+                "avg_buy_time_min": 29.5,
+                "imbue": null,
+                "imbue_target_id": null,
+                "imbue_target_share": null
+              }
+            ]
+          }
+        ],
+        "source_builds": [
+          {
+            "build_id": 884866,
+            "name": "Incoming! | Yeski Spirit Nuke! (ANNOTATED)",
+            "win_rate": 0.5208,
+            "matches": 697
+          },
+          {
+            "build_id": 923525,
+            "name": "DEADMAN DIVE BOMBER [54% WR] [deadlocklabs.gg]",
+            "win_rate": 0.5312,
+            "matches": 512
+          },
+          {
+            "build_id": 882708,
+            "name": "Gun/Spirit Daniel [Lockbuilds.com]",
+            "win_rate": 0.4975,
+            "matches": 400
+          },
+          {
+            "build_id": 883236,
+            "name": "SN|P3R : Hold My Beer ( Deadman Danny Hybrid )",
+            "win_rate": 0.5418,
+            "matches": 347
+          },
+          {
+            "build_id": 938136,
+            "name": "FAIRFAX FIREMAN (\u0441 \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u044f\u043c\u0438)",
+            "win_rate": 0.5368,
+            "matches": 231
+          },
+          {
+            "build_id": 853350,
+            "name": "NA #1 JETPACK JOYRIDE - Shmuck",
+            "win_rate": 0.5169,
+            "matches": 207
+          },
+          {
+            "build_id": 900368,
+            "name": "Lavabolt GOD BLESS CAPITALISM",
+            "win_rate": 0.56,
+            "matches": 200
+          }
+        ]
+      },
+      "joint_archetypes": [
+        {
+          "archetype_id": 1,
+          "fingerprint_ability_ids": [
+            1904698842,
+            2603013853,
+            1026127931
+          ],
+          "fingerprint_ability_names": [
+            "Chimera Mk1",
+            "Strix Salvo",
+            "Close The Deal"
+          ],
+          "n_builds": 4,
+          "total_matches": 1756,
+          "total_wins": 935,
+          "mean_win_rate": 0.5325,
+          "win_rate_lift_pp": 1.75,
+          "consensus_ladder_ids": [
+            2603013853,
+            1904698842,
+            374042410,
+            1026127931,
+            2603013853
+          ],
+          "consensus_ladder_names": [
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Jettison Fuel",
+            "Close The Deal",
+            "Strix Salvo"
+          ],
+          "modal_full_ladder_ids": [
+            2603013853,
+            1904698842,
+            374042410,
+            1026127931,
+            2603013853,
+            2603013853,
+            1904698842,
+            1904698842,
+            1026127931,
+            1904698842,
+            2603013853,
+            1026127931,
+            1026127931,
+            374042410,
+            374042410,
+            374042410
+          ],
+          "modal_full_ladder_names": [
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Jettison Fuel",
+            "Close The Deal",
+            "Strix Salvo",
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Chimera Mk1",
+            "Close The Deal",
+            "Chimera Mk1",
+            "Strix Salvo",
+            "Close The Deal",
+            "Close The Deal",
+            "Jettison Fuel",
+            "Jettison Fuel",
+            "Jettison Fuel"
+          ],
+          "items": [
+            {
+              "item_id": 2603935618,
+              "name": "Healbane",
+              "category": "vitality",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 3296,
+              "wins": 1702,
+              "win_rate": 0.5164,
+              "wilson_lb": 0.4993,
+              "score": -0.0157,
+              "wr_delta_pp": 0.14,
+              "avg_buy_time_s": 1024.8,
+              "phase": "mid",
+              "avg_sell_time_s": 2343.9,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.857,
+              "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u0441\u0435\u0439\u0447\u0430\u0441(\u0441\u0442\u0430\u043a\u0430\u0435\u0442\u0441\u044f \u043e\u0442 \u0432\u0441\u0435\u0439 \u043a\u043e\u043c\u0430\u043d\u0434\u044b),\u0435\u0441\u043b\u0438 \u0431\u0440\u0430\u0442\u044c \u0442\u043e \u0432\u043c\u0435\u0441\u0442\u043e \u044d\u043c\u0431\u043b\u0435\u043c\u044b \u0434\u043b\u044f \u0438\u043d\u0432\u0435\u0441\u0442\u0430"
+            },
+            {
+              "item_id": 951866250,
+              "name": "Indomitable",
+              "category": "vitality",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 3742,
+              "wins": 2038,
+              "win_rate": 0.5446,
+              "wilson_lb": 0.5286,
+              "score": 0.0136,
+              "wr_delta_pp": 2.96,
+              "avg_buy_time_s": 1958.4,
+              "phase": "late",
+              "avg_sell_time_s": 2044.3,
+              "is_active": false,
+              "cooldown_s": 55.0,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u0431\u0430\u0437\u043e\u0432\u044b\u0439 \u0441\u0435\u0439\u0432 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043d\u0430 \u0434\u0435\u043d\u043d\u0438",
+              "lineage_chain": [
+                {
+                  "item_id": 1672893796,
+                  "name": "Grit",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/grit.png",
+                  "matches": 6499,
+                  "avg_buy_time_min": 6.6,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                },
+                {
+                  "item_id": 1644605047,
+                  "name": "Reactive Barrier",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/reactive_barrier.png",
+                  "matches": 7464,
+                  "avg_buy_time_min": 13.8,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 2121044373,
+              "name": "Tankbuster",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 9344,
+              "wins": 4862,
+              "win_rate": 0.5203,
+              "wilson_lb": 0.5102,
+              "score": -0.0048,
+              "wr_delta_pp": 0.53,
+              "avg_buy_time_s": 1097.8,
+              "phase": "mid",
+              "avg_sell_time_s": 2379.0,
+              "is_active": false,
+              "cooldown_s": 14.0,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u0438\u0433\u043d\u043e\u0440 \u0440\u0435\u0437\u0438\u0441\u0442\u0430 \u0438 \u0443\u0440\u043e\u043d \u043f\u043e \u0442\u0430\u043d\u043a\u0430\u043c+\u043f\u043e\u0434 \u0443\u043b\u044c\u0442",
+              "lineage_chain": [
+                {
+                  "item_id": 1998374645,
+                  "name": "Mystic Burst",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_burst.png",
+                  "matches": 8321,
+                  "avg_buy_time_min": 8.2,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 343572757,
+              "name": "Spirit Burn",
+              "category": "spirit",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 4064,
+              "wins": 2370,
+              "win_rate": 0.5832,
+              "wilson_lb": 0.5679,
+              "score": 0.0529,
+              "wr_delta_pp": 6.82,
+              "avg_buy_time_s": 1933.0,
+              "phase": "late",
+              "avg_sell_time_s": 1863.2,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442,\u043f\u043e\u0441\u043b\u0435 \u043d\u0435\u0433\u043e \u043c\u043e\u0436\u043d\u043e \u0431\u0440\u0430\u0442\u044c \u0440\u0430\u0441\u0442\u0443\u0449\u0435\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0438\u043b\u0438 \u043c\u0438\u0441\u0442\u0438\u043a \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u044c"
+            },
+            {
+              "item_id": 1193964439,
+              "name": "Greater Expansion",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 8329,
+              "wins": 4378,
+              "win_rate": 0.5256,
+              "wilson_lb": 0.5149,
+              "score": -0.0001,
+              "wr_delta_pp": 1.06,
+              "avg_buy_time_s": 1373.8,
+              "phase": "mid",
+              "avg_sell_time_s": 2017.7,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u0440\u0430\u0434\u0438\u0443\u0441 \u0442\u044b\u0447\u043a\u0438 + \u0440\u0430\u0434\u0438\u0443\u0441 \u0430\u0431\u0438\u043b\u043e\u043a(\u043b\u0435\u0433\u0447\u0435 \u043e\u0445\u043b\u0430\u0436\u0434\u0430\u0442\u044c\u0441\u044f \u0438 \u0434\u0430\u0432\u0430\u0442\u044c \u043c\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u043a\u0430\u0441\u0442\u043e\u0432 \u0441 3 \u0441\u043a\u0438\u043b\u0430)",
+              "lineage_chain": [
+                {
+                  "item_id": 754480263,
+                  "name": "Mystic Expansion",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/mystic_reach.png",
+                  "matches": 8029,
+                  "avg_buy_time_min": 11.6,
+                  "imbue": "imbue_modifier_value",
+                  "imbue_target_id": 1904698842,
+                  "imbue_target_share": 0.4
+                }
+              ]
+            },
+            {
+              "item_id": 2064029594,
+              "name": "Opening Rounds",
+              "category": "weapon",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 7817,
+              "wins": 4049,
+              "win_rate": 0.518,
+              "wilson_lb": 0.5069,
+              "score": -0.0081,
+              "wr_delta_pp": 0.3,
+              "avg_buy_time_s": 453.7,
+              "phase": "early",
+              "avg_sell_time_s": 2430.8,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u0443\u0440\u043e\u043d+\u0441\u043f\u0438\u0440\u0438\u0442 \u043c\u043e\u0449\u044c+\u0434\u043e\u043f \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0442\u044b\u0447\u043a\u0438(\u043f\u043e\u0441\u043b\u0435 \u043e\u0431\u043d\u043e\u0432\u044b \u043d\u0430\u0434\u043e \u0431\u0440\u0430\u0442\u044c \u043f\u043e\u0441\u043b\u0435 \u043c\u0438\u0441\u0442\u0438\u043a \u0431\u0435\u0440\u0441\u0442\u0430)",
+              "lineage_chain": [
+                {
+                  "item_id": 3077079169,
+                  "name": "High-Velocity Rounds",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/weapon/high_velocity_rounds.png",
+                  "matches": 9934,
+                  "avg_buy_time_min": 2.4,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 1414025773,
+              "name": "Counterspell",
+              "category": "vitality",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 988,
+              "wins": 489,
+              "win_rate": 0.4949,
+              "wilson_lb": 0.4638,
+              "score": -0.0512,
+              "wr_delta_pp": -2.01,
+              "avg_buy_time_s": 1506.5,
+              "phase": "late",
+              "avg_sell_time_s": 2172.7,
+              "is_active": false,
+              "cooldown_s": 23.0,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "trap_popular",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u043a\u043e\u043d\u0442\u0440\u0441\u043f\u0435\u043b\u043b \u0435\u0431\u0430\u0442\u044c"
+            },
+            {
+              "item_id": 2519598785,
+              "name": "Boundless Spirit",
+              "category": "spirit",
+              "tier": 4,
+              "cost": 6400,
+              "matches": 7071,
+              "wins": 3873,
+              "win_rate": 0.5477,
+              "wilson_lb": 0.5361,
+              "score": 0.0211,
+              "wr_delta_pp": 3.27,
+              "avg_buy_time_s": 1716.6,
+              "phase": "late",
+              "avg_sell_time_s": 1828.7,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u0430\u043f\u0433\u0440\u0435\u0439\u0434 \u0441\u043f\u0438\u0440\u0438\u0442 (core \u043f\u0440\u0435\u0434\u043c\u0435\u0442)",
+              "lineage_chain": [
+                {
+                  "item_id": 968099481,
+                  "name": "Extra Spirit",
+                  "tier": 1,
+                  "cost": 800,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/extra_spirit.png",
+                  "matches": 8375,
+                  "avg_buy_time_min": 6.5,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                },
+                {
+                  "item_id": 7409189,
+                  "name": "Improved Spirit",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_spirit.png",
+                  "matches": 10043,
+                  "avg_buy_time_min": 10.7,
+                  "imbue": null,
+                  "imbue_target_id": null,
+                  "imbue_target_share": null
+                }
+              ]
+            },
+            {
+              "item_id": 3261353684,
+              "name": "Superior Cooldown",
+              "category": "spirit",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 7470,
+              "wins": 3959,
+              "win_rate": 0.53,
+              "wilson_lb": 0.5187,
+              "score": 0.0037,
+              "wr_delta_pp": 1.5,
+              "avg_buy_time_s": 1429.3,
+              "phase": "mid",
+              "avg_sell_time_s": 1977.5,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u0434\u0430\u0435\u043c \u043c\u043e\u0449\u043d\u044b\u0439 \u043f\u0440\u043e\u043a\u0430\u0441\u0442 \u0438 \u0447\u0430\u0449\u0435 \u044e\u0437\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b",
+              "lineage_chain": [
+                {
+                  "item_id": 380806748,
+                  "name": "Compress Cooldown",
+                  "tier": 2,
+                  "cost": 1600,
+                  "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/spirit/improved_cooldown.png",
+                  "matches": 5784,
+                  "avg_buy_time_min": 17.9,
+                  "imbue": "imbue_modifier_value",
+                  "imbue_target_id": 2603013853,
+                  "imbue_target_share": 0.571
+                }
+              ]
+            },
+            {
+              "item_id": 3731635960,
+              "name": "Dispel Magic",
+              "category": "vitality",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 3921,
+              "wins": 2071,
+              "win_rate": 0.5282,
+              "wilson_lb": 0.5125,
+              "score": -0.0025,
+              "wr_delta_pp": 1.32,
+              "avg_buy_time_s": 1378.0,
+              "phase": "mid",
+              "avg_sell_time_s": 2090.9,
+              "is_active": true,
+              "cooldown_s": 52.0,
+              "imbue": null,
+              "joint_freq_weight": 65.8,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 1.0,
+              "annotation": "\u0441\u0435\u0439\u0447\u0430\u0441 \u043e\u0447\u0435\u043d\u044c \u043d\u0443\u0436\u0435\u043d \u043f\u0440\u043e\u0442\u0438\u0432 \u0437\u0430\u043c\u0435\u0434\u043b\u0435\u043d\u0438\u0439/\u0444\u0430\u043d\u0442\u043e\u043c \u0441\u0442\u0440\u0430\u0439\u043a\u043e\u0432 \u0438 \u0432\u043e\u043e\u0431\u0449\u0435\u043c \u0434\u0435\u0431\u0430\u0444\u0444\u043e\u0432+\u0437\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0433\u0440\u0438\u043d \u0438\u043d\u0432\u0435\u0441\u0442\u0430"
+            },
+            {
+              "item_id": 2163598980,
+              "name": "Spirit Resilience",
+              "category": "vitality",
+              "tier": 3,
+              "cost": 3200,
+              "matches": 2106,
+              "wins": 1098,
+              "win_rate": 0.5214,
+              "wilson_lb": 0.5,
+              "score": -0.015,
+              "wr_delta_pp": 0.64,
+              "avg_buy_time_s": 1746.3,
+              "phase": "late",
+              "avg_sell_time_s": 2231.0,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 52.8,
+              "tag": "core_inherited",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.857,
+              "annotation": "\u0441\u043f\u0438\u0440\u0438\u0442 \u0430\u0440\u043c\u043e\u0440(\u043d\u0435\u0447\u0435\u0433\u043e \u0441\u043a\u0430\u0437\u0430\u0442\u044c)"
+            },
+            {
+              "item_id": 3970837787,
+              "name": "Enchanter's Emblem",
+              "category": "vitality",
+              "tier": 2,
+              "cost": 1600,
+              "matches": 2940,
+              "wins": 1558,
+              "win_rate": 0.5299,
+              "wilson_lb": 0.5119,
+              "score": -0.0031,
+              "wr_delta_pp": 1.49,
+              "avg_buy_time_s": 772.8,
+              "phase": "mid",
+              "avg_sell_time_s": 2292.1,
+              "is_active": false,
+              "cooldown_s": null,
+              "imbue": null,
+              "joint_freq_weight": 52.8,
+              "tag": "core_proven",
+              "pick_rate_tag": "core",
+              "pick_rate": 0.714,
+              "annotation": "\u043a\u0434 \u0430\u0431\u0438\u043b\u043e\u043a+\u0440\u0435\u0437\u0438\u0441\u0442+\u0441\u043f\u0438\u0440\u0438\u0442(\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442)"
+            }
+          ],
+          "source_builds": [
+            {
+              "build_id": 884866,
+              "name": "Incoming! | Yeski Spirit Nuke! (ANNOTATED)",
+              "win_rate": 0.5208,
+              "matches": 697
+            },
+            {
+              "build_id": 923525,
+              "name": "DEADMAN DIVE BOMBER [54% WR] [deadlocklabs.gg]",
+              "win_rate": 0.5312,
+              "matches": 512
+            },
+            {
+              "build_id": 883236,
+              "name": "SN|P3R : Hold My Beer ( Deadman Danny Hybrid )",
+              "win_rate": 0.5418,
+              "matches": 347
+            },
+            {
+              "build_id": 900368,
+              "name": "Lavabolt GOD BLESS CAPITALISM",
+              "win_rate": 0.56,
+              "matches": 200
+            }
+          ]
+        }
+      ],
+      "item_metadata": {
+        "3077079169": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0431\u0430\u0437\u043e\u0432\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043d\u0430 \u0441\u043a\u0435\u043b\u0435\u0442\u0438\u043a\u0430/\u0435\u0431\u0430\u0448\u0438\u043c \u0441\u043e\u043b\u044f\u0440\u043a\u043e\u0439 \u043f\u043e\u0431\u044b\u0441\u0442\u0440\u0435\u0435",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1672893796": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "\u043f\u043e\u0447\u0442\u0438 \u0432\u0441\u0435\u0433\u0434\u0430 \u0431\u0435\u0440\u0435\u043c \u043d\u0430 \u043b\u0430\u0439\u043d\u0435 \u0438 \u0430\u043f\u0433\u0440\u0435\u0439\u0434\u0438\u043c \u0432 \u0440\u0435\u0430\u043a\u0442\u0438\u0432 \u0431\u0430\u0440\u044c\u0435\u0440",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2064029594": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0443\u0440\u043e\u043d+\u0441\u043f\u0438\u0440\u0438\u0442 \u043c\u043e\u0449\u044c+\u0434\u043e\u043f \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0442\u044b\u0447\u043a\u0438(\u043f\u043e\u0441\u043b\u0435 \u043e\u0431\u043d\u043e\u0432\u044b \u043d\u0430\u0434\u043e \u0431\u0440\u0430\u0442\u044c \u043f\u043e\u0441\u043b\u0435 \u043c\u0438\u0441\u0442\u0438\u043a \u0431\u0435\u0440\u0441\u0442\u0430)",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2152872419": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "This will always be getting value with how far away you are. Completes 4.8k gun.",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3970837787": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "\u043a\u0434 \u0430\u0431\u0438\u043b\u043e\u043a+\u0440\u0435\u0437\u0438\u0441\u0442+\u0441\u043f\u0438\u0440\u0438\u0442(\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442)",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "7409189": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0431\u0430\u0444\u0444 \u0441\u043f\u0438\u0440\u0438\u0442\u0430(2 \u0440\u0430\u0437) \u0434\u043b\u044f \u0438\u043d\u0432\u0435\u0441\u0442\u0430",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2121044373": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0438\u0433\u043d\u043e\u0440 \u0440\u0435\u0437\u0438\u0441\u0442\u0430 \u0438 \u0443\u0440\u043e\u043d \u043f\u043e \u0442\u0430\u043d\u043a\u0430\u043c+\u043f\u043e\u0434 \u0443\u043b\u044c\u0442",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1644605047": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "\u043f\u0440\u043e\u0442\u0438\u0432 \u0441\u0442\u0430\u043d\u043e\u0432/\u0441\u0432\u043e\u0435\u0433\u043e 2 \u0441\u043a\u0438\u043b\u0430",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2603935618": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u0441\u0435\u0439\u0447\u0430\u0441(\u0441\u0442\u0430\u043a\u0430\u0435\u0442\u0441\u044f \u043e\u0442 \u0432\u0441\u0435\u0439 \u043a\u043e\u043c\u0430\u043d\u0434\u044b),\u0435\u0441\u043b\u0438 \u0431\u0440\u0430\u0442\u044c \u0442\u043e \u0432\u043c\u0435\u0441\u0442\u043e \u044d\u043c\u0431\u043b\u0435\u043c\u044b \u0434\u043b\u044f \u0438\u043d\u0432\u0435\u0441\u0442\u0430",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3862866912": {
+          "tag": "flex",
+          "pick_rate": 0.429,
+          "annotation": "alternate to extra regen",
+          "builds_appearing_in": 3,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2829638276": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "Good sustain if needed but Danny gets the fruit bats easily.",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1009965641": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "Need waveclear. Upgradeable into cultist.",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1193964439": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0440\u0430\u0434\u0438\u0443\u0441 \u0442\u044b\u0447\u043a\u0438 + \u0440\u0430\u0434\u0438\u0443\u0441 \u0430\u0431\u0438\u043b\u043e\u043a(\u043b\u0435\u0433\u0447\u0435 \u043e\u0445\u043b\u0430\u0436\u0434\u0430\u0442\u044c\u0441\u044f \u0438 \u0434\u0430\u0432\u0430\u0442\u044c \u043c\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u043a\u0430\u0441\u0442\u043e\u0432 \u0441 3 \u0441\u043a\u0438\u043b\u0430)",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3261353684": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0434\u0430\u0435\u043c \u043c\u043e\u0449\u043d\u044b\u0439 \u043f\u0440\u043e\u043a\u0430\u0441\u0442 \u0438 \u0447\u0430\u0449\u0435 \u044e\u0437\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3731635960": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0441\u0435\u0439\u0447\u0430\u0441 \u043e\u0447\u0435\u043d\u044c \u043d\u0443\u0436\u0435\u043d \u043f\u0440\u043e\u0442\u0438\u0432 \u0437\u0430\u043c\u0435\u0434\u043b\u0435\u043d\u0438\u0439/\u0444\u0430\u043d\u0442\u043e\u043c \u0441\u0442\u0440\u0430\u0439\u043a\u043e\u0432 \u0438 \u0432\u043e\u043e\u0431\u0449\u0435\u043c \u0434\u0435\u0431\u0430\u0444\u0444\u043e\u0432+\u0437\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0433\u0440\u0438\u043d \u0438\u043d\u0432\u0435\u0441\u0442\u0430",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2519598785": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0430\u043f\u0433\u0440\u0435\u0439\u0434 \u0441\u043f\u0438\u0440\u0438\u0442 (core \u043f\u0440\u0435\u0434\u043c\u0435\u0442)",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "343572757": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442,\u043f\u043e\u0441\u043b\u0435 \u043d\u0435\u0433\u043e \u043c\u043e\u0436\u043d\u043e \u0431\u0440\u0430\u0442\u044c \u0440\u0430\u0441\u0442\u0443\u0449\u0435\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0438\u043b\u0438 \u043c\u0438\u0441\u0442\u0438\u043a \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u044c",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2820116164": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "Grab someone, land with a barrier and extra spirit for the rest of the fight",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "915014646": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "25% off Chimera, Salvo and Close The Deal, plus every active item. Danny waiting on cooldowns is useless",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3577481646": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "Imbue Chimera Mk1. The dive heals you, slows them and hits everyone around again",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": 1904698842,
+          "imbue_target_share": 0.857
+        },
+        "1378931225": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "Early anti-gun",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1414025773": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u043a\u043e\u043d\u0442\u0440\u0441\u043f\u0435\u043b\u043b \u0435\u0431\u0430\u0442\u044c",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2163598980": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "\u0441\u043f\u0438\u0440\u0438\u0442 \u0430\u0440\u043c\u043e\u0440(\u043d\u0435\u0447\u0435\u0433\u043e \u0441\u043a\u0430\u0437\u0430\u0442\u044c)",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1798666702": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "Sneaky",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "951866250": {
+          "tag": "core",
+          "pick_rate": 1.0,
+          "annotation": "\u0431\u0430\u0437\u043e\u0432\u044b\u0439 \u0441\u0435\u0439\u0432 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043d\u0430 \u0434\u0435\u043d\u043d\u0438",
+          "builds_appearing_in": 7,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3491236900": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "Late vs Haze, Wraith or Vindicta shooting you out of the sky. Some bullets just bounce off",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3357231760": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "Pop it on the way up when a CC heavy team waits for your landing",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2533252781": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "\u043e\u0442\u043b\u0438\u0447\u043d\u044b\u0439 \u0441\u0435\u0439\u0432 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u0434\u043b\u044f \u043b\u0435\u0439\u0442\u0430",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1955841979": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "\u0435\u0441\u043b\u0438 \u043e\u0447\u0435\u043d\u044c \u043c\u043d\u043e\u0433\u043e \u0431\u0435\u0440\u0441\u0442 \u0443\u0440\u043e\u043d\u0430 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u0431\u0435\u0440\u0435\u043c",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1662311306": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "Enemy pocket or need a second dispel.",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "865846625": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "Rare buy, useful if you get extra gun options.",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1152158042": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "Niche buy. Can go crazy in huge teamfights.",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "690458959": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "\u0432 \u043b\u0435\u0439\u0442\u0435 \u0438\u043b\u0438 \u043c\u0438\u0434 \u0433\u0435\u0439\u043c\u0435 \u0431\u0435\u0440\u0435\u043c \u0435\u0441\u043b\u0438 \u043d\u0443\u0436\u043d\u043e \u0432\u043c\u0435\u0441\u0442\u043e opening rounds",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "709540378": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "Good buy if you bought monster rounds.",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1932939246": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "If your team is heavy gun its nice.",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3696726732": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "\u043d\u0430\u0441\u0442\u0430\u043a\u0438\u0432\u0430\u0435\u043c 3 \u0441\u043a\u0438\u043b\u043b\u043e\u043c+\u0430\u043d\u0442\u0438\u0445\u0438\u043b+\u0437\u0430\u043a\u0440\u044b\u0432\u0430\u0435\u043c \u0433\u0430\u043d \u0438\u043d\u0432\u0435\u0441\u0442",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "968099481": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "\u0434\u043b\u044f \u043c\u0438\u0441\u0442\u0438\u043a \u0431\u0435\u0440\u0441\u0442\u0430 \u0438 \u0443\u0440\u043e\u043d\u0430 \u0432 \u043d\u0430\u0447\u0430\u043b\u0435",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1998374645": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "\u0431\u0435\u0440\u0441\u0442 \u0441 2 \u0441\u043a\u0438\u043b\u0430",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "754480263": {
+          "tag": "core",
+          "pick_rate": 0.714,
+          "annotation": "\u043b\u0435\u0433\u0447\u0435 \u043f\u043e\u043f\u0430\u0434\u0430\u0442\u044c \u0441 1 \u0441\u043a\u0438\u043b\u043b\u0430",
+          "builds_appearing_in": 5,
+          "builds_total": 7,
+          "imbue_target_id": 1904698842,
+          "imbue_target_share": 0.4
+        },
+        "3633614685": {
+          "tag": "flex",
+          "pick_rate": 0.429,
+          "annotation": "Chimera dives land you in their lap. 210 HP early so the first one doesn't kill you",
+          "builds_appearing_in": 3,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "380806748": {
+          "tag": "flex",
+          "pick_rate": 0.429,
+          "annotation": "\u0447\u0430\u0449\u0435 \u043d\u0430\u043a\u0438\u0434\u044b\u0432\u0430\u0435\u043c 1 \u0441\u043a\u0438\u043b \u0432 \u0444\u0430\u0439\u0442\u0430\u0445 \u0438 \u0437\u0430\u043a\u0440\u044b\u0432\u0430\u0435\u043c \u0441\u043f\u0438\u0440\u0438\u0442 \u0438\u043d\u0432\u0435\u0441\u0442",
+          "builds_appearing_in": 3,
+          "builds_total": 7,
+          "imbue_target_id": 2603013853,
+          "imbue_target_share": 0.571
+        },
+        "876563814": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "Your dive and ult hurt you too. Healing off every missile and explosion pays that back",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2081037738": {
+          "tag": "flex",
+          "pick_rate": 0.429,
+          "annotation": "\u0440\u0435\u0436\u0435\u043c \u0440\u0435\u0437\u0438\u0441\u0442 + \u0434\u0430\u043b\u044c\u043d\u0435\u0439\u0448\u0438\u0439 \u0430\u043f\u0433\u0440\u0435\u0439\u0434,\u0441\u043e\u0432\u0435\u0442\u0443\u044e \u0431\u0440\u0430\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u0441\u043b\u0435 \u0441\u043f\u0438\u0440\u0438\u0442 \u0431\u0435\u0440\u043d\u0430,\u0442\u0430\u043a \u043a\u0430\u043a \u0442\u0430\u043d\u043a\u0431\u0430\u0441\u0442\u0435\u0440 \u0445\u043e\u0440\u043e\u0448\u043e \u0441\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0434\u043e \u044d\u0442\u043e\u0433\u043e",
+          "builds_appearing_in": 3,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3270001687": {
+          "tag": "flex",
+          "pick_rate": 0.429,
+          "annotation": "Jetpack on cooldown and they're on you? Teleport out",
+          "builds_appearing_in": 3,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2226497419": {
+          "tag": "core",
+          "pick_rate": 0.857,
+          "annotation": "\u043b\u0435\u0439\u0442 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u043f\u043e\u043b\u0435\u0437\u043d\u044b\u0439,\u043d\u043e \u044f \u0447\u0430\u0449\u0435 \u0431\u0435\u0440\u0443 \u0435\u0441\u043a\u0430\u043b\u0435\u0439\u0442\u0438\u043d\u0433 \u0432\u043c\u0435\u0441\u0442\u043e \u043d\u0435\u0433\u043e.",
+          "builds_appearing_in": 6,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1047818222": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "+ \u043d\u0435\u043c\u043d\u043e\u0433\u043e \u0443\u0440\u043e\u043d\u0430 \u0441\u043e 2 \u0441\u043a\u0438\u043b\u043b\u0430,\u0438 \u0441\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0442\u0438\u0432 \u0434\u0440\u0438\u0444\u0442\u0435\u0440\u0430/\u0430\u0431\u0440\u0430\u043c\u0441\u0430 \u0438 \u0442\u0434",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4139877411": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "Extra stramina is needed.",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1976391348": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "Extremely crucial for farming and extra damage when you dive with your 2. Activating Cold Font can actually cool your overheating bar by 10%.",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3585132399": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "Insane survivability",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "112198670": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3140772621": {
+          "tag": "flex",
+          "pick_rate": 0.429,
+          "annotation": "",
+          "builds_appearing_in": 3,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "334300056": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "\u0434\u043b\u044f \u0434\u0435\u0448\u0435\u0439/\u043c\u0443\u0432\u043c\u0435\u043d\u0442\u0430 \u043c\u043e\u0436\u043d\u043e \u0431\u0440\u0430\u0442\u044c/",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3005970438": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "\u043f\u043e\u0441\u043b\u0435 \u0441\u043f\u0438\u0440\u0438\u0442 \u0431\u0435\u0440\u043d\u0430 \u043e\u0442\u043b\u0438\u0447\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043c\u0435\u0442",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3812615317": {
+          "tag": "flex",
+          "pick_rate": 0.429,
+          "annotation": "When you dive on someone with your 2 use Artic Blast exactly when you hit for extra damage.",
+          "builds_appearing_in": 3,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "4104549924": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2356412290": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2739107182": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "365620721": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1396247347": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "395867183": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3647584222": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3331811235": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "805079544": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "3361811174": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1371725689": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "vs fly characters",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2037039379": {
+          "tag": "situational",
+          "pick_rate": 0.286,
+          "annotation": "\u0430\u043d\u0442\u0438\u0445\u0438\u043b\u043b+\u0440\u0435\u0436\u0435\u043c \u0443\u0440\u043e\u043d \u043f\u0440\u043e\u0442\u0438\u0432\u043d\u0438\u043a\u0430\u043c",
+          "builds_appearing_in": 2,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1113837674": {
+          "tag": "flex",
+          "pick_rate": 0.571,
+          "annotation": "\u0432 \u043b\u0435\u0439\u0442 \u043e\u0447\u0435\u043d\u044c \u043f\u043e\u043b\u0435\u0437\u043d\u043e \u043f\u0440\u043e\u0442\u0438\u0432 \u043f\u0440\u043e\u043a\u0430\u0441\u0442\u0435\u0440\u043e\u0432,\u0431\u0435\u0440\u0435\u043c \u043f\u043e\u0447\u0442\u0438 \u0432\u0441\u0435\u0433\u0434\u0430 \u0438 \u0441\u0442\u0430\u043a\u0430\u0435\u043c \u0441 3 \u0441\u043a\u0438\u043b\u043b\u0430",
+          "builds_appearing_in": 4,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1342610602": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "+ \u043d\u0435\u043c\u043d\u043e\u0433\u043e \u0443\u0440\u043e\u043d\u0430 \u0441\u043e 2 \u0441\u043a\u0438\u043b\u043b\u0430,\u0438 \u0441\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0442\u0438\u0432 \u0434\u0440\u0438\u0444\u0442\u0435\u0440\u0430/\u0430\u0431\u0440\u0430\u043c\u0441\u0430 \u0438 \u0442\u0434",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1250307611": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2678489038": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1055679805": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1813726886": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2971868509": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1925087134": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "1282141666": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        },
+        "2221211450": {
+          "tag": "situational",
+          "pick_rate": 0.143,
+          "annotation": "",
+          "builds_appearing_in": 1,
+          "builds_total": 7,
+          "imbue_target_id": null,
+          "imbue_target_share": null
+        }
+      }
+    },
+    "high_mmr": {
+      "candidate_count": 0,
+      "min_matches_filter": 300,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "ascendant_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 100,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    },
+    "eternus_plus": {
+      "candidate_count": 0,
+      "min_matches_filter": 30,
+      "wilson_greedy": {
+        "picks": []
+      },
+      "synergy_ilp": {
+        "picks": []
+      },
+      "build_replication": {
+        "picks": [],
+        "source_builds": []
+      },
+      "joint_archetypes": [],
+      "item_metadata": {}
+    }
+  },
+  "ability_orders": {
+    "all_mmr": {
+      "total_records": 19,
+      "total_matches": 2305,
+      "ability_priority": [
+        {
+          "ability_id": 2603013853,
+          "name": "Strix Salvo",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1904698842,
+          "name": "Chimera Mk1",
+          "avg_ap_all_players": 4.0,
+          "avg_ap_winners": 4.0,
+          "winner_premium_ap": 0.0
+        },
+        {
+          "ability_id": 1026127931,
+          "name": "Close The Deal",
+          "avg_ap_all_players": 3.76,
+          "avg_ap_winners": 3.79,
+          "winner_premium_ap": 0.03
+        },
+        {
+          "ability_id": 374042410,
+          "name": "Jettison Fuel",
+          "avg_ap_all_players": 3.24,
+          "avg_ap_winners": 3.29,
+          "winner_premium_ap": 0.05
+        }
+      ],
+      "best_full_orders": [
+        {
+          "sequence_ids": [
+            2603013853,
+            2603013853,
+            1904698842,
+            374042410,
+            2603013853,
+            1904698842,
+            1026127931,
+            1904698842,
+            1026127931,
+            1904698842,
+            374042410,
+            374042410,
+            2603013853,
+            1026127931,
+            1026127931
+          ],
+          "sequence_names": [
+            "Strix Salvo",
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Jettison Fuel",
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Close The Deal",
+            "Chimera Mk1",
+            "Close The Deal",
+            "Chimera Mk1",
+            "Jettison Fuel",
+            "Jettison Fuel",
+            "Strix Salvo",
+            "Close The Deal",
+            "Close The Deal"
+          ],
+          "wins": 161,
+          "losses": 123,
+          "matches": 284,
+          "players": 258,
+          "win_rate": 0.5669
+        },
+        {
+          "sequence_ids": [
+            2603013853,
+            2603013853,
+            1904698842,
+            374042410,
+            2603013853,
+            1904698842,
+            1026127931,
+            1904698842,
+            1026127931,
+            1904698842,
+            2603013853,
+            1026127931,
+            1026127931,
+            374042410,
+            374042410
+          ],
+          "sequence_names": [
+            "Strix Salvo",
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Jettison Fuel",
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Close The Deal",
+            "Chimera Mk1",
+            "Close The Deal",
+            "Chimera Mk1",
+            "Strix Salvo",
+            "Close The Deal",
+            "Close The Deal",
+            "Jettison Fuel",
+            "Jettison Fuel"
+          ],
+          "wins": 231,
+          "losses": 195,
+          "matches": 426,
+          "players": 396,
+          "win_rate": 0.5423
+        }
+      ],
+      "best_openers_first4": [
+        {
+          "sequence_names": [
+            "Strix Salvo",
+            "Strix Salvo",
+            "Chimera Mk1",
+            "Jettison Fuel"
+          ],
+          "wins": 974,
+          "matches": 1755,
+          "win_rate": 0.555
+        }
+      ]
+    },
+    "high_mmr": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 2603013853,
+          "name": "Strix Salvo",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1904698842,
+          "name": "Chimera Mk1",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 374042410,
+          "name": "Jettison Fuel",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1026127931,
+          "name": "Close The Deal",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "ascendant_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 2603013853,
+          "name": "Strix Salvo",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1904698842,
+          "name": "Chimera Mk1",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 374042410,
+          "name": "Jettison Fuel",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1026127931,
+          "name": "Close The Deal",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    },
+    "eternus_plus": {
+      "total_records": 0,
+      "total_matches": 0,
+      "ability_priority": [
+        {
+          "ability_id": 2603013853,
+          "name": "Strix Salvo",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1904698842,
+          "name": "Chimera Mk1",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 374042410,
+          "name": "Jettison Fuel",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        },
+        {
+          "ability_id": 1026127931,
+          "name": "Close The Deal",
+          "avg_ap_all_players": 0,
+          "avg_ap_winners": 0,
+          "winner_premium_ap": 0
+        }
+      ],
+      "best_full_orders": [],
+      "best_openers_first4": []
+    }
+  },
+  "provenance": {
+    "data_source": "api.deadlock-api.com",
+    "endpoints_used": [
+      "/v1/analytics/hero-stats",
+      "/v1/analytics/item-stats",
+      "/v1/analytics/item-permutation-stats?comb_size=2",
+      "/v1/analytics/hero-build-stats/{hero_id}",
+      "/v1/analytics/ability-order-stats",
+      "/v1/builds (per-build details)"
+    ],
+    "asset_sources": [
+      "https://api.deadlock-api.com/v1/assets/heroes",
+      "https://api.deadlock-api.com/v1/assets/items"
+    ]
+  },
+  "scoring_mode": "wilson"
+}
