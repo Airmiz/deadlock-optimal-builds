@@ -70,9 +70,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        # PuLP 4 no longer bundles a solver, which sends every ILP build to its fallback
+        # Pinned exactly, in step with refresh.yml (L2; see the note there).
         run: |
-          pip install "pulp<4"
+          pip install "pulp==2.9.0"
           python3 -c "import pulp; print('PuLP', pulp.__version__)"
 
       # Read the refresh workflow's cache (item snapshots) but never save it.

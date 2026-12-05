@@ -62,11 +62,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        # PuLP 4 no longer bundles a solver, which sends every ILP build to its fallback.
-        # The version is logged so it can be pinned exactly (CBC status
-        # semantics differ between releases).
+        # Pinned exactly (L2): CBC's status semantics differ between PuLP
+        # releases (a time-limited solve with an incumbent reads as Optimal in
+        # 2.x), and the ILP code checks them; PuLP 4 also stopped bundling CBC.
+        # Keep in step with resolve-archetypes.yml.
         run: |
-          pip install "pulp<4"
+          pip install "pulp==2.9.0"
           python3 -c "import pulp; print('PuLP', pulp.__version__)"
 
       # The pipeline is idempotent — every fetch script skips files already
@@ -169,11 +170,20 @@ jobs:
           # One patch's full pass. A subshell with explicit && chaining:
           # errexit is ignored inside a function called from `if !`, so the
           # chain is what stops a pass at its first failing script.
+          # $2 = "backfill": a fetch cut short (typically the hourly API cap
+          # tripping the circuit breaker) still rebuilds the hero JSONs from
+          # what is cached, so a spec bump reaches the reference tab on the
+          # first run; the fetch resumes next run from its window manifest.
           refresh_patch() (
             export PATCH_ID="$1"
+            fetched=0
             python3 -u scripts/batch_fetch.py &&
             python3 -u scripts/batch_fetch_builds.py &&
-            python3 -u scripts/batch_fetch_counters.py &&
+            python3 -u scripts/batch_fetch_counters.py || fetched=$?
+            if [ "$fetched" -ne 0 ]; then
+              [ "${2:-}" = backfill ] || exit "$fetched"
+              echo "::warning::Fetching for $1 stopped early (exit $fetched); rebuilding from the cached data"
+            fi
             python3 -u scripts/run_all_heroes.py &&
             # The same data under the old 16-item rules, for the page's flip.
             BUILD_SYSTEM=classic python3 -u scripts/run_all_heroes.py
@@ -183,7 +193,7 @@ jobs:
             echo "::group::$p"
             if [ -n "$first" ] || [ -n "$PATCH_FILTER" ]; then
               refresh_patch "$p"   # live patch (or a manual pick): fatal
-            elif ! refresh_patch "$p"; then
+            elif ! refresh_patch "$p" backfill; then
               echo "::warning::Backfill of $p failed; the live patch is refreshed and the backfill resumes next run"
             fi
             first=
