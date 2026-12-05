@@ -28,7 +28,7 @@ from _paths import (
 )
 from inventory import (
     INVENTORY_SLOTS, CATEGORIES, bands_from_item_stats, chain_conflict, fit_bounds,
-    label_slots, one_per_lineage, select_picks, soul_budget_from_item_stats,
+    label_slots, min_build_cost, one_per_lineage, select_picks, soul_budget_from_item_stats,
 )
 
 import json
@@ -394,6 +394,13 @@ def method_synergy_ilp(candidates: dict, pair_stats: list, pair_min_matches: int
         prob += y[(a, b)] >= x[a] + x[b] - 1
     available = Counter(candidates[i]["category"] for i in item_ids)
     floors, ceilings, target = fit_bounds(category_bands, available)
+    if soul_budgets and soul_budgets.get("late") is not None and not CLASSIC:
+        # Same rule as select_picks: a whole-build budget below the cheapest
+        # build the bands allow is raised to it, rather than leaving the ILP
+        # infeasible (review P2 from the frontend cross-check).
+        cheapest = min_build_cost(list(candidates.values()), floors, ceilings, target)
+        if cheapest is not None and soul_budgets["late"] < cheapest:
+            soul_budgets = {**soul_budgets, "late": cheapest}
     for cat in CATEGORIES:
         cat_ids = [i for i in item_ids if candidates[i]["category"] == cat]
         if cat_ids:
@@ -439,19 +446,38 @@ def method_synergy_ilp(candidates: dict, pair_stats: list, pair_min_matches: int
     return label_slots([dict(candidates[i]) for i in sorted(chosen, key=lambda i: -candidates[i]["score"])])
 
 
-def credit_to_candidate(iid: int, candidates: dict, ancestors_of: dict | None) -> int | None:
-    """The candidate a community build's item counts toward: the item itself,
-    or else the candidate in its upgrade chain that build_candidates kept in
-    its place (a build listing Extra Spirit supports a Boundless Spirit pick).
-    None when the chain has no candidate."""
+def credit_to_candidate(iid: int, candidates: dict, ancestors_of: dict | None) -> dict[int, float]:
+    """The candidates a community build's item counts toward, with the share of
+    the build's weight each gets: {candidate id: share}.
+
+    The item itself gets all of it. Otherwise the candidates in its upgrade
+    chain that build_candidates kept in its place share it: a build listing
+    Extra Spirit supports a Boundless Spirit pick, and one listing Rapid Rounds
+    splits its support between Burst Fire and Swift Striker when both are
+    candidates, since it says nothing about which. Empty when the chain has no
+    candidate.
+    """
     if iid in candidates:
-        return iid
+        return {iid: 1.0}
     if not ancestors_of or CLASSIC:
-        return None
-    for cid in candidates:
-        if chain_conflict(iid, cid, ancestors_of):
-            return cid
-    return None
+        return {}
+    kin = [cid for cid in candidates if chain_conflict(iid, cid, ancestors_of)]
+    return {cid: 1.0 / len(kin) for cid in kin}
+
+
+def add_build_credit(item_weight, items, weight: float, candidates: dict,
+                     ancestors_of: dict | None) -> None:
+    """Add one community build's `weight` to `item_weight` for its `items`.
+    Each candidate counts the build once, at the largest share any of the
+    build's items gives it (see credit_to_candidate). Items with no candidate
+    are counted under their own id, as before."""
+    share: dict[int, float] = {}
+    for iid in items:
+        credit = credit_to_candidate(iid, candidates, ancestors_of) or {iid: 1.0}
+        for cid, f in credit.items():
+            share[cid] = max(share.get(cid, 0.0), f)
+    for cid, f in share.items():
+        item_weight[cid] += weight * f
 
 
 def method_build_replication(candidates: dict, build_stats_raw: list,
@@ -490,15 +516,10 @@ def method_build_replication(candidates: dict, build_stats_raw: list,
         wr = st["wins"] / st["matches"]
         weight = (st["matches"] * max(0, wr - baseline_wr + 0.02) if CLASSIC
                   else st["matches"])
-        seen_in_build = set()
-        for cat in b["details"].get("mod_categories", []):
-            for mod in cat.get("mods", []):
-                aid = mod.get("ability_id")
-                if aid:
-                    cid = credit_to_candidate(aid, candidates, ancestors_of)
-                    seen_in_build.add(aid if cid is None else cid)
-        for iid in seen_in_build:
-            item_weight[iid] += weight
+        listed = [mod.get("ability_id")
+                  for cat in b["details"].get("mod_categories", [])
+                  for mod in cat.get("mods", []) if mod.get("ability_id")]
+        add_build_credit(item_weight, listed, weight, candidates, ancestors_of)
         builds_seen.append({
             "build_id": bid,
             "name": b.get("name", "?"),

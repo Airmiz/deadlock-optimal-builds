@@ -235,18 +235,13 @@ def aggregate_cluster_items(
     the existing build_replication output (compatible with downstream
     decoration and page rendering).
     """
-    from build_hero_output import credit_to_candidate  # lazy: it imports us
+    from build_hero_output import add_build_credit  # lazy: it imports us
 
     item_weight: Counter = Counter()
     for b in cluster["builds"]:
         weight = (b["matches"] * max(0, b["win_rate"] - baseline_wr + 0.02) if CLASSIC
                   else b["matches"])
-        credited = set()
-        for iid in b["items"]:
-            cid = credit_to_candidate(iid, candidates, ancestors_of)
-            credited.add(iid if cid is None else cid)
-        for iid in credited:
-            item_weight[iid] += weight
+        add_build_credit(item_weight, b["items"], weight, candidates, ancestors_of)
 
     ranked: list[dict] = []
     for iid, w in item_weight.items():

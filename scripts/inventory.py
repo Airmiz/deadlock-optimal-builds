@@ -135,6 +135,43 @@ def fit_bounds(bands: dict | None, available: dict,
     return floors, ceilings, target
 
 
+def min_build_cost(pool: list[dict], floors: dict, ceilings: dict, left: int,
+                   counts: Counter | None = None) -> int | None:
+    """The cheapest way to add `left` items from `pool` to a build that already
+    holds `counts` per category, so that every floor is met and no ceiling is
+    passed. None when no such completion exists.
+
+    Each unmet floor takes its category's cheapest items, then the remaining
+    slots take the cheapest items left whose category has room. With only
+    per-category floors and ceilings that greedy fill is the minimum.
+    """
+    counts = Counter(counts or {})
+    need = {c: max(0, floors.get(c, 0) - counts[c]) for c in CATEGORIES}
+    if sum(need.values()) > left:
+        return None
+    by_cost = sorted(pool, key=lambda c: c.get("cost") or 0)
+    used: set[int] = set()
+    total = 0
+    for cat in CATEGORIES:
+        if not need[cat]:
+            continue
+        got = [i for i, c in enumerate(by_cost) if c["category"] == cat][:need[cat]]
+        if len(got) < need[cat]:
+            return None
+        used.update(got)
+        total += sum(by_cost[i].get("cost") or 0 for i in got)
+        counts[cat] += need[cat]
+    rest = left - sum(need.values())
+    for i, c in enumerate(by_cost):
+        if rest <= 0:
+            break
+        if i not in used and counts[c["category"]] < ceilings.get(c["category"], 0):
+            counts[c["category"]] += 1
+            total += c.get("cost") or 0
+            rest -= 1
+    return None if rest > 0 else total
+
+
 def select_picks(ranked: list[dict], bands: dict | None = None,
                  slots: int = INVENTORY_SLOTS, budget: int | None = None) -> list[dict]:
     """Take a build from best-first candidates, staying inside the bands.
@@ -143,49 +180,48 @@ def select_picks(ranked: list[dict], bands: dict | None = None,
     the build goes to the best remaining items whose category has room. Returns
     the picks in the order they were ranked.
 
-    With a `budget` (souls), an item is skipped when taking it would leave too
-    little to fill the remaining slots with the cheapest candidates. A budget
-    below the cheapest possible build is raised to it.
+    With a `budget` (souls), an item is taken only if the build can still be
+    finished inside the bands and the budget with the cheapest items left
+    (min_build_cost). A budget below the cheapest such build is raised to it,
+    so the build always comes out full and inside the bands.
     """
     if CLASSIC:
         return classic_picks(ranked)
     ranked = [c for c in ranked if c.get("category") in CATEGORIES]
     floors, ceilings, target = fit_bounds(bands, Counter(c["category"] for c in ranked), slots)
-    costs = sorted(c.get("cost") or 0 for c in ranked)
-    if budget is not None:
-        budget = max(budget, sum(costs[:target]))
     chosen: set[int] = set()
     counts: Counter = Counter()
     spent = 0
+    if budget is not None:
+        cheapest = min_build_cost(ranked, floors, ceilings, target)
+        if cheapest is None:
+            budget = None  # no full build fits the bands at any price
+        else:
+            budget = max(budget, cheapest)
 
-    def affordable(c: dict) -> bool:
+    def fits(i: int, c: dict) -> bool:
         if budget is None:
             return True
-        left = target - len(chosen) - 1
-        return spent + (c.get("cost") or 0) + sum(costs[:left]) <= budget
+        after = counts + Counter({c["category"]: 1})
+        rest = min_build_cost([r for j, r in enumerate(ranked) if j not in chosen and j != i],
+                              floors, ceilings, target - len(chosen) - 1, after)
+        return rest is not None and spent + (c.get("cost") or 0) + rest <= budget
+
+    def take(i: int, c: dict) -> None:
+        nonlocal spent
+        chosen.add(i)
+        counts[c["category"]] += 1
+        spent += c.get("cost") or 0
 
     for i, c in enumerate(ranked):
-        if counts[c["category"]] < floors[c["category"]] and affordable(c):
-            chosen.add(i)
-            counts[c["category"]] += 1
-            spent += c.get("cost") or 0
+        if counts[c["category"]] < floors[c["category"]] and fits(i, c):
+            take(i, c)
     for i, c in enumerate(ranked):
         if len(chosen) >= target:
             break
         if (i not in chosen and counts[c["category"]] < ceilings[c["category"]]
-                and affordable(c)):
-            chosen.add(i)
-            counts[c["category"]] += 1
-            spent += c.get("cost") or 0
-    if len(chosen) < target and budget is not None:
-        # The cheapest items sat in full categories: finish without the budget
-        # rather than ship a short build.
-        for i, c in enumerate(ranked):
-            if len(chosen) >= target:
-                break
-            if i not in chosen and counts[c["category"]] < ceilings[c["category"]]:
-                chosen.add(i)
-                counts[c["category"]] += 1
+                and fits(i, c)):
+            take(i, c)
     return [c for i, c in enumerate(ranked) if i in chosen]
 
 

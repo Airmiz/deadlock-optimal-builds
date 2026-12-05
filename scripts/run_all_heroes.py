@@ -24,7 +24,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _paths import (
     ROOT, CACHE, PATCH_CACHE, HERO_OUT, HERO_DATA, BUILD_FILES, ASSETS,
-    PATCH_ID, PATCH_TITLE, PATCH_MIN_TS, HMMR_BADGE, SPEC_VERSION,
+    PATCH_ID, PATCH_TITLE, PATCH_MIN_TS, HMMR_BADGE, SPEC_VERSION, CLASSIC,
 )
 
 from build_hero_output import build_hero_output  # noqa: E402
@@ -32,9 +32,15 @@ from build_hero_output import build_hero_output  # noqa: E402
 
 FORCE = os.environ.get("FORCE") == "1"
 ONLY_HEROES = os.environ.get("ONLY", "")  # comma-sep ids, empty=all
-SCORING = os.environ.get("DEADLOCK_SCORING", "wilson").lower()
-if SCORING not in ("wilson", "hierarchical"):
-    raise SystemExit(f"DEADLOCK_SCORING must be 'wilson' or 'hierarchical', got {SCORING!r}")
+# "production" (the default) scores items by Wilson LB minus the WR expected
+# of a same-time buy (build_hero_output.production_scoring); under the classic
+# build system that falls back to plain Wilson LB. "wilson" is accepted as the
+# old name for the default.
+SCORING = os.environ.get("DEADLOCK_SCORING", "production").lower()
+if SCORING == "wilson":
+    SCORING = "production"
+if SCORING not in ("production", "hierarchical"):
+    raise SystemExit(f"DEADLOCK_SCORING must be 'production' or 'hierarchical', got {SCORING!r}")
 # We no longer use a blanket SKIP_EXISTING. Decision is per-hero based on
 # spec_version + whether the inputs are newer than the output.
 # FORCE bypasses the check.
@@ -107,7 +113,7 @@ def _load_slice_data(slice_label: str) -> tuple[dict, dict]:
 
 
 def _fit_priors_for_scoring() -> None:
-    """One-time prior fit per MMR slice. No-op when scoring is 'wilson'."""
+    """One-time prior fit per MMR slice. No-op unless scoring is 'hierarchical'."""
     if SCORING != "hierarchical":
         return
     import hierarchical as _h  # local import — only when needed
@@ -125,7 +131,7 @@ def _fit_priors_for_scoring() -> None:
 
 def _score_fn_provider(hero_id: int, slice_label: str, baseline_wr: float):
     """Closure factory passed to build_hero_output. Returns None for
-    'wilson' (preserves existing behavior) or a hierarchical scorer
+    the default production scoring, or a hierarchical scorer
     bound to this hero's baseline for 'hierarchical'."""
     if SCORING != "hierarchical":
         return None
@@ -217,7 +223,7 @@ def process_one(h):
         data = build_hero_output(hid, name, paths_for(hid),
                                  items_by_id, items_by_classname, heroes_by_id,
                                  score_fn_provider=_score_fn_provider)
-        data["scoring_mode"] = SCORING
+        data["scoring_mode"] = "wilson" if CLASSIC and SCORING == "production" else SCORING
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
         return (hid, name, "ok", out_path)
