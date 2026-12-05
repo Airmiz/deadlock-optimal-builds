@@ -1515,7 +1515,7 @@ HTML = """<!doctype html>
     </div>
     <div class="toggle-group" id="build-toggle">
       <button data-build="current" class="active" title="The current system: 12 items, the game's inventory cap, with each category close to what this hero's players carry">12 items</button>
-      <button data-build="classic" title="The old system: 16 items, 4 weapon / 4 vitality / 4 spirit / 4 flex, with sell rows. It predates the 12-slot inventory cap, but its data stays up to date">Classic 16</button>
+      <button data-build="classic" title="The old system: up to 16 items, at most 4 weapon / 4 vitality / 4 spirit / 4 flex, with sell rows. It predates the 12-slot inventory cap, but its data stays up to date">Classic</button>
     </div>
   </div>
 </header>
@@ -2518,8 +2518,8 @@ HTML = """<!doctype html>
             ? `Conditional build for the <strong>max ${escHtml(activeJointArch.fingerprint_ability_names.join(' → '))}</strong> archetype — items aggregated from ${activeJointArch.n_builds} community builds that tier-3 those abilities in that order.`
             : 'From the synergy-aware ILP method — items chosen for win rate <em>and</em> pairwise synergy. Buy times are population averages.'}
           ${items.some(i => i.slot)
-            ? 'Classic build system: 16 items, 4 weapon / 4 vitality / 4 spirit / 4 flex, with sell rows. The game has capped inventories at 12 since May 2025, so not all of these fit at once.'
-            : 'This is the inventory to end on: 12 items, using the 9 slots you start with plus 1 for each enemy Walker destroyed.'}
+            ? `Classic build system: ${items.length} items here (it allows up to 16: 4 weapon / 4 vitality / 4 spirit / 4 flex), with sell rows. The game has capped inventories at 12 since May 2025, so not all of these fit at once.`
+            : `This is the inventory to end on: ${items.length} item${items.length === 1 ? '' : 's'}, filling the 9 slots you start with plus 1 for each enemy Walker destroyed (12 at most).`}
           Hover any item with a community-build note to see the tooltip authors wrote about it.
         </div>
         <div class="summary-line" style="margin-top:-8px">
@@ -3347,36 +3347,65 @@ HTML = """<!doctype html>
       document.head.appendChild(s);
     });
   }
+  // Requests and loading are kept apart: `wantClassic` is the latest system
+  // asked for, and whatever finishes loading applies that, not the request
+  // that started the load. So a "12 items" click while the classic file is
+  // still downloading wins, instead of being dropped and then overridden.
+  let wantClassic = false;
+  function savePref(classic) {
+    try { localStorage.setItem(BUILD_PREF_KEY, classic ? 'classic' : 'current'); } catch (err) {}
+  }
+  function paintBuildToggle() {
+    buildToggle.querySelectorAll('button').forEach(b => {
+      const on = (b.dataset.build === 'classic') === classicShowing;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   async function setBuildSystem(classic) {
-    if (classic === classicShowing || classicLoading) return;
-    if (!window.CLASSIC_BUILDS) {
+    wantClassic = classic;
+    if (classic && !window.CLASSIC_BUILDS) {
+      if (classicLoading) return;  // the load in flight applies wantClassic
       classicLoading = true;
       classicButton.textContent = 'Loading…';
       try {
         await loadClassicBuilds();
+        // A script that loads but doesn't define the overlay (a proxy's
+        // error page, a truncated file) is a failure too.
+        if (!window.CLASSIC_BUILDS || !window.CLASSIC_BUILDS.patches) {
+          window.CLASSIC_BUILDS = undefined;
+          throw new Error('classic builds file defined no data');
+        }
         classicButton.textContent = classicLabel;
       } catch (err) {
-        classicButton.textContent = 'Classic 16: failed, retry';
+        classicButton.textContent = 'Classic: failed, retry';
+        wantClassic = false;
+        // Forget the saved choice, so the next visit opens on the current
+        // builds instead of on another failed load.
+        savePref(false);
         return;
       } finally {
         classicLoading = false;
       }
     }
+    if (wantClassic === classicShowing) { paintBuildToggle(); return; }
     swapBuilds();
-    classicShowing = classic;
+    classicShowing = wantClassic;
     activeArchetypeIdxByHero = {};  // archetype refs point at the swapped-out builds
     activeJointArchByHeroSlice = {};
     activeMatchArchByHeroSlice = {};
-    buildToggle.querySelectorAll('button').forEach(b =>
-      b.classList.toggle('active', (b.dataset.build === 'classic') === classic));
-    try { localStorage.setItem(BUILD_PREF_KEY, classic ? 'classic' : 'current'); } catch (err) {}
+    paintBuildToggle();
     updatePatchInfo();
     renderHeroGrid();
     renderMain();
   }
   buildToggle.addEventListener('click', e => {
-    if (e.target.tagName !== 'BUTTON') return;
-    setBuildSystem(e.target.dataset.build === 'classic');
+    const b = e.target.closest('button');
+    if (!b) return;
+    // Only a click records the preference; restoring it on load doesn't.
+    const classic = b.dataset.build === 'classic';
+    savePref(classic);
+    setBuildSystem(classic);
   });
 
   // ---- Mobile nav drawer wiring ----
@@ -3410,6 +3439,9 @@ HTML = """<!doctype html>
   });
 
   // Initial render
+  setPressed('#view-toggle', b => b.dataset.view === viewMode);
+  setPressed('#sort-buttons', b => b.dataset.sort === sortMode);
+  paintBuildToggle();
   renderHeroGrid();
   try {
     if (CLASSIC_URL && localStorage.getItem(BUILD_PREF_KEY) === 'classic') setBuildSystem(true);
