@@ -34,10 +34,10 @@ on:
         type: boolean
         default: false
 
+# Least privilege (L2): the data job only needs to push. The Pages and
+# OIDC permissions are granted to the deploy job alone, below.
 permissions:
   contents: write       # push regenerated files
-  pages: write          # publish to GitHub Pages from the deploy job
-  id-token: write       # OIDC for actions/deploy-pages
 
 # Workflow-level concurrency only blocks parallel REFRESH runs.
 # Don't put pages-deploy here or it'd block refresh from even starting
@@ -62,8 +62,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        # PuLP 4 no longer bundles a solver, which sends every ILP build to its fallback
-        run: pip install "pulp<4"
+        # PuLP 4 no longer bundles a solver, which sends every ILP build to its fallback.
+        # The version is logged so it can be pinned exactly (CBC status
+        # semantics differ between releases).
+        run: |
+          pip install "pulp<4"
+          python3 -c "import pulp; print('PuLP', pulp.__version__)"
 
       # The pipeline is idempotent — every fetch script skips files already
       # on disk. Persisting cache/ between scheduled runs takes the nightly
@@ -99,12 +103,16 @@ jobs:
       # ones. Useful when Valve adds new items (e.g. Grit, Indomitable)
       # that fall inside the 7-day TTL window and would otherwise be
       # invisible until the next weekly refresh.
+      # Only the ACTIVE patch's snapshot (M4): the asset API serves the
+      # current patch only, so re-pulling a closed patch's snapshot would
+      # put today's item names, costs and tiers on its tab.
       - name: Bust asset metadata cache (refresh_assets only)
         if: ${{ github.event.inputs.refresh_assets == 'true' }}
         run: |
-          echo "Deleting cached asset metadata so batch_fetch re-pulls them"
+          ACTIVE="$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import ACTIVE_PATCH_ID; print(ACTIVE_PATCH_ID)")"
+          echo "Deleting cached asset metadata for $ACTIVE so batch_fetch re-pulls it"
           rm -f cache/items.json cache/heroes.json cache/playable_heroes.json
-          rm -f cache/patch_*/items.json cache/patch_*/heroes.json cache/patch_*/playable_heroes.json
+          rm -f "cache/$ACTIVE/items.json" "cache/$ACTIVE/heroes.json" "cache/$ACTIVE/playable_heroes.json"
           # Also clear local icon cache so download_images.py re-pulls every
           # PNG/WEBP from the CDN, picking up any silently-rotated icons.
           rm -rf assets/items assets/heroes assets/abilities
@@ -322,6 +330,10 @@ jobs:
     concurrency:
       group: pages-deploy
       cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write          # publish to GitHub Pages
+      id-token: write       # OIDC for actions/deploy-pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
