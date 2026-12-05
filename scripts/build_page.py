@@ -3343,11 +3343,14 @@ HTML = """<!doctype html>
   let classicLoading = false;
   if (!CLASSIC_URL) buildToggle.style.display = 'none';
 
+  // null in the overlay means "this side doesn't have the field": it's
+  // deleted, and comes back on the swap home.
   function swapFields(target, other) {
     for (const k of Object.keys(other)) {
       const held = target[k];
-      target[k] = other[k];
-      other[k] = held;
+      if (other[k] == null) delete target[k];
+      else target[k] = other[k];
+      other[k] = held === undefined ? null : held;
     }
   }
   function swapBuilds() {
@@ -3540,19 +3543,34 @@ html = re.sub(_ASSET_RE, _cb, html)
 
 def _classic_overlay(current: dict, classic: dict) -> dict:
     """The fields of each patch and hero that differ under the classic rules.
-    Ability orders, matchups and the like are the same either way."""
+    Ability orders, matchups and the like are the same either way.
+
+    Keys are diffed over the union of both sides: a key only the current
+    payload has goes out as None, which the page treats as "absent", so
+    classic mode never shows a current-only field. A hero (or a whole patch)
+    the classic payload lacks gets empty builds, so the page says it has no
+    classic build instead of quietly keeping the 12-item one."""
+    def diff(cur: dict, cls: dict) -> dict:
+        return {k: cls.get(k) for k in sorted(cur.keys() | cls.keys())
+                if k != "heroes" and cls.get(k) != cur.get(k)}
+
+    def no_build(h: dict) -> dict:
+        empty = {"items_by_slice": {s: [] for s in (h.get("items_by_slice") or {})},
+                 "joint_archetypes_by_slice": {},
+                 "match_only_archetypes_by_slice": {}}
+        return {k: v for k, v in empty.items() if h.get(k) != v}
+
     out = {}
-    for pid, cp in classic["patches"].items():
-        p = current["patches"].get(pid)
-        if not p:
-            continue
-        heroes = {h["id"]: h for h in p["heroes"]}
-        out[pid] = {
-            "fields": {k: v for k, v in cp.items() if k != "heroes" and v != p.get(k)},
-            "heroes": {h["id"]: {k: v for k, v in h.items()
-                                 if v != heroes[h["id"]].get(k)}
-                       for h in cp["heroes"] if h["id"] in heroes},
-        }
+    for pid, p in current["patches"].items():
+        cp = classic["patches"].get(pid)
+        cls_heroes = {h["id"]: h for h in (cp or {}).get("heroes", [])}
+        heroes = {}
+        for h in p["heroes"]:
+            ch = cls_heroes.get(h["id"])
+            d = diff(h, ch) if ch is not None else no_build(h)
+            if d:
+                heroes[h["id"]] = d
+        out[pid] = {"fields": diff(p, cp) if cp is not None else {}, "heroes": heroes}
     return out
 
 
