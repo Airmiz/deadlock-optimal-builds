@@ -1670,7 +1670,9 @@ HTML = """<!doctype html>
   // now". Past a day and a half it turns amber as an explicit staleness
   // signal — the refresh runs every 12 hours, so that only happens if
   // something is broken.
-  (function renderLastUpdated() {
+  // Re-run every minute so a tab left open keeps aging, and turns amber on
+  // schedule, instead of freezing at whatever it said on load.
+  function renderLastUpdated() {
     const el = document.getElementById('last-updated');
     if (!el) return;
     const iso = el.dataset.generated;
@@ -1692,7 +1694,9 @@ HTML = """<!doctype html>
     el.title = 'Data last changed ' + iso +
                (stale ? ' — the refresh pipeline may be stalled' : '');
     if (stale) el.style.color = 'var(--accent)';
-  })();
+  }
+  renderLastUpdated();
+  setInterval(renderLastUpdated, 60000);
 
   // Slice short-codes ↔ display labels. Kept in one place so renderers
   // and the empty-state messaging stay consistent.
