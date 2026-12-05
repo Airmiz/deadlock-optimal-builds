@@ -974,6 +974,13 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             }) for p in (d["items"].get(src, {}).get("synergy_ilp", {}).get("picks") or [])]
             for slice_label, src in SLICE_KEYS
         },
+        # The souls the slice's recommended build was held to (spec 1.4, review
+        # H2): a full inventory of the hero's held items at their mean cost.
+        # None under the classic rules, on thin slices, and in older hero JSONs.
+        "soul_budget_by_slice": {
+            slice_label: (d["items"].get(src) or {}).get("soul_budget")
+            for slice_label, src in SLICE_KEYS
+        },
         "archetypes": archetypes or {"clusters": [], "total_builds": 0},
         # Joint item + ability archetypes (methodology review §3.6).
         # Per-MMR-slice list, each entry self-contained with its own
