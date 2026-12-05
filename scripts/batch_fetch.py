@@ -287,7 +287,12 @@ def fetch(url: str, dest: Path, timeout: int = 25,
             _breaker_note(True)
             if _is_empty(payload) and have:
                 replacing_live_era = bounded and _recorded_window(dest) != window
-                if not replacing_live_era or payload is None:
+                if replacing_live_era and payload is None:
+                    # No JSON at all is not an answer for the final window:
+                    # retry, and report an error if it persists, rather than
+                    # stale-keeping a file that can never get its window (N1).
+                    raise ValueError("empty response body over the closed window")
+                if not replacing_live_era:
                     print(f"  stale-keep: {url} answered empty; keeping the "
                           f"{dest.stat().st_size}-byte {dest.name}")
                     return dest, "stale-keep"
