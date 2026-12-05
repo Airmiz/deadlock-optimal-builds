@@ -3525,12 +3525,17 @@ else:
     print(f"        data changed — last-updated {_generated_at}")
 html = html.replace("__GENERATED_AT__", _generated_at)
 # Match both quoted attribute values (src="assets/x.png") and embedded
-# data references ("image":"assets/x.png"). The lookahead avoids
-# double-appending if a ?v= is already present.
+# data references ("image":"assets/x.png"). The lookahead skips a path that
+# already has a query string. It has to look past the whole run of path
+# characters: a bare (?!\?) lets the regex backtrack one character, so
+# "assets/x.png?v=a" used to become "assets/x.pn?v=NEWg?v=a".
+_ASSET_RE = re.compile(r'(assets/[^"?\s)>]+)(?![^"?\s)>]*\?)')
+
+
 def _cb(m: re.Match) -> str:
     path = m.group(1)
     return f'{path}?v={_cache_v}'
-html = re.sub(r'(assets/[^"?\s)>]+)(?!\?)', _cb, html)
+html = re.sub(_ASSET_RE, _cb, html)
 
 
 def _classic_overlay(current: dict, classic: dict) -> dict:
@@ -3559,7 +3564,7 @@ if _classic_path.exists():
     _overlay = _classic_overlay(_json.loads(DATA_JSON), _classic)
     _overlay_js = "window.CLASSIC_BUILDS=" + _json.dumps(
         {"patches": _overlay}, separators=(",", ":"), ensure_ascii=False) + ";\n"
-    _overlay_js = re.sub(r'(assets/[^"?\s)>]+)(?!\?)', _cb, _overlay_js)
+    _overlay_js = re.sub(_ASSET_RE, _cb, _overlay_js)
     (ROOT / "deadlock_builds_classic.js").write_text(_overlay_js, encoding="utf-8")
     _classic_url = ("deadlock_builds_classic.js?v="
                     + hashlib.sha1(_overlay_js.encode("utf-8")).hexdigest()[:10])
