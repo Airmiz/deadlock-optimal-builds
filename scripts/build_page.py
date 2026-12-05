@@ -2275,7 +2275,7 @@ HTML = """<!doctype html>
         } else {
           cellsHtml.push(`<div class="matrix-cell" style="${cellColor(s)}"
             data-jump-hero="${h.id}" data-jump-enemy="${e.id}" role="button" tabindex="-1"
-            title="${escAttr(h.name)} vs ${escAttr(e.name)}: ${s > 0 ? '+' : ''}${s.toFixed(1)}pp win rate vs ${escAttr(h.name)}'s usual">${s > 0 ? '+' : ''}${s.toFixed(0)}</div>`);
+            title="${escAttr(h.name)} vs ${escAttr(e.name)}: ${s > 0 ? '+' : ''}${s.toFixed(1)}pp win rate vs ${escAttr(h.name)}'s usual (estimated from item records)">${s > 0 ? '+' : ''}${s.toFixed(0)}</div>`);
         }
       }
     }
@@ -2285,8 +2285,9 @@ HTML = """<!doctype html>
       <div class="matrix-container">
         <h3 style="margin-top:0">Hero Matchup Matrix — ${escHtml(activePatch.title)}</h3>
         <div class="matrix-intro">
-          Each cell is <strong>how (your hero) does against (enemy hero)</strong>: its win rate in
-          matches against that enemy minus its win rate overall, in percentage points, at Phantom+.
+          Each cell is <strong>how (your hero) does against (enemy hero)</strong>, in percentage points, at Phantom+,
+          estimated from item records: the win rate of your hero's held upgrades in matches against that enemy minus
+          their win rate overall. A match counts once per upgrade held, so long games weigh a little more.
           <span style="color:var(--good)">Green</span> = your hero wins this matchup more often than usual;
           <span style="color:var(--bad)">red</span> = less often.
           Click any cell to switch to detail view with that hero selected and the enemy pre-added to the counter panel.
@@ -2422,6 +2423,7 @@ HTML = """<!doctype html>
     for (const e of events) byPhase[e.phase].push(e);
     for (const ph in byPhase) byPhase[ph].sort((a,b) => a.buy_min - b.buy_min);
     const totalCost = items.reduce((s,i) => s + (i.cost||0), 0);
+    currentTagRef = tagReference(h);
     const spikeProgress = computeSpikeProgress(items);
     const sigCount = items.filter(i => i.signature).length;
 
@@ -2535,7 +2537,9 @@ HTML = """<!doctype html>
           Hover any item with a community-build note to see the tooltip authors wrote about it.
         </div>
         <div class="summary-line" style="margin-top:-8px">
-          Win rates compared with items bought at the same point in the game:
+          ${currentTagRef === 'same_timing'
+            ? 'Win rates compared with items bought at the same point in the game:'
+            : "Win rates compared with this hero's average win rate (late, expensive items look better than they are):"}
           <span class="tag-pill tag-core_proven">CORE ✓</span> popular, wins more &nbsp;·&nbsp;
           <span class="tag-pill tag-core_inherited">CORE ~</span> popular, no edge &nbsp;·&nbsp;
           <span class="tag-pill tag-tech_pick">TECH</span> rare, wins more &nbsp;·&nbsp;
@@ -2811,9 +2815,22 @@ HTML = """<!doctype html>
     // length (reference_win_rate), not the hero's baseline.
     const ref = order.reference_win_rate;
     const vsRef = ref != null ? (order.win_rate - ref) * 100 : null;
+    // The shown opening tops many ranked by LB, so its WR is biased upward
+    // (winner's curse). Colour it only when the interval clears the
+    // reference: green if the lower bound is above it, red if the mirrored
+    // upper bound (WR + (WR − LB)) is below it, neutral otherwise.
+    const lbv = order.wilson_lb;
     const badgeCls = inflated ? 'plain'
+      : (ref != null && lbv != null)
+        ? (lbv > ref ? 'good' : (2 * order.win_rate - lbv) < ref ? 'bad' : 'neutral')
       : vsRef != null ? (vsRef > 1 ? 'good' : vsRef < -1 ? 'bad' : 'neutral')
       : wrClass(order.win_rate);
+    const badgeTitle = inflated ? 'Counts only games that reached every point, so it runs high'
+      : (ref != null && lbv != null)
+        ? (badgeCls === 'good' ? 'Even its 95% lower bound beats the reference'
+          : badgeCls === 'bad' ? 'Even its upper bound is below the reference'
+          : 'Within noise of the reference: the top of many openings runs high by chance')
+      : '';
     const refText = vsRef != null
       ? ` · <span title="Win rate of every ladder that reached ${order.prefix_len || seq.length} points: ${fmtPct(ref)}">${vsRef >= 0 ? '+' : ''}${vsRef.toFixed(1)}pp vs all ${order.prefix_len || seq.length}-point ladders</span>` : '';
     const lb = order.wilson_lb != null
@@ -2824,7 +2841,7 @@ HTML = """<!doctype html>
           ${seq.map((n,i) => `<span class="step"><span class="num">${i+1}</span>${escHtml(n)}</span>`).join('')}
         </div>
         <div class="order-stats">
-          <span class="wr-badge ${badgeCls}"${inflated ? ' title="Counts only games that reached every point, so it runs high"' : ''}>${fmtPct(order.win_rate)}</span>
+          <span class="wr-badge ${badgeCls}"${badgeTitle ? ` title="${badgeTitle}"` : ''}>${fmtPct(order.win_rate)}</span>
           over <strong>${order.matches.toLocaleString()}</strong> matches
           ${order.players ? `· ${order.players.toLocaleString()} players` : ''}${refText}${lb}
         </div>
@@ -2845,15 +2862,32 @@ HTML = """<!doctype html>
     situational:    'SIT.',
     stat:           'STAT',
   };
-  // Lift here is adj_delta_pp: the item's WR minus the WR expected for an
-  // item bought at the same point in the game, so late, expensive items
-  // aren't flattered just for showing up in long (often won) games.
+  // What a slice's tags compare an item's WR with (h.tag_reference_by_slice):
+  // "same_timing" (spec 1.4: adj_delta_pp, the WR expected for an item bought
+  // at the same point in the game, so late, expensive items aren't flattered
+  // just for showing up in long, often won, games) or "hero_baseline" (classic
+  // builds and pre-1.4 data: wr_delta_pp). Absent means hero_baseline.
+  function tagReference(h) {
+    const r = ((h && h.tag_reference_by_slice) || {})[mmrSlice];
+    return r === 'same_timing' ? 'same_timing' : 'hero_baseline';
+  }
+  let currentTagRef = 'hero_baseline';  // set by renderMain for the rows it draws
+  const TAG_CMP = {
+    same_timing:   ['items bought at the same point in the game', 'same-timing items'],
+    hero_baseline: ["this hero's average win rate", "the hero's average"],
+  };
+  function tagTitle(tag, ref) {
+    const [cmp, short] = TAG_CMP[ref] || TAG_CMP.hero_baseline;
+    const dyn = {
+      core_proven:    `Popular, and wins more than ${cmp}`,
+      core_inherited: `Popular, but wins no more than ${cmp}`,
+      tech_pick:      `Rarely picked, but wins more than ${cmp}`,
+      trap_popular:   `Popular, but wins less than ${cmp}: worth questioning`,
+      stat_anomaly:   `Tiny sample with a large edge over ${short}: speculative`,
+    };
+    return dyn[tag] || TAG_TITLE[tag] || '';
+  }
   const TAG_TITLE = {
-    core_proven:    'Popular, and wins more than items bought at the same point in the game',
-    core_inherited: 'Popular, but wins no more than items bought at the same point in the game',
-    tech_pick:      'Rarely picked, but wins more than items bought at the same point in the game',
-    trap_popular:   'Popular, but wins less than items bought at the same point in the game: worth questioning',
-    stat_anomaly:   'Tiny sample with a large edge over same-timing items: speculative',
     core:           'In >70% of top community builds for this hero',
     flex:           'In 30–70% of top community builds — situational pick',
     situational:    'Used in <30% of top builds — buy when needed',
@@ -3065,7 +3099,7 @@ HTML = """<!doctype html>
     const pickRate = item.pick_rate || 0;
     const hasAnnot = !!(item.annotation && item.annotation.length);
     const tagLabel = TAG_LABEL[tag] || tag.toUpperCase();
-    const tagTitle = TAG_TITLE[tag] || '';
+    const tagTitleText = tagTitle(tag, currentTagRef);
     const isSignature = !!item.signature;
     const affinity = item.affinity;
     const sigStar = isSignature
@@ -3144,7 +3178,7 @@ HTML = """<!doctype html>
           ${item.image ? imgTag(item.image, 'T' + (item.tier || '?')) : `<span class="placeholder">T${escHtml(item.tier || '?')}</span>`}
         </div>
         <div>
-          <div class="name">${sigStar}${escHtml(item.name)}<span class="tag-pill tag-${escAttr(tag)}" title="${escAttr(tagTitle)}">${escHtml(tagLabel)}</span>${pickBar}</div>
+          <div class="name">${sigStar}${escHtml(item.name)}<span class="tag-pill tag-${escAttr(tag)}" title="${escAttr(tagTitleText)}">${escHtml(tagLabel)}</span>${pickBar}</div>
           <div class="meta">
             <span class="cat-pill cat-${escAttr(cat)}">${escHtml(cat)}</span>
             ${cdBadge}${imbBadge}
