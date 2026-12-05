@@ -234,8 +234,8 @@ def score(
     wins: int, matches: int,
     prior: ItemPrior | None,
     baseline_wr: float,
-    conservative: bool = False,
-    z: float = 1.645,  # one-sided 95% LB
+    conservative: bool = True,
+    z: float = 1.96,  # same as wilson_lb, so the two lower bounds compare like for like
 ) -> float:
     """Score one (hero, item) cell under the hierarchical model.
 
@@ -260,13 +260,19 @@ def score(
 def make_score_fn(
     priors: dict[int, ItemPrior],
     baseline_wr: float,
-    conservative: bool = False,
+    conservative: bool = True,
 ) -> Callable[[int, int, int], float]:
     """Build a (wins, matches, item_id) -> score closure that
     `build_hero_output.build_candidates` can use as its `score_fn`.
 
     `baseline_wr` is the hero's baseline WR in the current slice — it
     parameterizes the closure, so one closure is bound per hero.
+
+    Scores are posterior lower bounds by default (review M3). The posterior
+    MEAN used to be the default, and comparing it with Wilson's lower bound
+    credited pooling with the gap between a mean and a bound: in-sample on
+    patch 11-04 the raw mean scores 6.48pp, the posterior mean 6.36, the
+    posterior LB 5.91 and Wilson LB 5.82.
     """
     def _score(wins: int, matches: int, item_id: int) -> float:
         return score(wins, matches, priors.get(item_id), baseline_wr, conservative)
