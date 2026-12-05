@@ -1007,34 +1007,23 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
         h = hashlib.sha1(",".join(str(a) for a in fp).encode()).hexdigest()[:10]
         return resolutions_dir / f"{hid}_{slice_label}_{h}.json"
 
-    def _resolution_status(slice_label: str, fp: tuple) -> tuple[str, int | None]:
-        """(resolution, matching_account_count) for the page, read from the
-        resolver's own record. "resolved_empty" means it ran and came back
-        with no items (often 0 matching accounts); it doesn't re-run those,
-        so the page mustn't call them pending. A file it can't read counts
-        as pending."""
-        path = _resolution_path(slice_label, fp)
-        if not path.exists() or path.stat().st_size < 2:
-            return "pending", None
-        try:
-            with open(path, encoding="utf-8") as f:
-                res = json.load(f)
-        except Exception:
-            return "pending", None
-        n = res.get("matching_account_count")
-        return ("resolved" if res.get("items") else "resolved_empty"), n
+    # Mirrors match_archetype_resolver.status_of (inlined: importing the
+    # resolver pulls in the fetch stack). Files written since the resolver's
+    # explicit-status contract carry `status`; older ones are derived.
+    MIN_FINGERPRINT_MATCHES = 30
 
-    def _resolution_fields(slice_label: str, fp: tuple, resolved) -> dict:
-        """The page's resolution fields for one match-only bucket. Items that
-        didn't survive this mode's filtering (a classic run on a file
-        without classic items) count as pending, not empty."""
-        status, n_accounts = _resolution_status(slice_label, fp)
-        return {"resolution": ("resolved" if resolved else
-                               "resolved_empty" if status == "resolved_empty" else "pending"),
-                "matching_account_count": n_accounts}
+    def _status_of(res: dict) -> str:
+        if res.get("status") in ("resolved", "thin", "no_match"):
+            return res["status"]
+        if not res.get("items"):
+            return "no_match"
+        if (res.get("total_matches_in_fingerprint") or 0) < MIN_FINGERPRINT_MATCHES:
+            return "thin"
+        return "resolved"
 
-    def _load_resolved_items(slice_label: str, fp: tuple) -> list | None:
-        """Return decorated picks from a cached resolver run, or None."""
+    def _read_resolution(slice_label: str, fp: tuple) -> dict | None:
+        """The resolver's record for this fingerprint, or None if there is
+        none yet (or it can't be read): the page calls that pending."""
         if not resolutions_dir.exists():
             return None
         path = _resolution_path(slice_label, fp)
@@ -1042,8 +1031,41 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             return None
         try:
             with open(path, encoding="utf-8") as f:
-                res = json.load(f)
+                return json.load(f)
         except Exception:
+            return None
+
+    def _resolution_fields(slice_label: str, fp: tuple, resolved) -> dict:
+        """The page's resolution fields for one match-only bucket:
+          resolution  "resolved" | "thin" | "no_match" | "pending"
+          resolution_final, matches_in_fingerprint, candidates_scanned,
+          matching_account_count  (the resolver's evidence, null if none)
+        "thin" files keep items for inspection, but they are never a build:
+        _load_resolved_items doesn't return them. A "resolved" file whose
+        items didn't survive this mode's filtering (a classic run on a file
+        without classic items) is reported as pending."""
+        res = _read_resolution(slice_label, fp)
+        if res is None:
+            status = "pending"
+        else:
+            status = _status_of(res)
+            if status == "resolved" and not resolved:
+                status = "pending"
+        res = res or {}
+        return {"resolution": status,
+                # None for files from before the explicit-status contract:
+                # the page only adds its "early data" note on an explicit false.
+                "resolution_final": res.get("final"),
+                "matches_in_fingerprint": res.get("total_matches_in_fingerprint"),
+                "candidates_scanned": res.get("candidates_scanned"),
+                "matching_account_count": res.get("matching_account_count")}
+
+    def _load_resolved_items(slice_label: str, fp: tuple) -> list | None:
+        """Return decorated picks from a cached resolver run, or None.
+        Only a "resolved" file is a build; "thin" ones keep their items for
+        inspection and must never reach the page."""
+        res = _read_resolution(slice_label, fp)
+        if res is None or _status_of(res) != "resolved":
             return None
         stored = res.get("items") or []
         if CLASSIC:
