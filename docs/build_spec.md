@@ -25,13 +25,14 @@ Static identity for the hero plus the four signature abilities resolved to (id, 
 
 ## `patch`
 
-The patch the analysis is scoped to. `min_unix_timestamp` is the lower bound applied to every API call. We do not set a `max_unix_timestamp` — the analysis is always against "this patch onward", which on a live patch means "this patch so far".
+The patch the analysis is scoped to. `min_unix_timestamp` is the lower bound applied to every API call. The live patch has no upper bound, so its data means "this patch so far". Once a newer patch exists, the closed patch's calls also carry `max_unix_timestamp` (its successor's start; `_paths.PATCH_MAX_TS`), but only files fetched after it closed: a file cached while the patch was live is kept as it was (see the pipeline review's H1).
 
 ## `mmr_slices`
 
-Population stats for the two skill cohorts we analyze:
+Population stats for the skill cohorts we analyze:
 - **`all_mmr`**: no MMR filter — everyone playing the patch. High sample, low signal (selection bias from low-skill noise).
-- **`high_mmr`**: `min_average_badge=91` (Phantom 1+, ~top 15–20% of player base). Lower sample, sharper signal.
+- **`high_mmr`**: `min_average_badge=91` (Phantom 1+, about 2% of matches and 4% of players in Nov 2026). Lower sample, sharper signal.
+- **`ascendant_plus`** (`min_average_badge=101`) and **`eternus_plus`** (`111`): present only when the hero has matches there.
 
 Each slice records `baseline_win_rate`, `matches`, and `players`. For Shiv: 47.05% over 296K matches at all-MMR vs 47.35% over 70K at high-MMR. (`players` is `null` for data generated after 2026-06-07 — the hero-stats endpoint dropped its unique-player count in that API revision; the page omits the figure when absent.)
 
@@ -55,8 +56,8 @@ Why these defaults:
 - **Synergy ILP at high MMR** is the strongest single answer (see `shiv_mmr_comparison.md`). Wilson loses important late-game items to the sample floor; replication misses items that aren't already in popular builds. ILP covers the full progression and respects pair-synergies.
 - **Phases** split items by mean buy time: `< 12.5 min` = early, `12.5–25 min` = mid, `> 25 min` = late. This converts a final-state list into a buy-order plan.
 - **`ap_priority_order`** is sorted by *winner-weighted* average AP, not population average. Players who win invest differently — that's the more useful signal.
-- **`best_full_order`** is the highest-win-rate complete 16-point ability sequence with sufficient sample (≥ 100 matches at high MMR). The order of upgrades, not just the count, is what matters here.
-- **`best_opener_first4`** is the highest-WR pattern for the first four ability points — the laning-phase tempo decision.
+- **`best_full_order`** is the best ability order over the first `prefix_len` points (the longest length 90% of the slice's matches reach, usually 14): ladders sharing those points are pooled and ranked by Wilson lower bound, with sufficient sample (≥ 100 matches at high MMR). `reference_win_rate` is the WR of all ladders that reached `prefix_len`, which is what its `win_rate` should be read against. Complete 15–16 point ladders aren't compared directly, because only long matches reach them (methodology.md, Ability priority).
+- **`best_opener_first4`** is the pattern for the first four ability points with the highest Wilson lower bound — the laning-phase tempo decision.
 
 ## `items` (the workings)
 
@@ -72,7 +73,7 @@ items.{slice}: {
 }
 ```
 
-Each pick contains: `category` (the item's category), `tier`, `cost`, `name`, `item_id`, `matches`, `wins`, `win_rate`, `wilson_lb`, `score` (= wilson_lb − baseline), `wr_delta_pp` (in percentage points), `avg_buy_time_s`, `phase`. Build-replication picks also carry `build_freq_weight`. The `source_builds` list shows which community builds fed the replication aggregation.
+Each pick contains: `category` (the item's category), `tier`, `cost`, `name`, `item_id`, `matches`, `wins`, `win_rate`, `wilson_lb`, `score` (= wilson_lb − the WR expected for an item bought at its `avg_buy_time_s`; wilson_lb − baseline under the classic system), `wr_delta_pp` (WR − baseline, in percentage points), `adj_delta_pp` (WR − the buy-time expectation, in pp; what the tags use), `avg_buy_time_s`, `phase`. Build-replication picks also carry `build_freq_weight` (the summed matches of the community builds listing the item or its chain). Each slice also carries `soul_budget`, the most a build in it may cost (methodology.md, Survivorship). The `source_builds` list shows which community builds fed the replication aggregation.
 
 Why three methods and not one: each captures a different signal. Wilson tells you "what wins given enough data"; ILP tells you "what wins together"; replication tells you "what real winning humans buy". Disagreements between them are diagnostic — they're how you find selection bias and missing utility items.
 
