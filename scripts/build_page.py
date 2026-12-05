@@ -2530,6 +2530,7 @@ HTML = """<!doctype html>
           ${items.some(i => i.slot)
             ? `Classic build system: ${items.length} items here (it allows up to 16: 4 weapon / 4 vitality / 4 spirit / 4 flex), with sell rows. The game has capped inventories at 12 since May 2025, so not all of these fit at once.`
             : `This is the inventory to end on: ${items.length} item${items.length === 1 ? '' : 's'}, filling the 9 slots you start with plus 1 for each enemy Walker destroyed (12 at most).`}
+          ${costCue(h, items, sliceItems, totalCost)}
           Hover any item with a community-build note to see the tooltip authors wrote about it.
         </div>
         <div class="summary-line" style="margin-top:-8px">
@@ -2563,6 +2564,22 @@ HTML = """<!doctype html>
         ${renderArchetypeAbilityLadder(activeJointArch, activeMatchArch)}
       </section>
     `;
+  }
+
+  // How much the build costs, and what that means. The total is a whole
+  // game's spend, not a starting purchase. When the payload says the
+  // optimizer capped this slice's recommended build at a soul budget
+  // (soul_budget_by_slice), that's stated too.
+  function costCue(h, items, sliceItems, totalCost) {
+    const budget = items === sliceItems ? ((h.soul_budget_by_slice || {})[mmrSlice] ?? null) : null;
+    // Worded by the actual comparison, so it never claims "inside" a budget
+    // the total exceeds.
+    const where = escHtml(SLICE_LABELS[mmrSlice] || mmrSlice);
+    const within = budget == null ? ''
+      : totalCost <= budget
+        ? `, inside the ${fmtCost(budget)} soul budget the optimizer allows at ${where}`
+        : ` (the optimizer's soul budget at ${where} is ${fmtCost(budget)})`;
+    return `All of it costs ${fmtCost(totalCost)}${within}: a target for the whole game, bought piece by piece as souls come in, with the buy times below as a guide.`;
   }
 
   function renderArchetypeAbilityLadder(jointArch, matchArch) {
