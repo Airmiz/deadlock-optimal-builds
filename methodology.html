@@ -711,10 +711,13 @@ $$
 <p>The <strong>winner premium</strong> $\overline{\text{AP}}^{\text{winners}}_a - \overline{\text{AP}}^{\text{pop}}_a$ is the cleanest "what should I do differently" signal in the dataset — a positive premium means winners invest in this ability more than the average player.</p>
 
 <h3>Best opener (first 4 points)</h3>
-<p>The ordered first-4-points pattern with highest WR over enough sample (≥400 all-MMR / ≥200 high-MMR).</p>
+<p>The ordered first-4-points pattern with the highest Wilson lower bound on its win rate, among patterns with enough sample (≥400 all-MMR / ≥200 high-MMR).</p>
 
-<h3>Best full sequence</h3>
-<p>The highest-WR complete 16-point ordering with sample ≥200 all-MMR / ≥100 high-MMR.</p>
+<h3>Most-shared opening (formerly "best full sequence")</h3>
+<p>Complete 16-point ladders can't be ranked by win rate. Only games long enough to spend every point produce one, and those are mostly won games, so a full ladder's win rate ran 67–80% at Phantom+ whatever the order was. So the page now ranks <strong>openings</strong>: the first $N$ points, where $N$ is the longest length that 90% of the slice's matches reach. Every ladder that starts that way is pooled, and the openings are ranked by their Wilson lower bound. Expect win rates near the hero's baseline, and a sequence a point or two shorter than 16.</p>
+
+<h3>Match-only max-order archetypes</h3>
+<p>The dashed tabs above the item build are max orders seen in match data but in no published template. They are sorted by how many matches play them. Each tab's lift is measured against every ladder that maxes three abilities, not against the hero's baseline, which had the same survivorship problem. The ladder shown for one is its most-played full ladder.</p>
 
 <div class="callout example">
   <strong>Shiv high-MMR ability priority.</strong>

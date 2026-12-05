@@ -214,6 +214,7 @@ HTML = """<!doctype html>
   .wr-badge.good { color: var(--good); }
   .wr-badge.bad { color: var(--bad); }
   .wr-badge.neutral { color: var(--neutral); }
+  .wr-badge.plain { color: var(--text); }  /* a WR that shouldn't read as good or bad */
   section {
     margin: 28px 0;
   }
@@ -2033,11 +2034,12 @@ HTML = """<!doctype html>
     if (pr.length) lines.push(`Ability priority: ${pr.map(a => a.name).join(' > ')}`);
     const orderLine = (label, o) => {
       if (!o || !(o.sequence_names || []).length) return;
-      const pl = o.players ? ` · ${o.players.toLocaleString()} players` : '';
+      const pl = (o.players ? ` · ${o.players.toLocaleString()} players` : '')
+               + (o.wilson_lb != null ? ` · LB ${(o.wilson_lb*100).toFixed(2)}%` : '');
       lines.push(`${label}: ${o.sequence_names.join(' → ')} (${(o.win_rate*100).toFixed(2)}% over ${o.matches.toLocaleString()} matches${pl})`);
     };
     orderLine('Best opener (first 4)', abInfo.best_opener);
-    orderLine('Best full order', abInfo.best_full);
+    orderLine(fullOrderLabels(abInfo.best_full).exportLabel, abInfo.best_full);
     if (ladder) {
       const wr = ladder.wr != null ? `${(ladder.wr*100).toFixed(2)}%` : 'n/a';
       const m = ladder.matches != null ? ` over ${ladder.matches.toLocaleString()} matches` : '';
@@ -2460,11 +2462,15 @@ HTML = """<!doctype html>
       </section>
 
       <section>
-        <h3>Best Full Ability Order</h3>
+        ${(() => {
+          const fo = fullOrderLabels(abInfo.best_full);
+          return `<h3>${fo.heading}</h3>
+            <div class="summary-line">${fo.note}</div>`;
+        })()}
         ${abInfo.best_full ? renderOrderCard(abInfo.best_full, 'full') : '<div class="summary-line">No order with sufficient sample.</div>'}
         ${abInfo.alternate_fulls && abInfo.alternate_fulls.length ? `
           <details>
-            <summary>${abInfo.alternate_fulls.length} alternate full orders</summary>
+            <summary>${abInfo.alternate_fulls.length} alternate ${abInfo.best_full && abInfo.best_full.prefix_len ? 'openings' : 'full orders'}</summary>
             ${abInfo.alternate_fulls.map(o => renderOrderCard(o, 'full-alt')).join('')}
           </details>` : ''}
       </section>
@@ -2737,17 +2743,47 @@ HTML = """<!doctype html>
     return name;
   };
 
+  // How to present the "best full order" slot. Spec 1.4 payloads carry
+  // prefix_len: the order is then the opening that ladders share for their
+  // first N points (N = the length 90% of the slice's matches reach), pooled
+  // and ranked by the Wilson lower bound. Older payloads ranked complete
+  // 15–16-point ladders by raw WR, which only games long enough to spend
+  // every point reach, and those are mostly won games, so their WR is
+  // flagged and drawn without a good/bad colour.
+  function fullOrderLabels(order) {
+    if (order && order.prefix_len) {
+      const n = order.prefix_len;
+      return {
+        heading: `Most-Shared Opening — First ${n} Ability Points`,
+        note: `Every ladder in this slice that starts with these ${n} points, pooled together, then ranked by the lower bound of its win rate, so a small sample can't top the list. ${n} points is as far as 90% of matches get. After that, players split too many ways to rank.`,
+        exportLabel: `Most-shared opening (first ${n} points)`,
+        inflated: false,
+      };
+    }
+    return {
+      heading: 'Best Full Ability Order',
+      note: 'Only games long enough to spend every point count here, and those are mostly won games, so this win rate overstates what the order itself does. Compare orders with each other, not with the hero baseline.',
+      exportLabel: 'Best full order (WR counts only games that reached every point)',
+      inflated: true,
+    };
+  }
+
   function renderOrderCard(order, kind) {
     const seq = order.sequence_names || [];
+    // Survivorship-inflated full ladders (pre-1.4 data) get a neutral badge.
+    const inflated = (kind === 'full' || kind === 'full-alt') && !order.prefix_len;
+    const badgeCls = inflated ? 'plain' : wrClass(order.win_rate);
+    const lb = order.wilson_lb != null
+      ? ` · <span title="95% Wilson lower bound on the win rate: what it's ranked by">LB ${fmtPct(order.wilson_lb)}</span>` : '';
     return `
       <div class="order-card">
         <div class="order-seq">
           ${seq.map((n,i) => `<span class="step"><span class="num">${i+1}</span>${escHtml(n)}</span>`).join('')}
         </div>
         <div class="order-stats">
-          <span class="wr-badge ${wrClass(order.win_rate)}">${fmtPct(order.win_rate)}</span>
+          <span class="wr-badge ${badgeCls}"${inflated ? ' title="Counts only games that reached every point, so it runs high"' : ''}>${fmtPct(order.win_rate)}</span>
           over <strong>${order.matches.toLocaleString()}</strong> matches
-          ${order.players ? `· ${order.players.toLocaleString()} players` : ''}
+          ${order.players ? `· ${order.players.toLocaleString()} players` : ''}${lb}
         </div>
       </div>
     `;
