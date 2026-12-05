@@ -2789,9 +2789,9 @@ HTML = """<!doctype html>
     if (order && order.prefix_len) {
       const n = order.prefix_len;
       return {
-        heading: `Most-Shared Opening — First ${n} Ability Points`,
+        heading: `Best Opening — First ${n} Ability Points`,
         note: `Every ladder in this slice that starts with these ${n} points, pooled together, then ranked by the lower bound of its win rate, so a small sample can't top the list. ${n} points is as far as 90% of matches get. After that, players split too many ways to rank. Its win rate is shown against all ladders that reached ${n} points, the like-for-like reference, rather than the hero baseline.`,
-        exportLabel: `Most-shared opening (first ${n} points)`,
+        exportLabel: `Best opening (first ${n} points, ranked by WR lower bound)`,
         inflated: false,
       };
     }
