@@ -214,6 +214,7 @@ HTML = """<!doctype html>
   .wr-badge.good { color: var(--good); }
   .wr-badge.bad { color: var(--bad); }
   .wr-badge.neutral { color: var(--neutral); }
+  .wr-badge.plain { color: var(--text); }  /* a WR that shouldn't read as good or bad */
   section {
     margin: 28px 0;
   }
@@ -832,8 +833,16 @@ HTML = """<!doctype html>
     box-sizing: border-box;
   }
   .hero-search:focus {
-    outline: none;
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
     border-color: var(--accent);
+  }
+  /* Keyboard focus ring for everything clickable: real buttons and the
+     tiles, chips and matrix cells that act as buttons. */
+  button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
+  .matrix [tabindex]:focus-visible, h2[tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .hero-search::placeholder { color: var(--text-dim); }
   .empty-filter {
@@ -1507,14 +1516,14 @@ HTML = """<!doctype html>
     </div>
     <div class="toggle-group" id="build-toggle">
       <button data-build="current" class="active" title="The current system: 12 items, the game's inventory cap, with each category close to what this hero's players carry">12 items</button>
-      <button data-build="classic" title="The old system: 16 items, 4 weapon / 4 vitality / 4 spirit / 4 flex, with sell rows. It predates the 12-slot inventory cap, but its data stays up to date">Classic 16</button>
+      <button data-build="classic" title="The old system: up to 16 items, at most 4 weapon / 4 vitality / 4 spirit / 4 flex, with sell rows. It predates the 12-slot inventory cap, but its data stays up to date">Classic</button>
     </div>
   </div>
 </header>
 <div class="mobile-backdrop" id="mobile-backdrop"></div>
 <div class="layout">
   <aside>
-    <input id="hero-search" class="hero-search" type="search" placeholder="Search heroes…" autocomplete="off">
+    <input id="hero-search" class="hero-search" type="search" placeholder="Search heroes…" aria-label="Search heroes" autocomplete="off">
     <div class="sort" id="sort-buttons">
       <button data-sort="alpha" class="active">A–Z</button>
       <button data-sort="tier">By WR</button>
@@ -1530,6 +1539,66 @@ HTML = """<!doctype html>
 <script id="page-data" type="application/json">__DATA__</script>
 <script>
   const DATA = JSON.parse(document.getElementById('page-data').textContent);
+
+  // One escaper for text and attribute contexts alike. `&` goes first so the
+  // entities produced after it aren't double-escaped, and both quote kinds are
+  // covered because player-written build names land inside quoted attributes.
+  // Every string from the payload goes through it before reaching innerHTML,
+  // API names included: they're third-party text too. Defined first because
+  // the header is rendered before the rest of the script runs.
+  const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const escAttr = escHtml;
+
+  // A missing or broken icon becomes the same placeholder everywhere: an SVG
+  // tile with a short label ("T3", a hero's initial), drawn into the <img>
+  // itself so each spot's sizing CSS keeps applying. The label travels in
+  // data-ph, escaped, never inside the handler's own JS.
+  function placeholderSrc(label) {
+    const t = String(label ?? '?').slice(0, 3).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#1c2230"/>' +
+      '<text x="20" y="25" font-family="sans-serif" font-size="13" font-weight="700" fill="#8b94a3" text-anchor="middle">' + t + '</text></svg>');
+  }
+  function imgFallback(img) {
+    img.onerror = null;
+    img.src = placeholderSrc(img.dataset.ph);
+  }
+  // `attrs` is markup written in this file (class, style, loading), never data.
+  function imgTag(src, label, attrs = '') {
+    return src
+      ? `<img src="${escAttr(src)}" ${attrs} alt="" data-ph="${escAttr(label)}" onerror="imgFallback(this)">`
+      : `<img src="${placeholderSrc(label)}" ${attrs} alt="">`;
+  }
+
+  // Toggle groups: the active button is both styled and announced.
+  function setPressed(groupSel, isOn) {
+    document.querySelectorAll(groupSel + ' button').forEach(b => {
+      const on = !!isOn(b);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  // Keyboard use of the tiles, chips and matrix cells that act as buttons
+  // (role="button" on a div). Enter or Space clicks them. Their click
+  // handlers re-render the panel, which drops focus, so focus goes back to
+  // the element with the same data-focus-key in the new markup, or to the
+  // hero heading when the click navigated somewhere else (a matrix jump).
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target;
+    if (!el || el.getAttribute?.('role') !== 'button' || el.tagName === 'BUTTON') return;
+    e.preventDefault();
+    const fk = el.dataset.focusKey;
+    el.click();
+    const again = fk && document.querySelector(`[data-focus-key="${CSS.escape(fk)}"]`);
+    if (again) again.focus();
+    else if (!document.activeElement || document.activeElement === document.body) {
+      const head = document.querySelector('#main h2[tabindex], #main h3');
+      if (head) { if (!head.hasAttribute('tabindex')) head.setAttribute('tabindex', '-1'); head.focus(); }
+    }
+  });
 
   let activePatchId = DATA.default_patch;
   let activePatch = DATA.patches[activePatchId];
@@ -1562,11 +1631,10 @@ HTML = """<!doctype html>
   const counterEnemiesByHero = {};
   function counterKey(heroId) { return activePatchId + ':' + heroId; }
 
-  // Build the patch-toggle buttons, newest first. The payload normally
-  // carries a single patch (the current one) — older patches stay in the
-  // repo as data but aren't shipped — so the toggle is hidden rather than
-  // rendered as one dead button. It reappears on its own if a payload ever
-  // ships history again.
+  // Build the patch-toggle buttons, newest first. The payload carries the
+  // current patch plus, when one qualifies, an older reference patch (see
+  // build_page_data.py). With only one patch the toggle is hidden rather
+  // than rendered as one dead button.
   const patchIds = Object.keys(DATA.patches)
     .sort((a, b) => (DATA.patches[a].min_unix_timestamp || 0) - (DATA.patches[b].min_unix_timestamp || 0))
     .reverse();
@@ -1593,7 +1661,7 @@ HTML = """<!doctype html>
       const tag = i === 0
         ? ' <span style="color:var(--good);font-size:9px;margin-left:3px">NEW</span>'
         : ' <span style="color:var(--text-dim);font-size:9px;margin-left:3px">' + nStr + '</span>';
-      return `<button data-patch="${pid}" class="${cls}" title="${tip}">${p.title}${tag}</button>`;
+      return `<button data-patch="${escAttr(pid)}" class="${cls}" aria-pressed="${pid === activePatchId}" title="${escAttr(tip)}">${escHtml(p.title)}${tag}</button>`;
     }).join('');
   }
 
@@ -1603,7 +1671,9 @@ HTML = """<!doctype html>
   // now". Past a day and a half it turns amber as an explicit staleness
   // signal — the refresh runs every 12 hours, so that only happens if
   // something is broken.
-  (function renderLastUpdated() {
+  // Re-run every minute so a tab left open keeps aging, and turns amber on
+  // schedule, instead of freezing at whatever it said on load.
+  function renderLastUpdated() {
     const el = document.getElementById('last-updated');
     if (!el) return;
     const iso = el.dataset.generated;
@@ -1625,11 +1695,14 @@ HTML = """<!doctype html>
     el.title = 'Data last changed ' + iso +
                (stale ? ' — the refresh pipeline may be stalled' : '');
     if (stale) el.style.color = 'var(--accent)';
-  })();
+  }
+  renderLastUpdated();
+  setInterval(renderLastUpdated, 60000);
 
   // Slice short-codes ↔ display labels. Kept in one place so renderers
   // and the empty-state messaging stay consistent.
   const SLICE_LABELS = { all: 'All MMR', high: 'Phantom+', asc: 'Ascendant+', eter: 'Eternus+' };
+  const SLICE_ORDER = ['eter', 'asc', 'high', 'all'];
 
   // True if at least one hero on the active patch has a BUILD for this slice.
   // Higher-rank slices are sometimes empty on a freshly-released patch, and a
@@ -1658,7 +1731,7 @@ HTML = """<!doctype html>
   // and move off the selected slice if it is one of them.
   function refreshMmrToggleAvailability() {
     mmrSlice = sliceFrom(preferredSlice);
-    document.querySelectorAll('#mmr-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mmr === mmrSlice));
+    setPressed('#mmr-toggle', b => b.dataset.mmr === mmrSlice);
     document.querySelectorAll('#mmr-toggle button').forEach(b => {
       const has = patchHasSliceData(b.dataset.mmr);
       b.disabled = !has;
@@ -1680,7 +1753,7 @@ HTML = """<!doctype html>
       freshness = ` · <span style="color:var(--accent)">young patch (${(totalMatches/1000).toFixed(0)}K matches)</span>`;
     }
     document.getElementById('patch-info').innerHTML =
-      activePatchId + ' — ' + activePatch.title + '  ·  ' + activePatch.heroes.length + ' heroes' + freshness;
+      escHtml(activePatchId) + ' — ' + escHtml(activePatch.title) + '  ·  ' + activePatch.heroes.length + ' heroes' + freshness;
     refreshMmrToggleAvailability();
   }
   updatePatchInfo();
@@ -1829,9 +1902,14 @@ HTML = """<!doctype html>
       const wr = sliceData.wr;
       const cls = wr == null ? '' : wrClass(wr);
       const hasData = sliceData.matches > 0;
+      div.tabIndex = 0;
+      div.setAttribute('role', 'button');
+      div.setAttribute('aria-pressed', h.id === selectedHeroId ? 'true' : 'false');
+      div.setAttribute('aria-label', `${h.name}, ${hasData ? fmtPct(wr) + ' win rate' : 'no data'}`);
+      div.dataset.focusKey = 'hero:' + h.id;
       div.innerHTML = `
-        <img src="${h.image || ''}" loading="lazy" onerror="this.style.opacity=0.2" ${hasData ? '' : 'style="opacity:0.4"'}>
-        <div class="name">${h.name}</div>
+        ${imgTag(h.image, h.name.charAt(0), `loading="lazy"${hasData ? '' : ' style="opacity:0.4"'}`)}
+        <div class="name">${escHtml(h.name)}</div>
         <div class="wr ${cls}">${hasData ? fmtPct(wr) : '—'}</div>
       `;
       div.addEventListener('click', () => selectHero(h.id));
@@ -1851,27 +1929,73 @@ HTML = """<!doctype html>
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  // Plain-text export for the active build (current hero, MMR, archetype).
+  // The build the hero view is showing, as one object. renderMain and the
+  // clipboard export both read it, so what gets copied is what's on screen.
+  // Which items show, in priority order:
+  //   joint archetype (§3.6, items from published templates)
+  //   > match-only archetype with resolved items (the resolver finds the
+  //     accounts that run this priority and aggregates their item stats)
+  //   > legacy item-set archetype
+  //   > the slice's recommended build.
+  // A match-only archetype WITHOUT resolved items keeps the slice's items and
+  // contributes only its ability ladder; the caveat note says so.
+  // Legacy archetypes are addressed by their raw index in
+  // archetypes.clusters, so a filter in the panel can't shift which one opens.
+  function activeBuildFor(h) {
+    const key = jointArchKey(h.id, mmrSlice);
+    const clusters = (h.archetypes && h.archetypes.clusters) || [];
+    const activeArchIdx = activeArchetypeIdxByHero[h.id];
+    const legacy = activeArchIdx != null ? clusters[activeArchIdx] : null;
+    const activeArch = legacy && legacy.build && legacy.build.length ? legacy : null;
+    const jointArchsForSlice = (h.joint_archetypes_by_slice && h.joint_archetypes_by_slice[mmrSlice]) || [];
+    const activeJointArchId = activeJointArchByHeroSlice[key];
+    const activeJointArch = activeJointArchId != null
+      ? (jointArchsForSlice.find(a => a.archetype_id === activeJointArchId) || null)
+      : null;
+    const matchArchsForSlice = (h.match_only_archetypes_by_slice && h.match_only_archetypes_by_slice[mmrSlice]) || [];
+    const activeMatchArchIdx = activeMatchArchByHeroSlice[key];
+    const activeMatchArch = activeMatchArchIdx != null ? (matchArchsForSlice[activeMatchArchIdx] || null) : null;
+    const matchResolved = !!activeMatchArch && matchArchStatus(activeMatchArch) === 'resolved';
+    const sliceItems = (h.items_by_slice || {})[mmrSlice] || [];
+    let items, variant;
+    if (activeJointArch) {
+      items = activeJointArch.items;
+      variant = `Max ${activeJointArch.fingerprint_ability_names.join(' → ')} archetype (community templates)`;
+    } else if (matchResolved) {
+      items = activeMatchArch.items;
+      variant = `Max ${activeMatchArch.fingerprint_ability_names.join(' → ')} archetype (match-resolved items)`;
+    } else if (activeArch) {
+      items = activeArch.build;
+      variant = `${activeArch.label} archetype build`;
+    } else {
+      items = sliceItems;
+      variant = activeMatchArch
+        ? `Recommended items with the max ${activeMatchArch.fingerprint_ability_names.join(' → ')} ability ladder`
+        : 'Recommended build · synergy ILP';
+    }
+    // The archetype's own ability ladder, shown under the item phases.
+    let ladder = null;
+    if (activeJointArch && (activeJointArch.modal_full_ladder_names || []).length) {
+      ladder = { names: activeJointArch.modal_full_ladder_names,
+                 wr: activeJointArch.mean_win_rate, matches: activeJointArch.total_matches, players: null };
+    } else if (activeMatchArch && (activeMatchArch.best_full_ladder_names || []).length) {
+      ladder = { names: activeMatchArch.best_full_ladder_names,
+                 wr: activeMatchArch.best_full_ladder_wr, matches: activeMatchArch.best_full_ladder_matches,
+                 players: activeMatchArch.best_full_ladder_players };
+    }
+    return { activeArch, activeArchIdx: activeArch ? activeArchIdx : null,
+             jointArchsForSlice, activeJointArch, matchArchsForSlice, activeMatchArch,
+             sliceItems, items, variant, ladder,
+             abInfo: (h.ability_orders || {})[mmrSlice] || {} };
+  }
+
+  // Plain-text export of exactly what the hero view shows (activeBuildFor):
+  // the same items, the same slice's ability priority and orders, and the
+  // open archetype's ladder when there is one.
   function buildExportText(hero) {
-    // Selection order matches renderMain: joint archetype (§3.6) > legacy
-    // item-set archetype > slice default.
-    const jointArchs = (hero.joint_archetypes_by_slice && hero.joint_archetypes_by_slice[mmrSlice]) || [];
-    const jointArchId = activeJointArchByHeroSlice[jointArchKey(hero.id, mmrSlice)];
-    const activeJoint = jointArchId != null ? jointArchs.find(a => a.archetype_id === jointArchId) : null;
-    const items = activeJoint
-      ? activeJoint.items
-      : (activeArchetypeIdxByHero[hero.id] != null
-          ? (() => {
-              const meaningful = (hero.archetypes && hero.archetypes.clusters || []).filter(c => c.build_count >= 2 && c.build);
-              return meaningful[activeArchetypeIdxByHero[hero.id]].build;
-            })()
-          : hero.items_by_slice[mmrSlice]);
+    const view = activeBuildFor(hero);
+    const { items, variant, abInfo, ladder } = view;
     const total = items.reduce((s, i) => s + (i.cost || 0), 0);
-    const variant = activeJoint
-      ? `${activeJoint.fingerprint_ability_names.join(' / ')} archetype (§3.6 joint optimization)`
-      : (activeArchetypeIdxByHero[hero.id] != null
-          ? `${(hero.archetypes.clusters.filter(c => c.build_count >= 2 && c.build)[activeArchetypeIdxByHero[hero.id]] || {}).label} archetype build`
-          : 'Recommended build · synergy ILP');
     const phaseFromBuyMin = (m) => m < 12.5 ? 'EARLY' : m < 25 ? 'MID' : 'LATE';
     const phaseLabels = { EARLY: 'EARLY (laning · ≤12.5 min)', MID: 'MID (mid game · 12.5–25 min)', LATE: 'LATE (late game · 25+ min)' };
 
@@ -1905,18 +2029,22 @@ HTML = """<!doctype html>
       lines.push('');
     }
 
-    // Ability priority + best opener (from recommended view, applies regardless of build)
-    const ab = hero.recommended.abilities;
-    if (ab.ap_priority_order && ab.ap_priority_order.length) {
-      lines.push(`Ability priority: ${ab.ap_priority_order.join(' > ')}`);
-    }
-    if (ab.best_opener_first4 && ab.best_opener_first4.sequence_names) {
-      const op = ab.best_opener_first4;
-      lines.push(`Best opener (first 4): ${op.sequence_names.join(' → ')} (${(op.win_rate*100).toFixed(2)}% over ${op.matches.toLocaleString()} matches)`);
-    }
-    if (ab.best_full_order && ab.best_full_order.sequence_names) {
-      const f = ab.best_full_order;
-      lines.push(`Best full sequence: ${f.sequence_names.join(' → ')} (${(f.win_rate*100).toFixed(2)}% over ${f.matches.toLocaleString()} matches)`);
+    // Ability sections, from the same slice data the page renders.
+    const pr = abInfo.priority || [];
+    if (pr.length) lines.push(`Ability priority: ${pr.map(a => a.name).join(' > ')}`);
+    const orderLine = (label, o) => {
+      if (!o || !(o.sequence_names || []).length) return;
+      const pl = (o.players ? ` · ${o.players.toLocaleString()} players` : '')
+               + (o.reference_win_rate != null ? ` · ${(o.win_rate - o.reference_win_rate) >= 0 ? '+' : ''}${((o.win_rate - o.reference_win_rate)*100).toFixed(1)}pp vs all ladders that reached ${o.prefix_len || o.sequence_names.length} points` : '')
+               + (o.wilson_lb != null ? ` · LB ${(o.wilson_lb*100).toFixed(2)}%` : '');
+      lines.push(`${label}: ${o.sequence_names.join(' → ')} (${(o.win_rate*100).toFixed(2)}% over ${o.matches.toLocaleString()} matches${pl})`);
+    };
+    orderLine('Best opener (first 4)', abInfo.best_opener);
+    orderLine(fullOrderLabels(abInfo.best_full).exportLabel, abInfo.best_full);
+    if (ladder) {
+      const wr = ladder.wr != null ? `${(ladder.wr*100).toFixed(2)}%` : 'n/a';
+      const m = ladder.matches != null ? ` over ${ladder.matches.toLocaleString()} matches` : '';
+      lines.push(`Archetype ability order: ${ladder.names.join(' → ')} (${wr}${m})`);
     }
     lines.push('');
     lines.push(`Source: ${DATA.data_source} · spec ${DATA.spec_version}`);
@@ -2044,7 +2172,7 @@ HTML = """<!doctype html>
         counterEnemiesByHero[k] = set;
       }
       viewMode = 'detail';
-      document.querySelectorAll('#view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === 'detail'));
+      setPressed('#view-toggle', b => b.dataset.view === 'detail');
       renderHeroGrid();
       renderMain();
       return;
@@ -2067,30 +2195,47 @@ HTML = """<!doctype html>
     }
   });
 
+  // Arrow keys move through the matrix grid; Tab only stops on the row and
+  // column heads, so the 1,900 cells don't each need a tab stop.
+  document.addEventListener('keydown', e => {
+    const dirs = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+    if (!dirs[e.key]) return;
+    const grid = e.target.closest && e.target.closest('.matrix');
+    if (!grid || e.target.parentElement !== grid) return;
+    const cells = Array.from(grid.children);
+    const cols = parseInt(grid.dataset.cols, 10);
+    const i = cells.indexOf(e.target);
+    const [dr, dc] = dirs[e.key];
+    const r = Math.floor(i / cols) + dr, c = (i % cols) + dc;
+    if (r < 0 || c < 0 || c >= cols || r * cols + c >= cells.length) return;
+    e.preventDefault();
+    cells[r * cols + c].focus();
+  });
+
   function renderMatrix() {
     const main = document.getElementById('main');
-    const counters = activePatch.counters || {};
+    const matchups = activePatch.matchups || {};
     const heroes = [...activePatch.heroes].sort((a,b) => a.name.localeCompare(b.name));
-    const itemsDict = activePatch.items_dict || {};
-    if (Object.keys(counters).length === 0) {
+    if (Object.keys(matchups).length === 0) {
       main.innerHTML = `<div class="empty-state"><p>No matchup data on this patch yet.</p>
-        <p style="font-size:13px;margin-top:8px">The matchup matrix needs the counter-pick data fetched per (hero, enemy) pair. The new patch (${escHtml(activePatch.title)}) is too thin for that yet — switch to the older patch in the header to see the matrix.</p></div>`;
+        <p style="font-size:13px;margin-top:8px">The matchup matrix needs the counter-pick data fetched per (hero, enemy) pair. ${escHtml(activePatch.title)} is too new for that yet${patchIds.length > 1 ? ' — switch to the other patch in the header to see the matrix' : ''}.</p></div>`;
       return;
     }
 
-    // Per-(hero,enemy) aggregate signal: sum of all delta_pp values
+    // Per-(hero, enemy) matchup: the hero's win rate against that enemy
+    // minus its win rate overall, in pp (patch.matchups, computed in
+    // build_page_data.compute_counters_for_patch). Summing the counter-item
+    // deltas doesn't rank matchups: those are net of the matchup by design.
     const signal = {};
     let maxAbs = 1;
     for (const h of heroes) {
-      const hList = counters[h.id] || counters[String(h.id)] || {};
       signal[h.id] = {};
       for (const e of heroes) {
         if (e.id === h.id) continue;
-        const list = hList[e.id] || hList[String(e.id)];
-        if (!list) continue;
-        const s = list.reduce((acc, c) => acc + (c.delta_pp || 0), 0);
-        signal[h.id][e.id] = s;
-        if (Math.abs(s) > maxAbs) maxAbs = Math.abs(s);
+        const m = matchupFor(h.id, e.id);
+        if (!m) continue;
+        signal[h.id][e.id] = m.delta_pp;
+        if (Math.abs(m.delta_pp) > maxAbs) maxAbs = Math.abs(m.delta_pp);
       }
     }
 
@@ -2106,29 +2251,31 @@ HTML = """<!doctype html>
 
     // Build the grid as one flat sequence of items: corner, col-headers, then row-by-row
     const cellsHtml = [];
-    cellsHtml.push(`<div class="corner">vs →<br>↓ you</div>`);
+    cellsHtml.push(`<div class="corner" tabindex="-1">vs →<br>↓ you</div>`);
     for (const e of heroes) {
-      cellsHtml.push(`<div class="col-head" data-jump-enemy="${e.id}" title="${escAttr(e.name)}">
-        <img src="${e.image || ''}" loading="lazy">
+      cellsHtml.push(`<div class="col-head" data-jump-enemy="${e.id}" title="${escAttr(e.name)}"
+        role="button" tabindex="0" aria-label="Add ${escAttr(e.name)} as an enemy for the selected hero">
+        ${imgTag(e.image, e.name.charAt(0), 'loading="lazy"')}
       </div>`);
     }
     for (const h of heroes) {
-      cellsHtml.push(`<div class="row-head" data-jump-hero="${h.id}" title="${escAttr(h.name)}">
-        <img src="${h.image || ''}" loading="lazy">
+      cellsHtml.push(`<div class="row-head" data-jump-hero="${h.id}" title="${escAttr(h.name)}"
+        role="button" tabindex="0" aria-label="Open ${escAttr(h.name)}">
+        ${imgTag(h.image, h.name.charAt(0), 'loading="lazy"')}
         <span class="lbl">${escHtml(h.name)}</span>
       </div>`);
       for (const e of heroes) {
         if (e.id === h.id) {
-          cellsHtml.push(`<div class="matrix-cell diag">—</div>`);
+          cellsHtml.push(`<div class="matrix-cell diag" tabindex="-1">—</div>`);
           continue;
         }
         const s = signal[h.id]?.[e.id];
         if (s == null) {
-          cellsHtml.push(`<div class="matrix-cell empty" title="No data">·</div>`);
+          cellsHtml.push(`<div class="matrix-cell empty" title="No data" tabindex="-1">·</div>`);
         } else {
           cellsHtml.push(`<div class="matrix-cell" style="${cellColor(s)}"
-            data-jump-hero="${h.id}" data-jump-enemy="${e.id}"
-            title="${escAttr(h.name)} vs ${escAttr(e.name)}: ${s > 0 ? '+' : ''}${s.toFixed(1)}pp">${s > 0 ? '+' : ''}${s.toFixed(0)}</div>`);
+            data-jump-hero="${h.id}" data-jump-enemy="${e.id}" role="button" tabindex="-1"
+            title="${escAttr(h.name)} vs ${escAttr(e.name)}: ${s > 0 ? '+' : ''}${s.toFixed(1)}pp win rate vs ${escAttr(h.name)}'s usual (estimated from item records)">${s > 0 ? '+' : ''}${s.toFixed(0)}</div>`);
         }
       }
     }
@@ -2138,14 +2285,15 @@ HTML = """<!doctype html>
       <div class="matrix-container">
         <h3 style="margin-top:0">Hero Matchup Matrix — ${escHtml(activePatch.title)}</h3>
         <div class="matrix-intro">
-          Each cell is the <strong>aggregate matchup signal</strong> for (your hero) vs (enemy hero):
-          sum of per-item win-rate deltas across the cached counter data.
-          <span style="color:var(--good)">Green</span> = your hero generally wins this matchup;
-          <span style="color:var(--bad)">red</span> = you struggle vs them.
+          Each cell is <strong>how (your hero) does against (enemy hero)</strong>, in percentage points, at Phantom+,
+          estimated from item records: the win rate of your hero's held upgrades in matches against that enemy minus
+          their win rate overall. A match counts once per upgrade held, so long games weigh a little more.
+          <span style="color:var(--good)">Green</span> = your hero wins this matchup more often than usual;
+          <span style="color:var(--bad)">red</span> = less often.
           Click any cell to switch to detail view with that hero selected and the enemy pre-added to the counter panel.
           Click a row label or column header to jump to that hero's detail view.
         </div>
-        <div class="matrix" style="grid-template-columns: 100px repeat(${heroes.length}, 28px)">
+        <div class="matrix" role="group" aria-label="Matchup matrix: Tab between hero headers, arrow keys to move between cells" data-cols="${colCount}" style="grid-template-columns: 100px repeat(${heroes.length}, 28px)">
           ${cellsHtml.join('')}
         </div>
         <div class="matrix-legend">
@@ -2170,68 +2318,37 @@ HTML = """<!doctype html>
       return;
     }
 
-    // Determine active build: either the recommended (default) or the
-    // user-selected archetype's composite build for this hero.
-    const activeArchIdx = activeArchetypeIdxByHero[h.id];
-    const meaningfulArchs = (h.archetypes && h.archetypes.clusters || []).filter(c => c.build_count >= 2 && c.build);
-    const activeArch = (activeArchIdx != null) ? meaningfulArchs[activeArchIdx] : null;
-    // Methodology review §3.6: joint item+ability archetypes for the current slice.
-    // Selecting one swaps both the items AND the ability priority below.
-    // In v1 (classic) mode these arrays are forced empty so no
-    // archetype state can leak into the rendering even if the user
-    // previously selected a tab in v2.
-    const jointArchsForSlice = (h.joint_archetypes_by_slice && h.joint_archetypes_by_slice[mmrSlice]) || [];
-    const activeJointArchId = activeJointArchByHeroSlice[jointArchKey(h.id, mmrSlice)];
-    const activeJointArch = (activeJointArchId != null)
-      ? jointArchsForSlice.find(a => a.archetype_id === activeJointArchId)
-      : null;
-    // Match-only ability-priority archetypes (raw match data, no template items).
-    const matchArchsForSlice = (h.match_only_archetypes_by_slice && h.match_only_archetypes_by_slice[mmrSlice]) || [];
-    const activeMatchArchIdx = activeMatchArchByHeroSlice[jointArchKey(h.id, mmrSlice)];
-    const activeMatchArch = (activeMatchArchIdx != null) ? matchArchsForSlice[activeMatchArchIdx] : null;
-    // Get build for current MMR slice (or the active archetype's composite).
-    // If the slice is empty for THIS hero (e.g. Eternus+ on a niche hero),
-    // show an explicit empty-state instead of a blank build column.
-    const sliceItems = h.items_by_slice[mmrSlice] || [];
+    // The build on screen, shared with the clipboard export so the two can't
+    // disagree (see activeBuildFor).
+    const view = activeBuildFor(h);
+    const { activeArch, activeArchIdx, jointArchsForSlice, activeJointArch,
+            matchArchsForSlice, activeMatchArch, sliceItems, items } = view;
     const sliceMeta = h.mmr[mmrSlice] || {};
-    const sliceEmpty = !activeArch && sliceItems.length === 0;
-    if (sliceEmpty) {
-      // Pick a fallback slice with data so we can still show the hero header
-      const fallback = effectiveSlice();
+    // If the slice is empty for THIS hero (e.g. Eternus+ on a niche hero),
+    // show an explicit empty-state instead of a blank build column. This
+    // holds even with an item-set archetype open: those builds aren't
+    // per-slice, and the header would otherwise show the empty slice's
+    // tiny-sample WR as if it described them.
+    if (sliceItems.length === 0) {
+      const withBuild = SLICE_ORDER.filter(s => ((h.items_by_slice || {})[s] || []).length > 0);
+      const suggest = withBuild.length
+        ? `Try ${withBuild.map(s => SLICE_LABELS[s]).join(' or ')}, where ${escHtml(h.name)} has a build on this patch.`
+        : `${escHtml(h.name)} has no build in any rank slice on this patch yet.`;
       main.innerHTML = `
         <div class="hero-header">
-          <img src="${h.image || ''}" class="hero-portrait" onerror="this.style.opacity=0.2">
+          ${imgTag(h.image, h.name.charAt(0), 'class="hero-portrait"')}
           <div class="hero-title">
-            <h2>${h.name}</h2>
+            <h2>${escHtml(h.name)}</h2>
             <div class="stats">
               <div class="stat" style="color:var(--text-dim)">Insufficient ${SLICE_LABELS[mmrSlice]} data on ${escHtml(activePatch.title)}${sliceMeta.matches ? ` (${sliceMeta.matches.toLocaleString()} matches, below threshold)` : ''}.</div>
             </div>
           </div>
         </div>
         <div class="empty-state" style="margin-top:18px">
-          <p><strong>No build available at ${SLICE_LABELS[mmrSlice]}</strong> for ${h.name} on ${escHtml(activePatch.title)}.</p>
-          <p style="font-size:13px;margin-top:8px;color:var(--text-dim)">Higher-rank slices need a few thousand matches per hero before the optimizer has anything to chew on. Try ${SLICE_LABELS.all} for now — the data tap-tap-taps in over the patch's lifetime.</p>
+          <p><strong>No build available at ${SLICE_LABELS[mmrSlice]}</strong> for ${escHtml(h.name)} on ${escHtml(activePatch.title)}.</p>
+          <p style="font-size:13px;margin-top:8px;color:var(--text-dim)">Higher-rank slices need a few thousand matches per hero before the optimizer has anything to work with. ${suggest}</p>
         </div>`;
       return;
-    }
-    // Build selection priority:
-    //   joint archetype (§3.6, items from published templates)
-    //   > match-only archetype with resolved items (the resolver script
-    //     finds the actual accounts who run this priority and aggregates
-    //     their item-stats)
-    //   > legacy item-set archetype
-    //   > slice default.
-    // Match-only archetypes WITHOUT resolved items fall through to the
-    // slice default and rely on the caveat banner above to explain.
-    let items;
-    if (activeJointArch) {
-      items = activeJointArch.items;
-    } else if (activeMatchArch && activeMatchArch.items && activeMatchArch.items.length) {
-      items = activeMatchArch.items;
-    } else if (activeArch) {
-      items = activeArch.build;
-    } else {
-      items = sliceItems;
     }
 
     // Build "events" — each phase column contains the buy events that happen
@@ -2306,19 +2423,20 @@ HTML = """<!doctype html>
     for (const e of events) byPhase[e.phase].push(e);
     for (const ph in byPhase) byPhase[ph].sort((a,b) => a.buy_min - b.buy_min);
     const totalCost = items.reduce((s,i) => s + (i.cost||0), 0);
+    currentTagRef = tagReference(h);
     const spikeProgress = computeSpikeProgress(items);
     const sigCount = items.filter(i => i.signature).length;
 
     // Ability data for current slice
-    const abInfo = h.ability_orders[mmrSlice];
+    const abInfo = view.abInfo;
     const slice = h.mmr[mmrSlice];
     const wr = slice.wr;
 
     main.innerHTML = `
       <div class="hero-header">
-        <img src="${h.image || ''}" class="hero-portrait" onerror="this.style.opacity=0.2">
+        ${imgTag(h.image, h.name.charAt(0), 'class="hero-portrait"')}
         <div class="hero-title">
-          <h2>${h.name}</h2>
+          <h2 tabindex="-1">${escHtml(h.name)}</h2>
           <div class="stats">
             <div class="stat"><strong>Baseline WR:</strong> <span class="wr-badge ${wrClass(wr)}">${fmtPct(wr)}</span></div>
             <div class="stat"><strong>Sample:</strong> ${slice.matches.toLocaleString()} matches${slice.players ? ` · ${slice.players.toLocaleString()} players` : ''}</div>
@@ -2347,11 +2465,15 @@ HTML = """<!doctype html>
       </section>
 
       <section>
-        <h3>Best Full Ability Order</h3>
+        ${(() => {
+          const fo = fullOrderLabels(abInfo.best_full);
+          return `<h3>${fo.heading}</h3>
+            <div class="summary-line">${fo.note}</div>`;
+        })()}
         ${abInfo.best_full ? renderOrderCard(abInfo.best_full, 'full') : '<div class="summary-line">No order with sufficient sample.</div>'}
         ${abInfo.alternate_fulls && abInfo.alternate_fulls.length ? `
           <details>
-            <summary>${abInfo.alternate_fulls.length} alternate full orders</summary>
+            <summary>${abInfo.alternate_fulls.length} alternate ${abInfo.best_full && abInfo.best_full.prefix_len ? 'openings' : 'full orders'}</summary>
             ${abInfo.alternate_fulls.map(o => renderOrderCard(o, 'full-alt')).join('')}
           </details>` : ''}
       </section>
@@ -2377,10 +2499,11 @@ HTML = """<!doctype html>
       <section>
         <h3>Matchup Counter Picks</h3>
         <div class="summary-line">
-          Click enemy heroes you'll be facing — the panel below ranks items by their
-          aggregated win-rate delta vs the baseline build for those matchups.
-          <strong style="color:var(--good)">Green</strong> = buy this when facing them,
-          <strong style="color:var(--bad)">red</strong> = these items underperform vs them.
+          The lists show how this hero does against each enemy compared with its usual win rate (Phantom+).
+          Click enemy heroes you'll be facing to rank items by how much better or worse they do against
+          those enemies than they usually do, with the matchup's own difficulty taken out.
+          <strong style="color:var(--good)">Green</strong> = worth more than usual when facing them,
+          <strong style="color:var(--bad)">red</strong> = worth less.
         </div>
         ${renderCounterPanel(h)}
       </section>
@@ -2408,16 +2531,20 @@ HTML = """<!doctype html>
             ? `Conditional build for the <strong>max ${escHtml(activeJointArch.fingerprint_ability_names.join(' → '))}</strong> archetype — items aggregated from ${activeJointArch.n_builds} community builds that tier-3 those abilities in that order.`
             : 'From the synergy-aware ILP method — items chosen for win rate <em>and</em> pairwise synergy. Buy times are population averages.'}
           ${items.some(i => i.slot)
-            ? 'Classic build system: 16 items, 4 weapon / 4 vitality / 4 spirit / 4 flex, with sell rows. The game has capped inventories at 12 since May 2025, so not all of these fit at once.'
-            : 'This is the inventory to end on: 12 items, using the 9 slots you start with plus 1 for each enemy Walker destroyed.'}
+            ? `Classic build system: ${items.length} items here (it allows up to 16: 4 weapon / 4 vitality / 4 spirit / 4 flex), with sell rows. The game has capped inventories at 12 since May 2025, so not all of these fit at once.`
+            : `This is the inventory to end on: ${items.length} item${items.length === 1 ? '' : 's'}, filling the 9 slots you start with plus 1 for each enemy Walker destroyed (12 at most).`}
+          ${costCue(h, items, sliceItems, totalCost)}
           Hover any item with a community-build note to see the tooltip authors wrote about it.
         </div>
         <div class="summary-line" style="margin-top:-8px">
-          <span class="tag-pill tag-core_proven">CORE PROVEN</span> popular &amp; data confirms &nbsp;·&nbsp;
-          <span class="tag-pill tag-core_inherited">CORE INHERITED</span> popular but flat WR &nbsp;·&nbsp;
-          <span class="tag-pill tag-tech_pick">TECH</span> low pick, high lift &nbsp;·&nbsp;
-          <span class="tag-pill tag-trap_popular">TRAP</span> popular but hurts WR &nbsp;·&nbsp;
-          <span class="tag-pill tag-stat_anomaly">STAT ✱</span> tiny sample, high lift &nbsp;·&nbsp;
+          ${currentTagRef === 'same_timing'
+            ? 'Win rates compared with items bought at the same point in the game:'
+            : "Win rates compared with this hero's average win rate (late, expensive items look better than they are):"}
+          <span class="tag-pill tag-core_proven">CORE ✓</span> popular, wins more &nbsp;·&nbsp;
+          <span class="tag-pill tag-core_inherited">CORE ~</span> popular, no edge &nbsp;·&nbsp;
+          <span class="tag-pill tag-tech_pick">TECH</span> rare, wins more &nbsp;·&nbsp;
+          <span class="tag-pill tag-trap_popular">TRAP</span> popular, wins less &nbsp;·&nbsp;
+          <span class="tag-pill tag-stat_anomaly">STAT ✱</span> tiny sample, big edge &nbsp;·&nbsp;
           <span class="tag-pill tag-flex">FLEX</span> &nbsp;·&nbsp;
           <span class="tag-pill tag-situational">SIT.</span> &nbsp;·&nbsp;
           <span class="tag-pill tag-stat">STAT</span>
@@ -2444,6 +2571,22 @@ HTML = """<!doctype html>
     `;
   }
 
+  // How much the build costs, and what that means. The total is a whole
+  // game's spend, not a starting purchase. When the payload says the
+  // optimizer capped this slice's recommended build at a soul budget
+  // (soul_budget_by_slice), that's stated too.
+  function costCue(h, items, sliceItems, totalCost) {
+    const budget = items === sliceItems ? ((h.soul_budget_by_slice || {})[mmrSlice] ?? null) : null;
+    // Worded by the actual comparison, so it never claims "inside" a budget
+    // the total exceeds.
+    const where = escHtml(SLICE_LABELS[mmrSlice] || mmrSlice);
+    const within = budget == null ? ''
+      : totalCost <= budget
+        ? `, inside the ${fmtCost(budget)} soul budget the optimizer allows at ${where}`
+        : ` (the optimizer's soul budget at ${where} is ${fmtCost(budget)})`;
+    return `All of it costs ${fmtCost(totalCost)}${within}: a target for the whole game, bought piece by piece as souls come in, with the buy times below as a guide.`;
+  }
+
   function renderArchetypeAbilityLadder(jointArch, matchArch) {
     // When a joint or match-only archetype tab is active, render its full
     // 16-step AP order under the item phases. The tab label only shows
@@ -2458,7 +2601,11 @@ HTML = """<!doctype html>
       wr = jointArch.mean_win_rate;
     } else if (matchArch && matchArch.best_full_ladder_names && matchArch.best_full_ladder_names.length) {
       ladderNames = matchArch.best_full_ladder_names;
-      source = `Highest-WR full ladder in this match-only archetype cluster.`;
+      // Spec 1.4 ships the archetype's most-played ladder (and marks itself
+      // with lift_reference_win_rate); older payloads its highest-WR one.
+      source = 'lift_reference_win_rate' in matchArch
+        ? `Most-played full ladder in this match-only archetype.`
+        : `Highest-WR full ladder in this match-only archetype (only games long enough to spend every point count, so its WR runs high).`;
       matches = matchArch.best_full_ladder_matches;
       wr = matchArch.best_full_ladder_wr;
       players = matchArch.best_full_ladder_players;
@@ -2483,12 +2630,41 @@ HTML = """<!doctype html>
     `;
   }
 
+  // Where a match-only archetype's items stand, from the payload's
+  // `resolution` (the resolver's own status, see build_page_data):
+  //   'resolved'  items are a build drawn from enough fingerprint matches
+  //   'thin'      players were found, but too few matches to build from
+  //   'no_match'  no scanned top player runs this order
+  //   'pending'   not resolved yet
+  // Only 'resolved' with items swaps the items column. Payloads without the
+  // field fall back to "items mean resolved".
+  function matchArchStatus(a) {
+    const hasItems = !!(a.items && a.items.length);
+    if (a.resolution == null) return hasItems ? 'resolved' : 'pending';
+    if (a.resolution === 'resolved') return hasItems ? 'resolved' : 'pending';
+    return ['thin', 'no_match'].includes(a.resolution) ? a.resolution : 'pending';
+  }
+  // Why a match-only tab keeps the recommended items, in a sentence.
+  function matchArchWhy(a, status) {
+    const early = a.resolution_final === false && status !== 'pending'
+      ? ' Early data: this is re-checked while the patch is live.' : '';
+    if (status === 'thin') {
+      const n = a.matches_in_fingerprint != null ? ` (${a.matches_in_fingerprint.toLocaleString()})` : '';
+      return `Too few matches${n} from the players running this order to build items from.${early}`;
+    }
+    if (status === 'no_match') {
+      const n = a.candidates_scanned != null ? ` among the ${a.candidates_scanned.toLocaleString()} top players scanned` : '';
+      return `No players were found running this order${n}.${early}`;
+    }
+    return "This order's players haven't been resolved to item data yet.";
+  }
+
   function renderJointArchTabs(hero, archs, activeArch, matchArchs, activeMatchArch) {
     // Methodology review §3.6: tab strip above the build phases. Solid
     // tabs are template-based archetypes (items swap when clicked).
-    // Dashed tabs are match-only — high-WR ability priorities from raw
-    // match data with no published template, so the items column stays
-    // at the recommended set and a caveat banner is shown.
+    // Dashed tabs are match-only — the most-played max orders in raw match
+    // data that no published template covers, so the items column stays at
+    // the recommended set (unless resolved) and a caveat note is shown.
     const totalArchs = (archs ? archs.length : 0) + (matchArchs ? matchArchs.length : 0);
     if (totalArchs < 1) return '';
     if (totalArchs === 1) {
@@ -2516,7 +2692,7 @@ HTML = """<!doctype html>
         <span class="arch-title">Max: ${escHtml(fpName)}</span>
         <span class="arch-meta">
           <span>${a.n_builds} builds · ${a.total_matches.toLocaleString()}m</span>
-          <span class="arch-lift ${liftCls}">${liftSign}${lift.toFixed(1)}pp</span>
+          ${lift != null ? `<span class="arch-lift ${liftCls}">${liftSign}${lift.toFixed(1)}pp</span>` : ''}
         </span>
       </button>`;
     });
@@ -2526,42 +2702,55 @@ HTML = """<!doctype html>
       const liftSign = lift != null && lift > 0 ? '+' : '';
       const isActive = activeMatchArch && JSON.stringify(activeMatchArch.fingerprint_ability_ids) === JSON.stringify(a.fingerprint_ability_ids);
       const fpName = a.fingerprint_ability_names.join(' → ');
-      const resolved = !!(a.items && a.items.length);
+      const status = matchArchStatus(a);
+      const resolved = status === 'resolved';
       const sourceText = resolved
-        ? `Items resolved from the player accounts running this priority.`
-        : `Items column stays at the recommended ILP build (resolver hasn't run for this fingerprint yet).`;
-      const tooltip = `Max order: ${fpName}. Observed in ${a.n_sequences} distinct full ability ladders across ${a.total_matches.toLocaleString()} matches (raw match data, no published Steam template). ${sourceText}`;
+        ? `Items resolved from the player accounts running this priority.${a.resolution_final === false ? ' Early data: re-checked when the patch closes.' : ''}`
+        : `${matchArchWhy(a, status)} The items column stays at the recommended ILP build.`;
+      // Spec 1.4: lift is against every ladder that maxes three abilities
+      // (lift_reference_win_rate), so it sits near zero either way. Older
+      // payloads ship no lift (it was survivorship), and get no badge.
+      const liftText = lift == null ? ''
+        : a.lift_reference_win_rate != null
+          ? ` Win rate ${(a.mean_win_rate*100).toFixed(1)}% against ${(a.lift_reference_win_rate*100).toFixed(1)}% for all ladders that max three abilities.`
+          : '';
+      const tooltip = `Max order: ${fpName}. Observed in ${a.n_sequences} distinct full ability ladders across ${a.total_matches.toLocaleString()} matches (raw match data, no published Steam template).${liftText} ${sourceText}`;
       // Solid border when resolved; dashed when items haven't been
       // aggregated from real accounts yet.
       const cls = resolved ? 'match-only resolved' : 'match-only';
       const sourceBadge = resolved
         ? '<span style="font-size:9px;opacity:0.75">match-resolved</span>'
-        : '<span style="font-size:9px;opacity:0.6">match-only</span>';
+        : status === 'thin'
+          ? '<span style="font-size:9px;opacity:0.6">too few matches</span>'
+          : status === 'no_match'
+            ? '<span style="font-size:9px;opacity:0.6">no players found</span>'
+            : '<span style="font-size:9px;opacity:0.6">match-only</span>';
       return `<button class="joint-arch-tab ${cls} ${isActive ? 'active' : ''}"
         data-joint-match-arch-hero="${hero.id}" data-joint-match-arch-idx="${idx}"
         title="${escAttr(tooltip)}">
         <span class="arch-title">Max: ${escHtml(fpName)} <span style="opacity:0.6">·</span> ${sourceBadge}</span>
         <span class="arch-meta">
           <span>${a.n_sequences} seqs · ${a.total_matches.toLocaleString()}m</span>
-          <span class="arch-lift ${liftCls}">${lift == null ? 'n/a' : liftSign + lift.toFixed(1) + 'pp'}</span>
+          ${lift != null ? `<span class="arch-lift ${liftCls}">${liftSign}${lift.toFixed(1)}pp</span>` : ''}
         </span>
       </button>`;
     });
     const tabs = [recTab, ...templateTabs, ...matchTabs];
     let note;
     if (activeMatchArch) {
-      if (activeMatchArch.items && activeMatchArch.items.length) {
+      const status = matchArchStatus(activeMatchArch);
+      if (status === 'resolved') {
         // Resolver has found the actual accounts running this ladder and
         // aggregated their item-stats. The items column below is those
         // players' real picks, not the cross-archetype recommendation.
         note = `Showing a <em>match-only</em> max-order archetype, resolved to concrete items. The build below aggregates item picks from the player accounts who actually run this ability priority — found by scanning leaderboard candidates, matching their per-account ability-order sequences, then pulling their joint item-stats. <strong>Caveat:</strong> the API can't filter items by ability ladder, so these are each account's items across <em>all</em> their ${escHtml(SLICE_LABELS[mmrSlice] || mmrSlice)} matches on this hero, not strictly the matches under this exact priority. Players tend not to swap item sets per-game, so it's a strong proxy. Sample: ${activeMatchArch.n_sequences} observed sequence${activeMatchArch.n_sequences === 1 ? '' : 's'} across ${activeMatchArch.total_matches.toLocaleString()} matches in the fingerprint.`;
       } else {
-        note = `Showing a <em>match-only</em> max-order archetype. The resolver hasn't run for this fingerprint yet, so the items below remain the cross-archetype synergy-ILP recommendation. The ability ladder itself is real (drawn from ${activeMatchArch.n_sequences} observed sequence${activeMatchArch.n_sequences === 1 ? '' : 's'} across ${activeMatchArch.total_matches.toLocaleString()} matches). Run <code>scripts/match_archetype_resolver.py --bulk</code> to populate the resolved items.`;
+        note = `Showing a <em>match-only</em> max-order archetype. ${matchArchWhy(activeMatchArch, status)} So the items below are the cross-archetype synergy-ILP recommendation, not items specific to this priority. The ability ladder itself is real (drawn from ${activeMatchArch.n_sequences} observed sequence${activeMatchArch.n_sequences === 1 ? '' : 's'} across ${activeMatchArch.total_matches.toLocaleString()} matches).`;
       }
     } else if (activeArch) {
       note = `Build below is the community aggregate for this ability priority — items appear weighted by win rate × matches across the ${activeArch.n_builds} builds in this cluster.`;
     } else {
-      note = `<strong>Solid</strong> tabs are clusters of published Steam build templates — clicking swaps both the ability order AND the item picks. <strong>Dashed</strong> tabs are max-orders observed in raw match data with no published template — clicking still swaps the ability order but keeps the recommended ILP item set (no item evidence specific to that priority).`;
+      note = `<strong>Solid</strong> tabs are clusters of published Steam build templates — clicking swaps both the ability order AND the item picks. <strong>Dashed</strong> tabs are max-orders observed in raw match data with no published template — clicking still swaps the ability order, and keeps the recommended ILP item set unless the tab is match-resolved (then it shows those players' items).`;
     }
     return `<div class="joint-arch-strip">${tabs.join('')}</div>
       <div class="joint-arch-note">${note}</div>`;
@@ -2576,9 +2765,9 @@ HTML = """<!doctype html>
       const sign = premium > 0 ? '+' : '';
       return `
         <div class="ability-row">
-          <div class="icon">${img ? `<img src="${img}" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>${a.name.charAt(0)}</span>'">` : `<span class="placeholder">${a.name.charAt(0)}</span>`}</div>
+          <div class="icon">${img ? imgTag(img, a.name.charAt(0)) : `<span class="placeholder">${escHtml(a.name.charAt(0))}</span>`}</div>
           <div>
-            <div class="name">${a.name}</div>
+            <div class="name">${escHtml(a.name)}</div>
             <div class="role">avg AP across all players: ${a.avg_ap_all_players}</div>
           </div>
           <div class="ap-stat"><div class="v">${a.avg_ap_winners}</div>winners' avg AP</div>
@@ -2593,17 +2782,68 @@ HTML = """<!doctype html>
     return name;
   };
 
+  // How to present the "best full order" slot. Spec 1.4 payloads carry
+  // prefix_len: the order is then the opening that ladders share for their
+  // first N points (N = the length 90% of the slice's matches reach), pooled
+  // and ranked by the Wilson lower bound. Older payloads ranked complete
+  // 15–16-point ladders by raw WR, which only games long enough to spend
+  // every point reach, and those are mostly won games, so their WR is
+  // flagged and drawn without a good/bad colour.
+  function fullOrderLabels(order) {
+    if (order && order.prefix_len) {
+      const n = order.prefix_len;
+      return {
+        heading: `Best Opening — First ${n} Ability Points`,
+        note: `Every ladder in this slice that starts with these ${n} points, pooled together, then ranked by the lower bound of its win rate, so a small sample can't top the list. ${n} points is as far as 90% of matches get. After that, players split too many ways to rank. Its win rate is shown against all ladders that reached ${n} points, the like-for-like reference, rather than the hero baseline.`,
+        exportLabel: `Best opening (first ${n} points, ranked by WR lower bound)`,
+        inflated: false,
+      };
+    }
+    return {
+      heading: 'Best Full Ability Order',
+      note: 'Only games long enough to spend every point count here, and those are mostly won games, so this win rate overstates what the order itself does. Compare orders with each other, not with the hero baseline.',
+      exportLabel: 'Best full order (WR counts only games that reached every point)',
+      inflated: true,
+    };
+  }
+
   function renderOrderCard(order, kind) {
     const seq = order.sequence_names || [];
+    // Survivorship-inflated full ladders (pre-1.4 data) get a neutral badge.
+    const inflated = (kind === 'full' || kind === 'full-alt') && !order.prefix_len;
+    // An opening is judged against every ladder that reached the same
+    // length (reference_win_rate), not the hero's baseline.
+    const ref = order.reference_win_rate;
+    const vsRef = ref != null ? (order.win_rate - ref) * 100 : null;
+    // The shown opening tops many ranked by LB, so its WR is biased upward
+    // (winner's curse). Colour it only when the interval clears the
+    // reference: green if the lower bound is above it, red if the mirrored
+    // upper bound (WR + (WR − LB)) is below it, neutral otherwise.
+    const lbv = order.wilson_lb;
+    const badgeCls = inflated ? 'plain'
+      : (ref != null && lbv != null)
+        ? (lbv > ref ? 'good' : (2 * order.win_rate - lbv) < ref ? 'bad' : 'neutral')
+      : vsRef != null ? (vsRef > 1 ? 'good' : vsRef < -1 ? 'bad' : 'neutral')
+      : wrClass(order.win_rate);
+    const badgeTitle = inflated ? 'Counts only games that reached every point, so it runs high'
+      : (ref != null && lbv != null)
+        ? (badgeCls === 'good' ? 'Even its 95% lower bound beats the reference'
+          : badgeCls === 'bad' ? 'Even its upper bound is below the reference'
+          : 'Within noise of the reference: the top of many openings runs high by chance')
+      : '';
+    const refText = vsRef != null
+      ? ` · <span title="Win rate of every ladder that reached ${order.prefix_len || seq.length} points: ${fmtPct(ref)}">${vsRef >= 0 ? '+' : ''}${vsRef.toFixed(1)}pp vs all ${order.prefix_len || seq.length}-point ladders</span>` : '';
+    const lb = order.wilson_lb != null
+      ? ` · <span title="95% Wilson lower bound on the win rate: what it's ranked by">LB ${fmtPct(order.wilson_lb)}</span>` : '';
     return `
       <div class="order-card">
         <div class="order-seq">
-          ${seq.map((n,i) => `<span class="step"><span class="num">${i+1}</span>${n}</span>`).join('')}
+          ${seq.map((n,i) => `<span class="step"><span class="num">${i+1}</span>${escHtml(n)}</span>`).join('')}
         </div>
         <div class="order-stats">
-          <span class="wr-badge ${wrClass(order.win_rate)}">${fmtPct(order.win_rate)}</span>
+          <span class="wr-badge ${badgeCls}"${badgeTitle ? ` title="${badgeTitle}"` : ''}>${fmtPct(order.win_rate)}</span>
           over <strong>${order.matches.toLocaleString()}</strong> matches
-          ${order.players ? `· ${order.players.toLocaleString()} players` : ''}
+          ${order.players ? `· ${order.players.toLocaleString()} players` : ''}${refText}${lb}
         </div>
       </div>
     `;
@@ -2622,24 +2862,37 @@ HTML = """<!doctype html>
     situational:    'SIT.',
     stat:           'STAT',
   };
+  // What a slice's tags compare an item's WR with (h.tag_reference_by_slice):
+  // "same_timing" (spec 1.4: adj_delta_pp, the WR expected for an item bought
+  // at the same point in the game, so late, expensive items aren't flattered
+  // just for showing up in long, often won, games) or "hero_baseline" (classic
+  // builds and pre-1.4 data: wr_delta_pp). Absent means hero_baseline.
+  function tagReference(h) {
+    const r = ((h && h.tag_reference_by_slice) || {})[mmrSlice];
+    return r === 'same_timing' ? 'same_timing' : 'hero_baseline';
+  }
+  let currentTagRef = 'hero_baseline';  // set by renderMain for the rows it draws
+  const TAG_CMP = {
+    same_timing:   ['items bought at the same point in the game', 'same-timing items'],
+    hero_baseline: ["this hero's average win rate", "the hero's average"],
+  };
+  function tagTitle(tag, ref) {
+    const [cmp, short] = TAG_CMP[ref] || TAG_CMP.hero_baseline;
+    const dyn = {
+      core_proven:    `Popular, and wins more than ${cmp}`,
+      core_inherited: `Popular, but wins no more than ${cmp}`,
+      tech_pick:      `Rarely picked, but wins more than ${cmp}`,
+      trap_popular:   `Popular, but wins less than ${cmp}: worth questioning`,
+      stat_anomaly:   `Tiny sample with a large edge over ${short}: speculative`,
+    };
+    return dyn[tag] || TAG_TITLE[tag] || '';
+  }
   const TAG_TITLE = {
-    core_proven:    'Popular AND data confirms it wins — default buy',
-    core_inherited: 'Popular but flat WR — probably meta inertia, try replacing',
-    tech_pick:      'Low pick rate but high lift — real edge for consensus-breakers',
-    trap_popular:   'Popular but hurts WR — stop buying this even though everyone does',
-    stat_anomaly:   'Tiny sample with very high lift — speculative bet worth testing',
     core:           'In >70% of top community builds for this hero',
     flex:           'In 30–70% of top community builds — situational pick',
     situational:    'Used in <30% of top builds — buy when needed',
     stat:           'Stat-derived pick (no community build uses it yet)',
   };
-  // One escaper for text and attribute contexts alike. `&` goes first so the
-  // entities produced after it aren't double-escaped, and both quote kinds are
-  // covered because player-written build names land inside quoted attributes.
-  const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  const escAttr = escHtml;
-
   function renderEvent(e) {
     if (e.kind === 'stage') return renderStageRow(e);
     if (e.kind === 'sell')  return renderSellRow(e);
@@ -2649,15 +2902,15 @@ HTML = """<!doctype html>
   function renderSellRow(sell) {
     const cat = sell.category;
     const imgPart = sell.image
-      ? `<img src="${sell.image}" style="filter:grayscale(0.6);opacity:0.7" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>T${sell.tier}</span>'">`
-      : `<span class="placeholder">T${sell.tier}</span>`;
+      ? imgTag(sell.image, 'T' + sell.tier, 'style="filter:grayscale(0.6);opacity:0.7"')
+      : `<span class="placeholder">T${escHtml(sell.tier)}</span>`;
     return `
       <div class="item-row is-sell" title="Population avg: this slot gets sold around minute ${sell.sell_min}, refunding roughly half the cost — frees a slot for late-game purchases">
         <div class="icon">${imgPart}</div>
         <div>
           <div class="name"><span class="sell-tag">↓ Sell</span>${escHtml(sell.name)}</div>
           <div class="meta">
-            <span class="cat-pill cat-${cat}">${cat}</span>
+            <span class="cat-pill cat-${escAttr(cat)}">${escHtml(cat)}</span>
             sell@${sell.sell_min}min · originally bought for ${fmtCost(sell.original_cost || 0)}
           </div>
         </div>
@@ -2709,15 +2962,15 @@ HTML = """<!doctype html>
     // image is missing OR fails to load — mirroring the renderItemCard
     // (line ~2809) pattern so behavior is consistent across the page.
     const stageIcon = stage.image
-      ? `<img src="${escAttr(stage.image)}" alt="${escAttr(stage.name)}" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>T${stage.tier||'?'}</span>'">`
-      : `<span class="placeholder">T${stage.tier||'?'}</span>`;
+      ? imgTag(stage.image, 'T' + (stage.tier || '?'))
+      : `<span class="placeholder">T${escHtml(stage.tier || '?')}</span>`;
     return `
       <div class="item-row is-stage" title="Pre-buy that upgrades to ${escAttr(stage.upgrades_to_name)} later in the build">
         <div class="icon">${stageIcon}</div>
         <div>
           <div class="name">T${stage.tier} ${escHtml(stage.name)}</div>
           <div class="meta">
-            <span class="cat-pill cat-${cat}">${cat}</span>
+            <span class="cat-pill cat-${escAttr(cat)}">${escHtml(cat)}</span>
             ${stageImbBadge}
             buy@${stage.buy_min}min · pre-buy chip
           </div>
@@ -2846,11 +3099,11 @@ HTML = """<!doctype html>
     const pickRate = item.pick_rate || 0;
     const hasAnnot = !!(item.annotation && item.annotation.length);
     const tagLabel = TAG_LABEL[tag] || tag.toUpperCase();
-    const tagTitle = TAG_TITLE[tag] || '';
+    const tagTitleText = tagTitle(tag, currentTagRef);
     const isSignature = !!item.signature;
     const affinity = item.affinity;
     const sigStar = isSignature
-      ? `<span class="signature-star" title="Hero-specific: this hero picks ${item.name} ${affinity ? affinity.toFixed(1) + '× ' : ''}more often than the average hero">⭐</span>`
+      ? `<span class="signature-star" title="Hero-specific: this hero picks ${escAttr(item.name)} ${affinity ? affinity.toFixed(1) + '× ' : ''}more often than the average hero">⭐</span>`
       : '';
     const pickBar = pickRate > 0
       ? `<span class="pick-rate-bar" title="${(pickRate*100).toFixed(0)}% of top community builds use this"><i style="width:${(pickRate*100).toFixed(0)}%"></i></span>`
@@ -2922,12 +3175,12 @@ HTML = """<!doctype html>
     return `
       <div class="${rowClasses.join(' ')}"${dataAnn}>
         <div class="icon">
-          ${item.image ? `<img src="${item.image}" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>T${item.tier||'?'}</span>'">` : `<span class="placeholder">T${item.tier||'?'}</span>`}
+          ${item.image ? imgTag(item.image, 'T' + (item.tier || '?')) : `<span class="placeholder">T${escHtml(item.tier || '?')}</span>`}
         </div>
         <div>
-          <div class="name">${sigStar}${item.name}<span class="tag-pill tag-${tag}" title="${tagTitle}">${tagLabel}</span>${pickBar}</div>
+          <div class="name">${sigStar}${escHtml(item.name)}<span class="tag-pill tag-${escAttr(tag)}" title="${escAttr(tagTitleText)}">${escHtml(tagLabel)}</span>${pickBar}</div>
           <div class="meta">
-            <span class="cat-pill cat-${cat}">${cat}</span>
+            <span class="cat-pill cat-${escAttr(cat)}">${escHtml(cat)}</span>
             ${cdBadge}${imbBadge}
             ${isFlex ? '<span class="slot-flex">FLEX SLOT · </span>' : ''}
             T${item.tier} · buy@${item.buy_min}min · WR ${fmtPct(item.wr)}
@@ -2940,22 +3193,22 @@ HTML = """<!doctype html>
     `;
   }
 
-  // Per-enemy aggregate matchup signal — sum of all positive deltas minus
-  // sum of negative deltas. Positive = your hero wins this matchup; negative
-  // = you struggle vs them.
-  function aggregateMatchupSignal(counterList) {
-    if (!counterList) return 0;
-    return counterList.reduce((acc, c) => acc + (c.delta_pp || 0), 0);
+  // The hero-vs-enemy matchup (patch.matchups): win rate against that
+  // enemy minus win rate overall, in pp. Positive = this hero does better
+  // than usual against them. null where there's no counter data for the pair.
+  function matchupFor(heroId, enemyId) {
+    const row = (activePatch.matchups || {})[heroId] || (activePatch.matchups || {})[String(heroId)];
+    const m = row && (row[enemyId] || row[String(enemyId)]);
+    return m && m.delta_pp != null ? m : null;
   }
 
-  function renderMatchupRankings(hero, counters) {
+  function renderMatchupRankings(hero) {
     const ranked = [];
     for (const e of activePatch.heroes) {
       if (e.id === hero.id) continue;
-      const list = counters[e.id] || counters[String(e.id)];
-      if (!list || list.length === 0) continue;
-      const signal = aggregateMatchupSignal(list);
-      ranked.push({ enemy: e, signal });
+      const m = matchupFor(hero.id, e.id);
+      if (!m) continue;
+      ranked.push({ enemy: e, signal: m.delta_pp });
     }
     if (ranked.length < 4) return '';
     ranked.sort((a, b) => b.signal - a.signal);
@@ -2963,8 +3216,9 @@ HTML = """<!doctype html>
     const hardest = ranked.slice(-5).reverse();
 
     const renderRow = (r) => `
-      <div class="row" data-enemy-id="${r.enemy.id}" data-hero-id="${hero.id}" title="Click to add ${escAttr(r.enemy.name)} to selection">
-        <img src="${r.enemy.image || ''}" loading="lazy" onerror="this.style.opacity=0.3">
+      <div class="row" data-enemy-id="${r.enemy.id}" data-hero-id="${hero.id}" title="Click to add ${escAttr(r.enemy.name)} to selection"
+        role="button" tabindex="0" data-focus-key="rank:${r.enemy.id}" aria-label="Toggle ${escAttr(r.enemy.name)} in the enemy selection">
+        ${imgTag(r.enemy.image, r.enemy.name.charAt(0), 'loading="lazy"')}
         <div class="name">${escHtml(r.enemy.name)}</div>
         <div class="delta">${r.signal >= 0 ? '+' : ''}${r.signal.toFixed(1)}pp</div>
       </div>
@@ -2991,7 +3245,7 @@ HTML = """<!doctype html>
     }
     const key = counterKey(hero.id);
     const selected = counterEnemiesByHero[key] || new Set();
-    const matchupSection = renderMatchupRankings(hero, counters);
+    const matchupSection = renderMatchupRankings(hero);
 
     // Render enemy hero grid (every playable hero except this one)
     const enemyGrid = activePatch.heroes
@@ -3000,8 +3254,9 @@ HTML = """<!doctype html>
       .map(e => {
         const isActive = selected.has(e.id);
         const dim = !counters[e.id] && !counters[String(e.id)] ? ' style="opacity:0.4"' : '';
-        return `<div class="counter-enemy ${isActive ? 'active' : ''}" data-enemy-id="${e.id}" data-hero-id="${hero.id}"${dim}>
-            <img src="${e.image || ''}" loading="lazy" onerror="this.style.opacity=0.3">
+        return `<div class="counter-enemy ${isActive ? 'active' : ''}" data-enemy-id="${e.id}" data-hero-id="${hero.id}"${dim}
+            role="button" tabindex="0" aria-pressed="${isActive}" data-focus-key="enemy:${e.id}" aria-label="Enemy: ${escAttr(e.name)}">
+            ${imgTag(e.image, e.name.charAt(0), 'loading="lazy"')}
             <div class="lbl">${escHtml(e.name)}</div>
           </div>`;
       }).join('');
@@ -3044,12 +3299,12 @@ HTML = """<!doctype html>
         return `
           <div class="counter-row ${sign}">
             <div class="icon">${info.image
-              ? `<img src="${info.image}" onerror="this.style.display='none'">`
-              : `<span style="font-size:11px;color:var(--text-dim)">T${info.tier||'?'}</span>`}</div>
+              ? imgTag(info.image, 'T' + (info.tier || '?'))
+              : `<span style="font-size:11px;color:var(--text-dim)">T${escHtml(info.tier || '?')}</span>`}</div>
             <div>
               <div class="name">${escHtml(info.name || '?')}</div>
               <div class="meta">
-                <span class="cat-pill cat-${info.category}">${info.category||''}</span>
+                <span class="cat-pill cat-${escAttr(info.category)}">${escHtml(info.category || '')}</span>
                 T${info.tier||'?'} · matters in ${r.occurrences}/${selected.size} matchup${selected.size === 1 ? '' : 's'}
               </div>
             </div>
@@ -3061,18 +3316,21 @@ HTML = """<!doctype html>
       aggregated = `
         <div class="counter-results">
           <div class="buy">
-            <h4>↑ Buy these vs this enemy lineup</h4>
+            <h4>↑ Worth more than usual vs this lineup</h4>
             ${positives.length ? positives.map(r => renderRow(r, 'pos')).join('') : '<div class="counter-empty">No positive deltas in selected matchups.</div>'}
           </div>
           <div class="avoid">
-            <h4>↓ Avoid / sell these vs this lineup</h4>
+            <h4>↓ Worth less than usual vs this lineup</h4>
             ${negatives.length ? negatives.map(r => renderRow(r, 'neg')).join('') : '<div class="counter-empty">No negative deltas in selected matchups.</div>'}
           </div>
         </div>
         <div class="counter-summary">
           Aggregated across ${selected.size} selected enemy hero${selected.size === 1 ? '' : 'es'}.
-          Δpp = sum of (WR vs that enemy) − (baseline WR) across the listed matchups.
-          Each item must have at least 100 matches in the matchup-specific slice and 200 in the baseline to surface.
+          Δpp is each item's edge against that enemy beyond its usual edge, summed over the selected enemies:
+          (item WR vs enemy − all items' WR vs enemy) − (item WR overall − all items' WR overall).
+          How the matchup itself goes is taken out, so a hard matchup doesn't make every item look bad.
+          Items need at least 25 matches against that enemy and 50 overall. Thinner samples count for less
+          (full weight from 300 and 500 matches), and the lists are ranked by that weighted score.
         </div>
       `;
     }
@@ -3088,13 +3346,18 @@ HTML = """<!doctype html>
     if (!archetypes || !archetypes.clusters || archetypes.clusters.length === 0) {
       return '<div class="summary-line">Not enough community builds to cluster.</div>';
     }
-    // Filter out tiny clusters (<2 builds) — they're outliers, not archetypes
-    const meaningful = archetypes.clusters.filter(c => c.build_count >= 2);
+    // Filter out tiny clusters (<2 builds) — they're outliers, not archetypes.
+    // Each row keeps its raw index into archetypes.clusters, which is what
+    // the View button stores, so the filter can't make it open a different
+    // cluster than the one it sits on.
+    const meaningful = archetypes.clusters
+      .map((c, idx) => ({ c, idx }))
+      .filter(({ c }) => c.build_count >= 2);
     if (meaningful.length === 0) {
       return `<div class="summary-line">Only ${archetypes.total_builds} community build(s) found — too few to cluster meaningfully.</div>`;
     }
-    return `<div class="archetype-panel">${meaningful.map((c, idx) => {
-      const isPrimary = idx === 0;
+    return `<div class="archetype-panel">${meaningful.map(({ c, idx }, pos) => {
+      const isPrimary = pos === 0;
       const isActive = (activeIdx === idx);
       const mix = c.category_mix || {};
       const sigs = (c.signature_items || []).slice(0, 4);
@@ -3155,7 +3418,7 @@ HTML = """<!doctype html>
     const v = e.target.dataset.view;
     if (!v || v === viewMode) return;
     viewMode = v;
-    document.querySelectorAll('#view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    setPressed('#view-toggle', b => b.dataset.view === v);
     renderMain();
   });
 
@@ -3167,15 +3430,16 @@ HTML = """<!doctype html>
   });
 
   document.getElementById('patch-toggle').addEventListener('click', e => {
-    if (e.target.tagName !== 'BUTTON') return;
-    const pid = e.target.dataset.patch;
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const pid = btn.dataset.patch;
     if (!pid || pid === activePatchId) return;
     activePatchId = pid;
     activePatch = DATA.patches[pid];
     activeArchetypeIdxByHero = {};  // archetype refs are per-patch hero objects
     activeJointArchByHeroSlice = {};  // joint archetype refs are per-patch too
     activeMatchArchByHeroSlice = {};  // match-only archetype refs same
-    document.querySelectorAll('#patch-toggle button').forEach(b => b.classList.toggle('active', b.dataset.patch === pid));
+    setPressed('#patch-toggle', b => b.dataset.patch === pid);
     updatePatchInfo();  // also refreshes MMR toggle availability for new patch
     renderHeroGrid();
     renderMain();
@@ -3184,14 +3448,14 @@ HTML = """<!doctype html>
     if (e.target.tagName !== 'BUTTON') return;
     if (e.target.disabled) return;  // ignore clicks on slices with no data on the active patch
     mmrSlice = preferredSlice = e.target.dataset.mmr;
-    document.querySelectorAll('#mmr-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mmr === mmrSlice));
+    setPressed('#mmr-toggle', b => b.dataset.mmr === mmrSlice);
     renderHeroGrid();
     renderMain();
   });
   document.getElementById('sort-buttons').addEventListener('click', e => {
     if (e.target.tagName !== 'BUTTON') return;
     sortMode = e.target.dataset.sort;
-    document.querySelectorAll('#sort-buttons button').forEach(b => b.classList.toggle('active', b.dataset.sort === sortMode));
+    setPressed('#sort-buttons', b => b.dataset.sort === sortMode);
     renderHeroGrid();
   });
   // (Methodology toggle removed — v2 is unconditional.)
@@ -3210,11 +3474,14 @@ HTML = """<!doctype html>
   let classicLoading = false;
   if (!CLASSIC_URL) buildToggle.style.display = 'none';
 
+  // null in the overlay means "this side doesn't have the field": it's
+  // deleted, and comes back on the swap home.
   function swapFields(target, other) {
     for (const k of Object.keys(other)) {
       const held = target[k];
-      target[k] = other[k];
-      other[k] = held;
+      if (other[k] == null) delete target[k];
+      else target[k] = other[k];
+      other[k] = held === undefined ? null : held;
     }
   }
   function swapBuilds() {
@@ -3236,36 +3503,65 @@ HTML = """<!doctype html>
       document.head.appendChild(s);
     });
   }
+  // Requests and loading are kept apart: `wantClassic` is the latest system
+  // asked for, and whatever finishes loading applies that, not the request
+  // that started the load. So a "12 items" click while the classic file is
+  // still downloading wins, instead of being dropped and then overridden.
+  let wantClassic = false;
+  function savePref(classic) {
+    try { localStorage.setItem(BUILD_PREF_KEY, classic ? 'classic' : 'current'); } catch (err) {}
+  }
+  function paintBuildToggle() {
+    buildToggle.querySelectorAll('button').forEach(b => {
+      const on = (b.dataset.build === 'classic') === classicShowing;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   async function setBuildSystem(classic) {
-    if (classic === classicShowing || classicLoading) return;
-    if (!window.CLASSIC_BUILDS) {
+    wantClassic = classic;
+    if (classic && !window.CLASSIC_BUILDS) {
+      if (classicLoading) return;  // the load in flight applies wantClassic
       classicLoading = true;
       classicButton.textContent = 'Loading…';
       try {
         await loadClassicBuilds();
+        // A script that loads but doesn't define the overlay (a proxy's
+        // error page, a truncated file) is a failure too.
+        if (!window.CLASSIC_BUILDS || !window.CLASSIC_BUILDS.patches) {
+          window.CLASSIC_BUILDS = undefined;
+          throw new Error('classic builds file defined no data');
+        }
         classicButton.textContent = classicLabel;
       } catch (err) {
-        classicButton.textContent = 'Classic 16: failed, retry';
+        classicButton.textContent = 'Classic: failed, retry';
+        wantClassic = false;
+        // Forget the saved choice, so the next visit opens on the current
+        // builds instead of on another failed load.
+        savePref(false);
         return;
       } finally {
         classicLoading = false;
       }
     }
+    if (wantClassic === classicShowing) { paintBuildToggle(); return; }
     swapBuilds();
-    classicShowing = classic;
+    classicShowing = wantClassic;
     activeArchetypeIdxByHero = {};  // archetype refs point at the swapped-out builds
     activeJointArchByHeroSlice = {};
     activeMatchArchByHeroSlice = {};
-    buildToggle.querySelectorAll('button').forEach(b =>
-      b.classList.toggle('active', (b.dataset.build === 'classic') === classic));
-    try { localStorage.setItem(BUILD_PREF_KEY, classic ? 'classic' : 'current'); } catch (err) {}
+    paintBuildToggle();
     updatePatchInfo();
     renderHeroGrid();
     renderMain();
   }
   buildToggle.addEventListener('click', e => {
-    if (e.target.tagName !== 'BUTTON') return;
-    setBuildSystem(e.target.dataset.build === 'classic');
+    const b = e.target.closest('button');
+    if (!b) return;
+    // Only a click records the preference; restoring it on load doesn't.
+    const classic = b.dataset.build === 'classic';
+    savePref(classic);
+    setBuildSystem(classic);
   });
 
   // ---- Mobile nav drawer wiring ----
@@ -3299,6 +3595,9 @@ HTML = """<!doctype html>
   });
 
   // Initial render
+  setPressed('#view-toggle', b => b.dataset.view === viewMode);
+  setPressed('#sort-buttons', b => b.dataset.sort === sortMode);
+  paintBuildToggle();
   renderHeroGrid();
   try {
     if (CLASSIC_URL && localStorage.getItem(BUILD_PREF_KEY) === 'classic') setBuildSystem(true);
@@ -3360,29 +3659,49 @@ else:
     print(f"        data changed — last-updated {_generated_at}")
 html = html.replace("__GENERATED_AT__", _generated_at)
 # Match both quoted attribute values (src="assets/x.png") and embedded
-# data references ("image":"assets/x.png"). The lookahead avoids
-# double-appending if a ?v= is already present.
+# data references ("image":"assets/x.png"). The lookahead skips a path that
+# already has a query string. It has to look past the whole run of path
+# characters: a bare (?!\?) lets the regex backtrack one character, so
+# "assets/x.png?v=a" used to become "assets/x.pn?v=NEWg?v=a".
+_ASSET_RE = re.compile(r'(assets/[^"?\s)>]+)(?![^"?\s)>]*\?)')
+
+
 def _cb(m: re.Match) -> str:
     path = m.group(1)
     return f'{path}?v={_cache_v}'
-html = re.sub(r'(assets/[^"?\s)>]+)(?!\?)', _cb, html)
+html = re.sub(_ASSET_RE, _cb, html)
 
 
 def _classic_overlay(current: dict, classic: dict) -> dict:
     """The fields of each patch and hero that differ under the classic rules.
-    Ability orders, matchups and the like are the same either way."""
+    Ability orders, matchups and the like are the same either way.
+
+    Keys are diffed over the union of both sides: a key only the current
+    payload has goes out as None, which the page treats as "absent", so
+    classic mode never shows a current-only field. A hero (or a whole patch)
+    the classic payload lacks gets empty builds, so the page says it has no
+    classic build instead of quietly keeping the 12-item one."""
+    def diff(cur: dict, cls: dict) -> dict:
+        return {k: cls.get(k) for k in sorted(cur.keys() | cls.keys())
+                if k != "heroes" and cls.get(k) != cur.get(k)}
+
+    def no_build(h: dict) -> dict:
+        empty = {"items_by_slice": {s: [] for s in (h.get("items_by_slice") or {})},
+                 "joint_archetypes_by_slice": {},
+                 "match_only_archetypes_by_slice": {}}
+        return {k: v for k, v in empty.items() if h.get(k) != v}
+
     out = {}
-    for pid, cp in classic["patches"].items():
-        p = current["patches"].get(pid)
-        if not p:
-            continue
-        heroes = {h["id"]: h for h in p["heroes"]}
-        out[pid] = {
-            "fields": {k: v for k, v in cp.items() if k != "heroes" and v != p.get(k)},
-            "heroes": {h["id"]: {k: v for k, v in h.items()
-                                 if v != heroes[h["id"]].get(k)}
-                       for h in cp["heroes"] if h["id"] in heroes},
-        }
+    for pid, p in current["patches"].items():
+        cp = classic["patches"].get(pid)
+        cls_heroes = {h["id"]: h for h in (cp or {}).get("heroes", [])}
+        heroes = {}
+        for h in p["heroes"]:
+            ch = cls_heroes.get(h["id"])
+            d = diff(h, ch) if ch is not None else no_build(h)
+            if d:
+                heroes[h["id"]] = d
+        out[pid] = {"fields": diff(p, cp) if cp is not None else {}, "heroes": heroes}
     return out
 
 
@@ -3394,7 +3713,7 @@ if _classic_path.exists():
     _overlay = _classic_overlay(_json.loads(DATA_JSON), _classic)
     _overlay_js = "window.CLASSIC_BUILDS=" + _json.dumps(
         {"patches": _overlay}, separators=(",", ":"), ensure_ascii=False) + ";\n"
-    _overlay_js = re.sub(r'(assets/[^"?\s)>]+)(?!\?)', _cb, _overlay_js)
+    _overlay_js = re.sub(_ASSET_RE, _cb, _overlay_js)
     (ROOT / "deadlock_builds_classic.js").write_text(_overlay_js, encoding="utf-8")
     _classic_url = ("deadlock_builds_classic.js?v="
                     + hashlib.sha1(_overlay_js.encode("utf-8")).hexdigest()[:10])

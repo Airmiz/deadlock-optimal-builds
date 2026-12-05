@@ -1024,25 +1024,78 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
     import hashlib
     resolutions_dir = CACHE / "match_archetype_resolutions" / patch_id
 
-    def _load_resolved_items(slice_label: str, fp: tuple) -> list | None:
-        """Return decorated picks from a cached resolver run, or None."""
+    def _resolution_path(slice_label: str, fp: tuple):
+        h = hashlib.sha1(",".join(str(a) for a in fp).encode()).hexdigest()[:10]
+        return resolutions_dir / f"{hid}_{slice_label}_{h}.json"
+
+    # Mirrors match_archetype_resolver.status_of (inlined: importing the
+    # resolver pulls in the fetch stack). Files written since the resolver's
+    # explicit-status contract carry `status`; older ones are derived.
+    MIN_FINGERPRINT_MATCHES = 30
+
+    def _status_of(res: dict) -> str:
+        if res.get("status") in ("resolved", "thin", "no_match"):
+            return res["status"]
+        if not res.get("items"):
+            return "no_match"
+        if (res.get("total_matches_in_fingerprint") or 0) < MIN_FINGERPRINT_MATCHES:
+            return "thin"
+        return "resolved"
+
+    def _read_resolution(slice_label: str, fp: tuple) -> dict | None:
+        """The resolver's record for this fingerprint, or None if there is
+        none yet (or it can't be read): the page calls that pending."""
         if not resolutions_dir.exists():
             return None
-        h = hashlib.sha1(",".join(str(a) for a in fp).encode()).hexdigest()[:10]
-        path = resolutions_dir / f"{hid}_{slice_label}_{h}.json"
+        path = _resolution_path(slice_label, fp)
         if not path.exists() or path.stat().st_size < 2:
             return None
         try:
             with open(path, encoding="utf-8") as f:
-                res = json.load(f)
+                return json.load(f)
         except Exception:
             return None
+
+    def _resolution_fields(slice_label: str, fp: tuple, resolved) -> dict:
+        """The page's resolution fields for one match-only bucket:
+          resolution  "resolved" | "thin" | "no_match" | "pending"
+          resolution_final, matches_in_fingerprint, candidates_scanned,
+          matching_account_count  (the resolver's evidence, null if none)
+        "thin" files keep items for inspection, but they are never a build:
+        _load_resolved_items doesn't return them. A "resolved" file whose
+        items didn't survive this mode's filtering (a classic run on a file
+        without classic items) is reported as pending."""
+        res = _read_resolution(slice_label, fp)
+        if res is None:
+            status = "pending"
+        else:
+            status = _status_of(res)
+            if status == "resolved" and not resolved:
+                status = "pending"
+        res = res or {}
+        return {"resolution": status,
+                # None for files from before the explicit-status contract:
+                # the page only adds its "early data" note on an explicit false.
+                "resolution_final": res.get("final"),
+                "matches_in_fingerprint": res.get("total_matches_in_fingerprint"),
+                "candidates_scanned": res.get("candidates_scanned"),
+                "matching_account_count": res.get("matching_account_count")}
+
+    def _load_resolved_items(slice_label: str, fp: tuple) -> list | None:
+        """Return decorated picks from a cached resolver run, or None.
+        Only a "resolved" file is a build; "thin" ones keep their items for
+        inspection and must never reach the page."""
+        res = _read_resolution(slice_label, fp)
+        if res is None or _status_of(res) != "resolved":
+            return None
         stored = res.get("items") or []
+        # Only schema-1 files hold classic 16-item picks. Every later schema's
+        # items are a 12-item build, even when older than RESOLUTION_SCHEMA.
+        legacy = res.get("schema", 1) < 2
         if CLASSIC:
             # A file the resolver hasn't redone still holds its classic items.
-            stored = (res.get("classic_items") or
-                      (stored if res.get("schema", 1) < RESOLUTION_SCHEMA else []))
-        elif stored and res.get("schema", 1) < RESOLUTION_SCHEMA:
+            stored = res.get("classic_items") or (stored if legacy else [])
+        elif stored and legacy:
             # Not yet recomputed by the resolver: these hold 16 items and can
             # repeat an upgrade chain. Reduce to a legal build for display.
             # Their scores favour cheap components, so keep each chain's top
@@ -1182,6 +1235,7 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             if resolved:
                 bucket["items"] = resolved
                 bucket["resolved"] = True
+            bucket.update(_resolution_fields(slice_label, fp, resolved))
             match_only.append(bucket)
         match_only.sort(key=lambda b: -b["total_matches"])
         out["match_only_archetypes_by_slice"][slice_label] = match_only
@@ -1371,6 +1425,25 @@ def build_patch_payload(patch_id: str) -> dict | None:
         heroes_assets, items_assets = saved_h, saved_i
 
 
+def _hero_picks(h: dict):
+    """Every item pick the page can render for one hero: the recommended
+    phases, each rank slice's build, the item-set archetype builds, and the
+    joint and match-only archetype items of every slice. The imbue fallback
+    and the items_dict harvest both walk this, so a pick can't get an imbue
+    target on one slice and not on another (or be shown without its
+    target's name)."""
+    for ph in ("early", "mid", "late"):
+        yield from (((h.get("recommended") or {}).get("items") or {}).get("phases") or {}).get(ph) or []
+    for picks in (h.get("items_by_slice") or {}).values():
+        yield from picks or []
+    for c in (h.get("archetypes") or {}).get("clusters", []):
+        yield from c.get("build") or []
+    for key in ("joint_archetypes_by_slice", "match_only_archetypes_by_slice"):
+        for archs in (h.get(key) or {}).values():
+            for a in archs or []:
+                yield from a.get("items") or []
+
+
 def _build_patch_payload_inner(patch_id, raw_outputs, hero_out_dir, patch_cache_dir, PATCH_REGISTRY):
     baselines = compute_cross_hero_baselines(raw_outputs)
 
@@ -1503,15 +1576,8 @@ def _build_patch_payload_inner(patch_id, raw_outputs, hero_out_dir, patch_cache_
             if c.get("imbue_target_id"):
                 seen_item_ids.add(c["imbue_target_id"])
     for h in heroes_data:
-        for ph in ("early", "mid", "late"):
-            for p in h["recommended"]["items"]["phases"][ph]:
-                _harvest_imbue_targets(p)
-        for slc in ("all", "high"):
-            for p in h["items_by_slice"][slc]:
-                _harvest_imbue_targets(p)
-        for c in (h.get("archetypes", {}) or {}).get("clusters", []):
-            for p in (c.get("build") or []):
-                _harvest_imbue_targets(p)
+        for p in _hero_picks(h):
+            _harvest_imbue_targets(p)
     items_dict: dict[int, dict] = {}
     for iid in seen_item_ids:
         it = items_assets.get(iid)
@@ -1657,7 +1723,8 @@ def main() -> None:
 
     # Patch folders are never deleted — older patches stay on disk as data
     # (and still feed the cross-patch imbue fallback below) — but the PAGE
-    # ships exactly one patch: the current one. Ordering comes from the
+    # ships at most two: the current patch and one reference patch (see
+    # below). Ordering comes from the
     # registry's min_ts, not folder-name sort, since patch ids are thread
     # ids whose string order breaks when they gain a digit.
     patches_root = ROOT / "heroes"
@@ -1866,15 +1933,8 @@ def main() -> None:
                                 c["imbue_target_inferred"] = True
                                 c["imbue_target_source_patch"] = modal[1]
                                 modal_filled += 1
-                for ph in ("early", "mid", "late"):
-                    for p in h["recommended"]["items"]["phases"][ph]:
-                        _fill(p)
-                for slc in ("all", "high"):
-                    for p in h["items_by_slice"][slc]:
-                        _fill(p)
-                for c in (h.get("archetypes", {}) or {}).get("clusters", []):
-                    for p in (c.get("build") or []):
-                        _fill(p)
+                for p in _hero_picks(h):
+                    _fill(p)
         # Re-harvest items_dict ids since we just added new imbue_target_ids.
         # The patch's items_dict was built before fallback ran, so any newly
         # filled target won't resolve to a name. Rebuild items_dict per patch.
@@ -1887,15 +1947,8 @@ def main() -> None:
                     for c in (p.get("lineage_chain") or []):
                         if c.get("imbue_target_id"):
                             seen.add(c["imbue_target_id"])
-                for ph in ("early", "mid", "late"):
-                    for p in h["recommended"]["items"]["phases"][ph]:
-                        _harvest_ids(p)
-                for slc in ("all", "high"):
-                    for p in h["items_by_slice"][slc]:
-                        _harvest_ids(p)
-                for c in (h.get("archetypes", {}) or {}).get("clusters", []):
-                    for p in (c.get("build") or []):
-                        _harvest_ids(p)
+                for p in _hero_picks(h):
+                    _harvest_ids(p)
             for iid in seen:
                 if str(iid) in payload["items_dict"] or iid in payload["items_dict"]:
                     continue
@@ -1910,10 +1963,9 @@ def main() -> None:
         if filled or modal_filled:
             print(f"  imbue-target fallback: {filled} cross-patch + {modal_filled} hero-modal-inferred")
 
-    # The shipped patch was already chosen above; `patches` has exactly one
-    # entry. The key is kept (rather than flattened) so the page's existing
-    # per-patch data model — and the option of showing history again later —
-    # stays intact.
+    # The shipped patches were chosen above: `chosen` (the default tab) and,
+    # when one qualifies, the older reference patch. They stay keyed by patch
+    # id, which is what the page's patch toggle reads.
     default_patch = chosen
 
     page_data = {

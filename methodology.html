@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Methodology — Deadlock Optimal Builds</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<!-- Pinned with Subresource Integrity: if the CDN ever serves different bytes
+     for these URLs, the browser refuses them instead of running them. The
+     hashes are of KaTeX 0.16.9 as published; bump them with the version. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+  integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+  integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
   onload="renderMathInElement(document.body, {delimiters:[
     {left:'$$',right:'$$',display:true},
     {left:'$',right:'$',display:false}
@@ -467,18 +473,27 @@ $$
 </div>
 
 <h2 id="tags">7. Item tags</h2>
-<p>Every pick on the page wears one of four tag colors based on how often it appears across the community's top builds <em>for this hero</em>:</p>
+<p>Every pick gets a tag from two things: its <strong>pick rate</strong>, meaning how often it appears in the community's top builds <em>for this hero</em>, and its <strong>timing-adjusted lift</strong>, <code>adj_delta_pp</code>. The lift is the item's win rate minus the win rate expected for <em>any</em> item bought at the same point in the game:</p>
+<div class="eq">
+$$
+\text{adj\_delta\_pp}_i = 100 \cdot \big(\mathrm{WR}_i - \mathrm{WR}_{\text{ref}}(\bar t^{\,\text{buy}}_i)\big)
+$$
+</div>
+<p>Items bought late show up mostly in long games, and long games are mostly won, so a raw "WR minus hero baseline" flatters every late, expensive item. Under that raw lift the tags tracked item tier: almost every popular T4 read as proven and almost every popular T1–T2 as a trap. Comparing against same-timing items removes that.</p>
+<p>The classic 16-item builds, and data from before spec 1.4, are still tagged on the raw lift against the hero's baseline. The page's tag legend and tooltips say which comparison the slice on screen uses.</p>
 <table>
   <thead>
-    <tr><th>Tag</th><th>Pick rate</th><th>Meaning</th></tr>
+    <tr><th>Tag</th><th>Pick rate</th><th>Adjusted lift</th><th>Meaning</th></tr>
   </thead>
   <tbody>
-    <tr><td><span class="badge core">CORE</span></td><td class="num">&gt; 70%</td><td>universal pick for this hero</td></tr>
-    <tr><td><span class="badge flex">FLEX</span></td><td class="num">30–70%</td><td>situational pick</td></tr>
-    <tr><td><span class="badge situational">SIT.</span></td><td class="num">≤ 30%</td><td>counter / utility role; appears in some builds</td></tr>
-    <tr><td><span class="badge stat">STAT</span></td><td>n/a</td><td>purely stat-derived: optimizer found this WR, no community build uses it</td></tr>
+    <tr><td><span class="badge core">CORE ✓</span></td><td class="num">≥ 50%</td><td class="num">&gt; +1pp</td><td>popular, and wins more than same-timing items</td></tr>
+    <tr><td><span class="badge core">CORE ~</span></td><td class="num">≥ 50%</td><td class="num">−1 to +1pp</td><td>popular, with no edge over same-timing items</td></tr>
+    <tr><td><span class="badge stat">TRAP</span></td><td class="num">≥ 40%</td><td class="num">&lt; −1pp</td><td>popular, but wins less than same-timing items: worth questioning</td></tr>
+    <tr><td><span class="badge flex">TECH</span></td><td class="num">&lt; 30%</td><td class="num">&gt; +2pp</td><td>rarely picked, but wins more than same-timing items</td></tr>
+    <tr><td><span class="badge stat">STAT ✱</span></td><td class="num">&lt; 10%</td><td class="num">&gt; +3pp</td><td>tiny sample with a big edge: speculative</td></tr>
   </tbody>
 </table>
+<p>Picks that fit none of these fall back to a pick-rate band: <span class="badge core">CORE</span> (&gt; 70%), <span class="badge flex">FLEX</span> (30–70%), <span class="badge situational">SIT.</span> (under 30%), or <span class="badge stat">STAT</span> (no community build uses it; the optimizer found it from win rates alone).</p>
 <div class="callout warn">
   <strong>About <span class="badge stat">STAT</span> picks.</strong> The optimizer found a winning item that the community hasn't validated. It could be a hidden gem, or it could be sample noise the community has correctly identified as a trap. Treat with appropriate skepticism — these are bets, not consensus. Patches with thin data (e.g. brand-new patches) tend to have lots of <span class="badge stat">STAT</span> picks.
 </div>
@@ -625,30 +640,41 @@ $$
 </div>
 
 <h2 id="counters">14. Counter-pick panel</h2>
-<p>For every (hero, enemy_hero) pair, we pull <code>/v1/analytics/item-stats?hero_id=X&amp;enemy_hero_ids=Y</code> and compute, per item, the win-rate delta against the no-enemy-filter baseline:</p>
+<p>For every (hero, enemy_hero) pair, we pull <code>/v1/analytics/item-stats?hero_id=X&amp;enemy_hero_ids=Y</code> (Phantom+) and compare it with the same hero's item stats without the enemy filter. Two separate things come out of that comparison.</p>
+
+<h3>The matchup itself</h3>
+<p>How the hero does against that enemy, compared with how it does in general. Each side is pooled over the upgrades present in both files, weighted by matches:</p>
 <div class="eq">
 $$
-\Delta_{i, h, e} = \mathrm{WR}(i \mid \text{hero}=h, \text{enemy}=e) - \mathrm{WR}(i \mid \text{hero}=h)
+M_{h, e} = \mathrm{WR}(\text{pool} \mid h, \text{enemy}=e) - \mathrm{WR}(\text{pool} \mid h)
 $$
 </div>
-<p>Positive delta = item works <em>better</em> than usual when enemy $e$ is on the field.</p>
+<p>This is what the <strong>Matchup Matrix</strong> cells and the <strong>Easiest / Hardest matchups</strong> lists show.</p>
+
+<h3>Per-item counter signal</h3>
+<p>An item's edge against that enemy, beyond its usual edge, with the matchup's own effect taken out:</p>
+<div class="eq">
+$$
+\Delta_{i, h, e} = \big(\mathrm{WR}(i \mid h, e) - \mathrm{WR}(\text{pool} \mid h, e)\big) - \big(\mathrm{WR}(i \mid h) - \mathrm{WR}(\text{pool} \mid h)\big)
+$$
+</div>
+<p>Positive delta = item does <em>better</em> than usual when enemy $e$ is on the field. Without the pool terms, a hard matchup lowers every item's delta together. Most pairs then had all their items on one side, and summing a pair's items gave about 12× the matchup gap instead of anything item-specific.</p>
 
 <h3>Aggregating across selected enemies</h3>
-<p>When the user selects multiple enemies $\{e_1, e_2, \ldots, e_k\}$ in the panel, the page sums per-item deltas:</p>
+<p>When the user selects enemies $S = \{e_1, \ldots, e_k\}$, the page sums each item's confidence-weighted score over them and ranks by it. The Δpp column shows the summed $\Delta$:</p>
 <div class="eq">
 $$
-\text{matchup\_score}_{i, h, S} = \sum_{e \in S} \Delta_{i, h, e}
+\text{score}_{i, h, S} = \sum_{e \in S} \Delta_{i, h, e} \cdot \min\!\Big(1, \tfrac{n_{\text{vs}}}{300}\Big) \cdot \min\!\Big(1, \tfrac{n_{\text{base}}}{500}\Big)
 $$
 </div>
-<p>Top items by positive matchup_score are the buy recommendations; bottom items are the avoid recommendations.</p>
 
 <h3>Filters (so the signal isn't noise)</h3>
 <ul>
-  <li>$n_{\text{vs}} \ge 100$ matches in the matchup-specific slice</li>
-  <li>$n_{\text{baseline}} \ge 200$</li>
-  <li>$|\Delta| \ge 0.4\text{pp}$</li>
-  <li>Top 12 stored per pair, ranked by $|\Delta|$</li>
+  <li>$n_{\text{vs}} \ge 25$ and $n_{\text{base}} \ge 50$ (anything thinner is noise; the confidence weight handles the rest)</li>
+  <li>a weighted score of at least 0.05 in size</li>
+  <li>the top 12 stored per pair, ranked by the size of the weighted score</li>
 </ul>
+<p>The example below predates this change: its Δpp values still include the matchup effect.</p>
 
 <div class="callout example">
   <strong>Shiv vs Lash counter signals (high MMR).</strong>
@@ -694,10 +720,13 @@ $$
 <p>The <strong>winner premium</strong> $\overline{\text{AP}}^{\text{winners}}_a - \overline{\text{AP}}^{\text{pop}}_a$ is the cleanest "what should I do differently" signal in the dataset — a positive premium means winners invest in this ability more than the average player.</p>
 
 <h3>Best opener (first 4 points)</h3>
-<p>The ordered first-4-points pattern with highest WR over enough sample (≥400 all-MMR / ≥200 high-MMR).</p>
+<p>The ordered first-4-points pattern with the highest Wilson lower bound on its win rate, among patterns with enough sample (≥400 all-MMR / ≥200 high-MMR).</p>
 
-<h3>Best full sequence</h3>
-<p>The highest-WR complete 16-point ordering with sample ≥200 all-MMR / ≥100 high-MMR.</p>
+<h3>Best opening, first N points (formerly "best full sequence")</h3>
+<p>Complete 16-point ladders can't be ranked by win rate. Only games long enough to spend every point produce one, and those are mostly won games, so a full ladder's win rate ran 67–80% at Phantom+ whatever the order was. So the page now ranks <strong>openings</strong>: the first $N$ points, where $N$ is the longest length that 90% of the slice's matches reach. Every ladder that starts that way is pooled, and the openings are ranked by their Wilson lower bound. Read its win rate against the reference shown beside it, the win rate of every ladder that reached $N$ points, not against the hero baseline: those matches already outlasted the shortest 10%. $N$ is 13–15 on patch 11-04.</p>
+
+<h3>Match-only max-order archetypes</h3>
+<p>The dashed tabs above the item build are max orders seen in match data but in no published template. They are sorted by how many matches play them. Each tab's lift is measured against every ladder that maxes three abilities, not against the hero's baseline, which had the same survivorship problem. The ladder shown for one is its most-played full ladder.</p>
 
 <div class="callout example">
   <strong>Shiv high-MMR ability priority.</strong>
