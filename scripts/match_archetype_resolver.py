@@ -63,6 +63,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import os
 import sys
@@ -311,13 +312,23 @@ def _select_items(stats: list[dict], category_bands: dict | None,
     match end. Counting held rather than bought matters: every chain's cheap
     components are bought nearly every match, then absorbed."""
     items_by_id = _load_items(patch_id)
-    _, lineage_canon = build_lineage_map(items_by_id)
+    ancestors_of, lineage_canon = build_lineage_map(items_by_id)
 
     def held(s: dict) -> int:
         return max(0, s.get("matches", 0) - (s.get("sold") or 0))
 
-    return select_picks(one_per_lineage(_decorate(stats, items_by_id, held), lineage_canon),
-                        category_bands)
+    ranked = _decorate(stats, items_by_id, held)
+    # RESOLUTION_SCHEMA 3: with ancestors_of, items built from the same
+    # component are siblings, not one chain, so both can be kept. Passed only
+    # where inventory.one_per_lineage takes it.
+    if _ONE_PER_LINEAGE_TAKES_ANCESTORS:
+        kept = one_per_lineage(ranked, lineage_canon, ancestors_of=ancestors_of)
+    else:
+        kept = one_per_lineage(ranked, lineage_canon)
+    return select_picks(kept, category_bands)
+
+
+_ONE_PER_LINEAGE_TAKES_ANCESTORS = "ancestors_of" in inspect.signature(one_per_lineage).parameters
 
 
 def _select_classic_items(stats: list[dict], patch_id: str | None = None) -> list[dict]:
@@ -374,8 +385,9 @@ def resolve_archetype(
         status = status_of(cached) if items else "no_match"
         result = {**cached, "schema": RESOLUTION_SCHEMA, "status": status,
                   "final": closed, "window": window, "items": items,
-                  # An older schema's items are its classic build, so keep them.
-                  "classic_items": (cached["items"] if cached.get("schema", 1) < RESOLUTION_SCHEMA
+                  # Schema 1 picked items by the classic rules, so its items
+                  # are the classic build; every later schema is recomputed.
+                  "classic_items": (cached["items"] if cached.get("schema", 1) < 2
                                     else _select_classic_items(stats, patch_id)),
                   "resolved_at_unix": int(time.time()), "from_cache": False}
         _write_resolution(cache_path, result)
@@ -541,10 +553,18 @@ def _bulk(patch_id: str, use_cache: bool = True, verbose: bool = True,
             tpl_archs = (d["items"].get(src_label) or {}).get("joint_archetypes") or []
             tpl_fps = {tuple(a.get("fingerprint_ability_ids") or []) for a in tpl_archs}
             template_fp_by_hs[(hid, short)] = tpl_fps
-            full_orders = (d["ability_orders"].get(src_label) or {}).get("best_full_orders") or []
+            orders = d["ability_orders"].get(src_label) or {}
+            if "max_order_archetypes" in orders:
+                # Spec 1.4+: the page seeds match-only archetypes from these
+                # (the most-played max orders); best_full_orders became pooled
+                # prefixes whose fingerprints no longer match them.
+                candidate_fps = [tuple(a.get("fingerprint_ability_ids") or [])
+                                 for a in orders["max_order_archetypes"]]
+            else:
+                candidate_fps = [_max_order_fingerprint(r.get("sequence_ids") or [])
+                                 for r in orders.get("best_full_orders") or []]
             seen_fps: set[tuple] = set()
-            for r in full_orders:
-                fp = _max_order_fingerprint(r.get("sequence_ids") or [])
+            for fp in candidate_fps:
                 if not fp or len(fp) < 3 or fp in tpl_fps or fp in seen_fps:
                     continue
                 seen_fps.add(fp)
