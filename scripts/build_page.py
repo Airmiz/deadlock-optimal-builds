@@ -1698,6 +1698,7 @@ HTML = """<!doctype html>
   // Slice short-codes ↔ display labels. Kept in one place so renderers
   // and the empty-state messaging stay consistent.
   const SLICE_LABELS = { all: 'All MMR', high: 'Phantom+', asc: 'Ascendant+', eter: 'Eternus+' };
+  const SLICE_ORDER = ['eter', 'asc', 'high', 'all'];
 
   // True if at least one hero on the active patch has a BUILD for this slice.
   // Higher-rank slices are sometimes empty on a freshly-released patch, and a
@@ -1924,27 +1925,73 @@ HTML = """<!doctype html>
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  // Plain-text export for the active build (current hero, MMR, archetype).
+  // The build the hero view is showing, as one object. renderMain and the
+  // clipboard export both read it, so what gets copied is what's on screen.
+  // Which items show, in priority order:
+  //   joint archetype (§3.6, items from published templates)
+  //   > match-only archetype with resolved items (the resolver finds the
+  //     accounts that run this priority and aggregates their item stats)
+  //   > legacy item-set archetype
+  //   > the slice's recommended build.
+  // A match-only archetype WITHOUT resolved items keeps the slice's items and
+  // contributes only its ability ladder; the caveat note says so.
+  // Legacy archetypes are addressed by their raw index in
+  // archetypes.clusters, so a filter in the panel can't shift which one opens.
+  function activeBuildFor(h) {
+    const key = jointArchKey(h.id, mmrSlice);
+    const clusters = (h.archetypes && h.archetypes.clusters) || [];
+    const activeArchIdx = activeArchetypeIdxByHero[h.id];
+    const legacy = activeArchIdx != null ? clusters[activeArchIdx] : null;
+    const activeArch = legacy && legacy.build && legacy.build.length ? legacy : null;
+    const jointArchsForSlice = (h.joint_archetypes_by_slice && h.joint_archetypes_by_slice[mmrSlice]) || [];
+    const activeJointArchId = activeJointArchByHeroSlice[key];
+    const activeJointArch = activeJointArchId != null
+      ? (jointArchsForSlice.find(a => a.archetype_id === activeJointArchId) || null)
+      : null;
+    const matchArchsForSlice = (h.match_only_archetypes_by_slice && h.match_only_archetypes_by_slice[mmrSlice]) || [];
+    const activeMatchArchIdx = activeMatchArchByHeroSlice[key];
+    const activeMatchArch = activeMatchArchIdx != null ? (matchArchsForSlice[activeMatchArchIdx] || null) : null;
+    const matchResolved = !!(activeMatchArch && activeMatchArch.items && activeMatchArch.items.length);
+    const sliceItems = (h.items_by_slice || {})[mmrSlice] || [];
+    let items, variant;
+    if (activeJointArch) {
+      items = activeJointArch.items;
+      variant = `Max ${activeJointArch.fingerprint_ability_names.join(' → ')} archetype (community templates)`;
+    } else if (matchResolved) {
+      items = activeMatchArch.items;
+      variant = `Max ${activeMatchArch.fingerprint_ability_names.join(' → ')} archetype (match-resolved items)`;
+    } else if (activeArch) {
+      items = activeArch.build;
+      variant = `${activeArch.label} archetype build`;
+    } else {
+      items = sliceItems;
+      variant = activeMatchArch
+        ? `Recommended items with the max ${activeMatchArch.fingerprint_ability_names.join(' → ')} ability ladder`
+        : 'Recommended build · synergy ILP';
+    }
+    // The archetype's own ability ladder, shown under the item phases.
+    let ladder = null;
+    if (activeJointArch && (activeJointArch.modal_full_ladder_names || []).length) {
+      ladder = { names: activeJointArch.modal_full_ladder_names,
+                 wr: activeJointArch.mean_win_rate, matches: activeJointArch.total_matches, players: null };
+    } else if (activeMatchArch && (activeMatchArch.best_full_ladder_names || []).length) {
+      ladder = { names: activeMatchArch.best_full_ladder_names,
+                 wr: activeMatchArch.best_full_ladder_wr, matches: activeMatchArch.best_full_ladder_matches,
+                 players: activeMatchArch.best_full_ladder_players };
+    }
+    return { activeArch, activeArchIdx: activeArch ? activeArchIdx : null,
+             jointArchsForSlice, activeJointArch, matchArchsForSlice, activeMatchArch,
+             sliceItems, items, variant, ladder,
+             abInfo: (h.ability_orders || {})[mmrSlice] || {} };
+  }
+
+  // Plain-text export of exactly what the hero view shows (activeBuildFor):
+  // the same items, the same slice's ability priority and orders, and the
+  // open archetype's ladder when there is one.
   function buildExportText(hero) {
-    // Selection order matches renderMain: joint archetype (§3.6) > legacy
-    // item-set archetype > slice default.
-    const jointArchs = (hero.joint_archetypes_by_slice && hero.joint_archetypes_by_slice[mmrSlice]) || [];
-    const jointArchId = activeJointArchByHeroSlice[jointArchKey(hero.id, mmrSlice)];
-    const activeJoint = jointArchId != null ? jointArchs.find(a => a.archetype_id === jointArchId) : null;
-    const items = activeJoint
-      ? activeJoint.items
-      : (activeArchetypeIdxByHero[hero.id] != null
-          ? (() => {
-              const meaningful = (hero.archetypes && hero.archetypes.clusters || []).filter(c => c.build_count >= 2 && c.build);
-              return meaningful[activeArchetypeIdxByHero[hero.id]].build;
-            })()
-          : hero.items_by_slice[mmrSlice]);
+    const view = activeBuildFor(hero);
+    const { items, variant, abInfo, ladder } = view;
     const total = items.reduce((s, i) => s + (i.cost || 0), 0);
-    const variant = activeJoint
-      ? `${activeJoint.fingerprint_ability_names.join(' / ')} archetype (§3.6 joint optimization)`
-      : (activeArchetypeIdxByHero[hero.id] != null
-          ? `${(hero.archetypes.clusters.filter(c => c.build_count >= 2 && c.build)[activeArchetypeIdxByHero[hero.id]] || {}).label} archetype build`
-          : 'Recommended build · synergy ILP');
     const phaseFromBuyMin = (m) => m < 12.5 ? 'EARLY' : m < 25 ? 'MID' : 'LATE';
     const phaseLabels = { EARLY: 'EARLY (laning · ≤12.5 min)', MID: 'MID (mid game · 12.5–25 min)', LATE: 'LATE (late game · 25+ min)' };
 
@@ -1978,18 +2025,20 @@ HTML = """<!doctype html>
       lines.push('');
     }
 
-    // Ability priority + best opener (from recommended view, applies regardless of build)
-    const ab = hero.recommended.abilities;
-    if (ab.ap_priority_order && ab.ap_priority_order.length) {
-      lines.push(`Ability priority: ${ab.ap_priority_order.join(' > ')}`);
-    }
-    if (ab.best_opener_first4 && ab.best_opener_first4.sequence_names) {
-      const op = ab.best_opener_first4;
-      lines.push(`Best opener (first 4): ${op.sequence_names.join(' → ')} (${(op.win_rate*100).toFixed(2)}% over ${op.matches.toLocaleString()} matches)`);
-    }
-    if (ab.best_full_order && ab.best_full_order.sequence_names) {
-      const f = ab.best_full_order;
-      lines.push(`Best full sequence: ${f.sequence_names.join(' → ')} (${(f.win_rate*100).toFixed(2)}% over ${f.matches.toLocaleString()} matches)`);
+    // Ability sections, from the same slice data the page renders.
+    const pr = abInfo.priority || [];
+    if (pr.length) lines.push(`Ability priority: ${pr.map(a => a.name).join(' > ')}`);
+    const orderLine = (label, o) => {
+      if (!o || !(o.sequence_names || []).length) return;
+      const pl = o.players ? ` · ${o.players.toLocaleString()} players` : '';
+      lines.push(`${label}: ${o.sequence_names.join(' → ')} (${(o.win_rate*100).toFixed(2)}% over ${o.matches.toLocaleString()} matches${pl})`);
+    };
+    orderLine('Best opener (first 4)', abInfo.best_opener);
+    orderLine('Best full order', abInfo.best_full);
+    if (ladder) {
+      const wr = ladder.wr != null ? `${(ladder.wr*100).toFixed(2)}%` : 'n/a';
+      const m = ladder.matches != null ? ` over ${ladder.matches.toLocaleString()} matches` : '';
+      lines.push(`Archetype ability order: ${ladder.names.join(' → ')} (${wr}${m})`);
     }
     lines.push('');
     lines.push(`Source: ${DATA.data_source} · spec ${DATA.spec_version}`);
@@ -2262,68 +2311,37 @@ HTML = """<!doctype html>
       return;
     }
 
-    // Determine active build: either the recommended (default) or the
-    // user-selected archetype's composite build for this hero.
-    const activeArchIdx = activeArchetypeIdxByHero[h.id];
-    const meaningfulArchs = (h.archetypes && h.archetypes.clusters || []).filter(c => c.build_count >= 2 && c.build);
-    const activeArch = (activeArchIdx != null) ? meaningfulArchs[activeArchIdx] : null;
-    // Methodology review §3.6: joint item+ability archetypes for the current slice.
-    // Selecting one swaps both the items AND the ability priority below.
-    // In v1 (classic) mode these arrays are forced empty so no
-    // archetype state can leak into the rendering even if the user
-    // previously selected a tab in v2.
-    const jointArchsForSlice = (h.joint_archetypes_by_slice && h.joint_archetypes_by_slice[mmrSlice]) || [];
-    const activeJointArchId = activeJointArchByHeroSlice[jointArchKey(h.id, mmrSlice)];
-    const activeJointArch = (activeJointArchId != null)
-      ? jointArchsForSlice.find(a => a.archetype_id === activeJointArchId)
-      : null;
-    // Match-only ability-priority archetypes (raw match data, no template items).
-    const matchArchsForSlice = (h.match_only_archetypes_by_slice && h.match_only_archetypes_by_slice[mmrSlice]) || [];
-    const activeMatchArchIdx = activeMatchArchByHeroSlice[jointArchKey(h.id, mmrSlice)];
-    const activeMatchArch = (activeMatchArchIdx != null) ? matchArchsForSlice[activeMatchArchIdx] : null;
-    // Get build for current MMR slice (or the active archetype's composite).
-    // If the slice is empty for THIS hero (e.g. Eternus+ on a niche hero),
-    // show an explicit empty-state instead of a blank build column.
-    const sliceItems = h.items_by_slice[mmrSlice] || [];
+    // The build on screen, shared with the clipboard export so the two can't
+    // disagree (see activeBuildFor).
+    const view = activeBuildFor(h);
+    const { activeArch, activeArchIdx, jointArchsForSlice, activeJointArch,
+            matchArchsForSlice, activeMatchArch, sliceItems, items } = view;
     const sliceMeta = h.mmr[mmrSlice] || {};
-    const sliceEmpty = !activeArch && sliceItems.length === 0;
-    if (sliceEmpty) {
-      // Pick a fallback slice with data so we can still show the hero header
-      const fallback = effectiveSlice();
+    // If the slice is empty for THIS hero (e.g. Eternus+ on a niche hero),
+    // show an explicit empty-state instead of a blank build column. This
+    // holds even with an item-set archetype open: those builds aren't
+    // per-slice, and the header would otherwise show the empty slice's
+    // tiny-sample WR as if it described them.
+    if (sliceItems.length === 0) {
+      const withBuild = SLICE_ORDER.filter(s => ((h.items_by_slice || {})[s] || []).length > 0);
+      const suggest = withBuild.length
+        ? `Try ${withBuild.map(s => SLICE_LABELS[s]).join(' or ')}, where ${escHtml(h.name)} has a build on this patch.`
+        : `${escHtml(h.name)} has no build in any rank slice on this patch yet.`;
       main.innerHTML = `
         <div class="hero-header">
-          <img src="${h.image || ''}" class="hero-portrait" onerror="this.style.opacity=0.2">
+          ${imgTag(h.image, h.name.charAt(0), 'class="hero-portrait"')}
           <div class="hero-title">
-            <h2>${h.name}</h2>
+            <h2>${escHtml(h.name)}</h2>
             <div class="stats">
               <div class="stat" style="color:var(--text-dim)">Insufficient ${SLICE_LABELS[mmrSlice]} data on ${escHtml(activePatch.title)}${sliceMeta.matches ? ` (${sliceMeta.matches.toLocaleString()} matches, below threshold)` : ''}.</div>
             </div>
           </div>
         </div>
         <div class="empty-state" style="margin-top:18px">
-          <p><strong>No build available at ${SLICE_LABELS[mmrSlice]}</strong> for ${h.name} on ${escHtml(activePatch.title)}.</p>
-          <p style="font-size:13px;margin-top:8px;color:var(--text-dim)">Higher-rank slices need a few thousand matches per hero before the optimizer has anything to chew on. Try ${SLICE_LABELS.all} for now — the data tap-tap-taps in over the patch's lifetime.</p>
+          <p><strong>No build available at ${SLICE_LABELS[mmrSlice]}</strong> for ${escHtml(h.name)} on ${escHtml(activePatch.title)}.</p>
+          <p style="font-size:13px;margin-top:8px;color:var(--text-dim)">Higher-rank slices need a few thousand matches per hero before the optimizer has anything to work with. ${suggest}</p>
         </div>`;
       return;
-    }
-    // Build selection priority:
-    //   joint archetype (§3.6, items from published templates)
-    //   > match-only archetype with resolved items (the resolver script
-    //     finds the actual accounts who run this priority and aggregates
-    //     their item-stats)
-    //   > legacy item-set archetype
-    //   > slice default.
-    // Match-only archetypes WITHOUT resolved items fall through to the
-    // slice default and rely on the caveat banner above to explain.
-    let items;
-    if (activeJointArch) {
-      items = activeJointArch.items;
-    } else if (activeMatchArch && activeMatchArch.items && activeMatchArch.items.length) {
-      items = activeMatchArch.items;
-    } else if (activeArch) {
-      items = activeArch.build;
-    } else {
-      items = sliceItems;
     }
 
     // Build "events" — each phase column contains the buy events that happen
@@ -2402,7 +2420,7 @@ HTML = """<!doctype html>
     const sigCount = items.filter(i => i.signature).length;
 
     // Ability data for current slice
-    const abInfo = h.ability_orders[mmrSlice];
+    const abInfo = view.abInfo;
     const slice = h.mmr[mmrSlice];
     const wr = slice.wr;
 
@@ -3175,13 +3193,18 @@ HTML = """<!doctype html>
     if (!archetypes || !archetypes.clusters || archetypes.clusters.length === 0) {
       return '<div class="summary-line">Not enough community builds to cluster.</div>';
     }
-    // Filter out tiny clusters (<2 builds) — they're outliers, not archetypes
-    const meaningful = archetypes.clusters.filter(c => c.build_count >= 2);
+    // Filter out tiny clusters (<2 builds) — they're outliers, not archetypes.
+    // Each row keeps its raw index into archetypes.clusters, which is what
+    // the View button stores, so the filter can't make it open a different
+    // cluster than the one it sits on.
+    const meaningful = archetypes.clusters
+      .map((c, idx) => ({ c, idx }))
+      .filter(({ c }) => c.build_count >= 2);
     if (meaningful.length === 0) {
       return `<div class="summary-line">Only ${archetypes.total_builds} community build(s) found — too few to cluster meaningfully.</div>`;
     }
-    return `<div class="archetype-panel">${meaningful.map((c, idx) => {
-      const isPrimary = idx === 0;
+    return `<div class="archetype-panel">${meaningful.map(({ c, idx }, pos) => {
+      const isPrimary = pos === 0;
       const isActive = (activeIdx === idx);
       const mix = c.category_mix || {};
       const sigs = (c.signature_items || []).slice(0, 4);
