@@ -32,6 +32,14 @@ Two scoring rules:
 Both functions return a `(wins, matches, item_id) -> score` closure.
 The harness's `--scoring` flag selects which is used.
 
+3. `make_buy_time_trend_score_fn` — the production rule since spec 1.4
+   (review H2). A continuous version of rule 1: fit the hero's item win
+   rate against average buy time (a matches-weighted straight line over
+   all its upgrade items), then score an item as its Wilson lower bound
+   minus the line's value at the item's buy time. Phase buckets are too
+   coarse: "late" runs from minute 25 to the end, so inside it a
+   minute-38 item still beat a minute-26 one on survivorship alone.
+
 Note: the time-discount rule is structurally pessimistic about T4 items
 (they get discounted even when their lift is genuine). It's exposed here
 because the review specifies it and the harness will tell us empirically
@@ -122,6 +130,63 @@ def make_buy_time_bucket_score_fn(
         ph = item_phase.get(item_id)
         ref = phase_baselines.get(ph, baseline_wr) if ph else baseline_wr
         return wins / matches - ref
+
+    return _score
+
+
+def buy_time_trend(item_stats: list, items_by_id: dict,
+                   fallback_wr: float) -> Callable[[float], float]:
+    """Matches-weighted least-squares line of item WR against avg buy time.
+
+    Returns `t -> expected WR of an item bought at t seconds` for this hero
+    and slice. Falls back to the flat `fallback_wr` when fewer than two
+    distinct buy times carry matches.
+    """
+    pts = []
+    for s in item_stats:
+        it = items_by_id.get(s["item_id"])
+        if not it or not _is_upgrade(it) or s.get("matches", 0) <= 0:
+            continue
+        t = s.get("avg_buy_time_s")
+        if t is None:
+            continue
+        pts.append((float(t), s["wins"] / s["matches"], s["matches"]))
+    w = sum(m for *_, m in pts)
+    if not w:
+        return lambda t: fallback_wr
+    mt = sum(t * m for t, _, m in pts) / w
+    my = sum(y * m for _, y, m in pts) / w
+    var = sum(m * (t - mt) ** 2 for t, _, m in pts)
+    if var <= 0:
+        return lambda t: my
+    slope = sum(m * (t - mt) * (y - my) for t, y, m in pts) / var
+    return lambda t: my + slope * (t - mt)
+
+
+def make_buy_time_trend_score_fn(
+    item_stats: list, items_by_id: dict, baseline_wr: float,
+) -> Callable[[int, int, int], float]:
+    """Score = Wilson LB − (WR expected for an item bought at this time).
+
+    The production scoring rule (review H2). Players who are winning buy
+    more and buy sooner, so the later an item lands, the higher its raw WR
+    whatever it does: on patch 11-04 hero item WRs rise a median 1.4pp
+    (all MMR) to 2.2pp (Phantom+) per 10 minutes of buy time. Subtracting
+    the hero's own trend compares each item with items bought at the
+    same point of the game. Items missing a buy time keep the hero
+    baseline as their reference.
+    """
+    from build_hero_output import wilson_lb  # local: build_hero_output imports us lazily
+
+    trend = buy_time_trend(item_stats, items_by_id, baseline_wr)
+    t_by_id = {s["item_id"]: s.get("avg_buy_time_s") for s in item_stats}
+
+    def _score(wins: int, matches: int, item_id: int) -> float:
+        if matches <= 0:
+            return 0.0
+        t = t_by_id.get(item_id)
+        ref = trend(t) if t is not None else baseline_wr
+        return wilson_lb(wins, matches) - ref
 
     return _score
 

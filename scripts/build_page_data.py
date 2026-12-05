@@ -516,17 +516,22 @@ def _aggregate_cluster_build(in_builds: list[dict], hero_item_stats: list[dict],
         })
 
     # Lineage dedupe — keep highest cluster pick rate per lineage
-    by_lineage: dict[int, dict] = {}
-    for c in candidates:
-        canon = lineage_canon.get(c["item_id"], c["item_id"])
-        existing = by_lineage.get(canon)
-        if (existing is None
-                or c["cluster_pick_rate"] > existing["cluster_pick_rate"]
-                or (c["cluster_pick_rate"] == existing["cluster_pick_rate"] and c["tier"] > existing["tier"])):
-            by_lineage[canon] = c
-    candidates = list(by_lineage.values())
-
-    ranked = sorted(candidates, key=lambda x: -x["cluster_pick_rate"])
+    if CLASSIC:
+        by_lineage: dict[int, dict] = {}
+        for c in candidates:
+            canon = lineage_canon.get(c["item_id"], c["item_id"])
+            existing = by_lineage.get(canon)
+            if (existing is None
+                    or c["cluster_pick_rate"] > existing["cluster_pick_rate"]
+                    or (c["cluster_pick_rate"] == existing["cluster_pick_rate"] and c["tier"] > existing["tier"])):
+                by_lineage[canon] = c
+        ranked = sorted(by_lineage.values(), key=lambda x: -x["cluster_pick_rate"])
+    else:
+        # Per upgrade chain, so siblings built from one component can both
+        # stay; see inventory.one_per_lineage (review H1).
+        ranked = one_per_lineage(
+            sorted(candidates, key=lambda x: (-x["cluster_pick_rate"], -x["tier"])),
+            lineage_canon, ancestors_of)
     picks = [dict(c) for c in select_picks(ranked, category_bands)]
 
     # Decorate with lineage chains (same shape as the recommended build).
@@ -582,7 +587,7 @@ def _optimize_cluster_build(in_builds: list[dict], hero_item_stats: list,
     # Lazy import to avoid circular deps
     import sys as _sys
     _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from build_hero_output import build_candidates, method_synergy_ilp  # noqa
+    from build_hero_output import build_candidates, method_synergy_ilp, production_scoring  # noqa
 
     n_builds = len(in_builds)
     if n_builds == 0:
@@ -601,9 +606,11 @@ def _optimize_cluster_build(in_builds: list[dict], hero_item_stats: list,
 
     # Build the standard candidate pool (Wilson scored, lineage-deduped) for
     # this hero, then intersect with the archetype's vocabulary.
+    score_fn, reference_wr, budget = production_scoring(hero_item_stats, items_assets, baseline_wr)
     all_candidates = build_candidates(
         hero_item_stats, items_assets, baseline_wr,
-        min_matches=300, lineage_canon=lineage_canon,
+        min_matches=300, lineage_canon=lineage_canon, score_fn=score_fn,
+        ancestors_of=ancestors_of, reference_wr=reference_wr,
     )
 
     cluster_cands = {iid: c for iid, c in all_candidates.items()
@@ -630,7 +637,8 @@ def _optimize_cluster_build(in_builds: list[dict], hero_item_stats: list,
     # Run the synergy ILP on the cluster-restricted pool.
     try:
         picks = method_synergy_ilp(cluster_cands, pair_stats, pair_min_matches=200,
-                                   category_bands=category_bands)
+                                   soul_budgets={"late": budget} if budget else None,
+                                   category_bands=category_bands, baseline_wr=baseline_wr)
     except Exception:
         return []
 
@@ -966,6 +974,24 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             }) for p in (d["items"].get(src, {}).get("synergy_ilp", {}).get("picks") or [])]
             for slice_label, src in SLICE_KEYS
         },
+        # The souls the slice's recommended build was held to (spec 1.4, review
+        # H2): a full inventory of the hero's held items at their mean cost.
+        # None under the classic rules, on thin slices, and in older hero JSONs.
+        "soul_budget_by_slice": {
+            slice_label: (d["items"].get(src) or {}).get("soul_budget")
+            for slice_label, src in SLICE_KEYS
+        },
+        # What the slice's item tags compare each item's WR with (review M4):
+        # "same_timing" when they were classified on adj_delta_pp (the WR
+        # expected of an item bought at the same time), "hero_baseline" under
+        # the classic rules and in pre-1.4 hero JSONs (wr_delta_pp).
+        "tag_reference_by_slice": {
+            slice_label: ("same_timing"
+                          if any("adj_delta_pp" in p for p in
+                                 ((d["items"].get(src) or {}).get("synergy_ilp") or {}).get("picks") or [])
+                          else "hero_baseline")
+            for slice_label, src in SLICE_KEYS
+        },
         "archetypes": archetypes or {"clusters": [], "total_builds": 0},
         # Joint item + ability archetypes (methodology review §3.6).
         # Per-MMR-slice list, each entry self-contained with its own
@@ -994,11 +1020,6 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
                       for arch in (d["items"].get(src, {}).get("joint_archetypes") or [])}
         for slice_label, src in SLICE_KEYS
     }
-    baseline_wr_by_slice = {
-        slice_label: out["mmr"].get(slice_label, {}).get("wr")
-        for slice_label, _ in SLICE_KEYS
-    }
-
     # Lazy import to avoid a hard dep when the resolver hasn't run yet.
     import hashlib
     resolutions_dir = CACHE / "match_archetype_resolutions" / patch_id
@@ -1027,9 +1048,9 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             # Their scores favour cheap components, so keep each chain's top
             # tier rather than its top score.
             from build_hero_output import build_lineage_map
-            _, canon = build_lineage_map(items_assets)
+            ancestors, canon = build_lineage_map(items_assets)
             by_tier = sorted(stored, key=lambda p: (-p["tier"], -p["score"]))
-            kept = {p["item_id"] for p in one_per_lineage(by_tier, canon)}
+            kept = {p["item_id"] for p in one_per_lineage(by_tier, canon, ancestors)}
             stored = select_picks(sorted((p for p in stored if p["item_id"] in kept),
                                          key=lambda p: -p["score"]),
                                   d.get("category_bands"))
@@ -1057,7 +1078,50 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
 
     out["match_only_archetypes_by_slice"] = {}
     for slice_label, src in SLICE_KEYS:
-        full_orders = (d["ability_orders"].get(src) or {}).get("best_full_orders") or []
+        orders = d["ability_orders"].get(src) or {}
+        if "max_order_archetypes" in orders:
+            # Spec 1.4+: the most-played max orders, with their lift measured
+            # against every ladder that maxes three abilities (review X2; see
+            # build_hero_output.max_order_archetypes).
+            template_fps = template_fingerprints_by_slice.get(slice_label, set())
+            match_only = []
+            for a in orders["max_order_archetypes"]:
+                fp = tuple(a["fingerprint_ability_ids"])
+                if fp in template_fps:
+                    continue  # already a template cluster; skip the duplicate
+                rep_ids = a.get("representative_sequence_ids") or []
+                bucket = {
+                    "fingerprint_ability_ids": list(fp),
+                    "fingerprint_ability_names": a["fingerprint_ability_names"],
+                    "n_sequences": a["n_sequences"],
+                    "total_matches": a["matches"],
+                    "total_wins": a["wins"],
+                    "n_players": a["players"],
+                    "mean_win_rate": a["win_rate"],
+                    "win_rate_lift_pp": a["win_rate_lift_pp"],
+                    "lift_reference_win_rate": a["reference_win_rate"],
+                }
+                if rep_ids:
+                    # The archetype's most-played full ladder (no longer its
+                    # highest-WR one), under the field names the page reads.
+                    bucket["best_full_ladder_ids"] = rep_ids
+                    bucket["best_full_ladder_names"] = [abilities_meta.get(x, "?") for x in rep_ids]
+                    bucket["best_full_ladder_wr"] = a.get("representative_win_rate")
+                    bucket["best_full_ladder_matches"] = a.get("representative_matches")
+                    bucket["best_full_ladder_players"] = None
+                resolved = _load_resolved_items(slice_label, fp)
+                if resolved:
+                    bucket["items"] = resolved
+                    bucket["resolved"] = True
+                match_only.append(bucket)
+            # Most played first: the lift is now centred near zero, so it no
+            # longer says which alternative matters most.
+            match_only.sort(key=lambda b: -b["total_matches"])
+            out["match_only_archetypes_by_slice"][slice_label] = match_only
+            continue
+        # Hero JSONs from before spec 1.4 only carry the five best-WR ladders.
+        # Their lift is survivorship (review X2), so it isn't shipped.
+        full_orders = orders.get("best_full_orders") or []
         # Bucket every sequence by its max-order fingerprint. The per-hero
         # JSON renames the raw API `abilities` field to `sequence_ids`.
         by_fp: dict[tuple, dict] = {}
@@ -1091,7 +1155,6 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
                     "sequence_ids": r.get("sequence_ids") or [],
                 }
 
-        baseline = baseline_wr_by_slice.get(slice_label) or 0
         template_fps = template_fingerprints_by_slice.get(slice_label, set())
         match_only = []
         for fp, bucket in by_fp.items():
@@ -1101,7 +1164,7 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
                 continue
             wr = bucket["total_wins"] / bucket["total_matches"]
             bucket["mean_win_rate"] = round(wr, 4)
-            bucket["win_rate_lift_pp"] = round((wr - baseline) * 100, 2) if baseline else None
+            bucket["win_rate_lift_pp"] = None
             # Promote the representative-full-ladder tracking from
             # internal scratch field to the final emitted shape. The
             # page renders this as the archetype's 16-step AP order.
@@ -1120,8 +1183,7 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
                 bucket["items"] = resolved
                 bucket["resolved"] = True
             match_only.append(bucket)
-        # Sort by lift descending so the headline "alternatives" land first.
-        match_only.sort(key=lambda b: -(b.get("win_rate_lift_pp") or -999))
+        match_only.sort(key=lambda b: -b["total_matches"])
         out["match_only_archetypes_by_slice"][slice_label] = match_only
 
     # Decorate each cluster's composite build with affinity/signature using
@@ -1140,17 +1202,31 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
     return out
 
 
-def compute_counters_for_patch(patch_id: str, top_k: int = 12) -> dict:
+def compute_counters_for_patch(patch_id: str, top_k: int = 12) -> tuple[dict, dict]:
     """
-    For each (hero, enemy) cached counter file, compute per-item WR delta
-    against the no-enemy-filter baseline. Returns:
-      { hero_id: { enemy_id: [ {item_id, delta_pp, n_vs, n_base, name, category, tier, cost, image}, ... ] } }
-    where each list holds the top-K items by |delta|, mixing buy-this and avoid-this picks.
+    For each (hero, enemy) cached counter file, compute how much more (or
+    less) each item wins against that enemy than it does in general, over
+    and above how the matchup itself goes. Returns (counters, matchups):
+      counters = { hero_id: { enemy_id: [ {item_id, delta_pp, confidence_weighted_score, n_vs, n_base}, ... ] } }
+        each list holding the top-K items by |score|, buy-this and avoid-this mixed;
+      matchups = { hero_id: { enemy_id: {delta_pp, n_item_rows} } }
+        the matchup itself: the hero's item-holding WR against this enemy minus
+        its item-holding WR in general, in pp.
+
+    delta_pp = (item WR vs enemy − pooled WR vs enemy) − (item WR overall −
+    pooled WR overall), both pools taken over the upgrades present in both
+    files, each weighted by its own matches (review M2). The old delta,
+    item WR vs enemy − item WR overall, carried the matchup's whole effect
+    into every item: in 54% of pairs all 12 kept items had the same sign, and
+    a pair's summed deltas were 12 × the matchup gap. Centring each file on
+    its own pool also takes out a shift between the time windows the two
+    files were fetched over (review X2 of the pipeline review), although not
+    a change in which items were bought.
     """
     counters_dir = CACHE / patch_id / "counters"
     hero_data_dir = CACHE / patch_id / "hero_data"
     if not counters_dir.exists():
-        return {}
+        return {}, {}
 
     # Per-hero baselines (high-MMR slice — counters were fetched at HMMR)
     baselines: dict[int, dict[int, dict]] = {}
@@ -1168,6 +1244,7 @@ def compute_counters_for_patch(patch_id: str, top_k: int = 12) -> dict:
         baselines[h["id"]] = {s["item_id"]: s for s in d}
 
     out: dict[int, dict[int, list]] = {}
+    matchups: dict[int, dict[int, dict]] = {}
     for cf in counters_dir.glob("*_vs_*.json"):
         try:
             stem = cf.stem  # "19_vs_31"
@@ -1192,6 +1269,26 @@ def compute_counters_for_patch(patch_id: str, top_k: int = 12) -> dict:
         # the review flagged. We keep a soft floor (n_vs >= 25, n_base
         # >= 50) only to filter pure noise from heroes with one or two
         # matchup observations — the confidence weight handles the rest.
+        # Pools over the upgrades both files hold, for the main effect.
+        common = []
+        for s in stats:
+            base = baseline_for_hero.get(s["item_id"])
+            it = items_assets.get(s["item_id"])
+            if (base and s.get("matches", 0) > 0 and base.get("matches", 0) > 0
+                    and it and it.get("type") == "upgrade"
+                    and it.get("item_slot_type") in ("weapon", "vitality", "spirit")):
+                common.append((s, base))
+        n_vs_pool = sum(s["matches"] for s, _ in common)
+        n_base_pool = sum(b["matches"] for _, b in common)
+        if not n_vs_pool or not n_base_pool:
+            continue
+        pool_vs = sum(s["wins"] for s, _ in common) / n_vs_pool
+        pool_base = sum(b["wins"] for _, b in common) / n_base_pool
+        matchups.setdefault(hero_id, {})[enemy_id] = {
+            "delta_pp": round((pool_vs - pool_base) * 100, 2),
+            "n_item_rows": n_vs_pool,
+        }
+
         deltas = []
         for s in stats:
             iid = s["item_id"]
@@ -1208,7 +1305,7 @@ def compute_counters_for_patch(patch_id: str, top_k: int = 12) -> dict:
                 continue
             wr_vs = s["wins"] / n_vs
             wr_base = base["wins"] / n_base
-            delta_pp = round((wr_vs - wr_base) * 100, 2)
+            delta_pp = round(((wr_vs - pool_vs) - (wr_base - pool_base)) * 100, 2)
             conf = min(1.0, n_vs / 300.0) * min(1.0, n_base / 500.0)
             score = round(delta_pp * conf, 3)
             # A near-zero confidence-weighted score is below the noise
@@ -1235,7 +1332,7 @@ def compute_counters_for_patch(patch_id: str, top_k: int = 12) -> dict:
         kept = deltas[:top_k]
         kept.sort(key=lambda x: -x["confidence_weighted_score"])
         out.setdefault(hero_id, {})[enemy_id] = kept
-    return out
+    return out, matchups
 
 
 def build_patch_payload(patch_id: str) -> dict | None:
@@ -1380,7 +1477,7 @@ def _build_patch_payload_inner(patch_id, raw_outputs, hero_out_dir, patch_cache_
 
     meta = PATCH_REGISTRY.get(patch_id, {})
     print(f"  {patch_id}: computing matchup counter signals …")
-    counters = compute_counters_for_patch(patch_id)
+    counters, matchups = compute_counters_for_patch(patch_id)
     n_pairs = sum(len(v) for v in counters.values())
     print(f"  {patch_id}: {n_pairs} (hero,enemy) pairs with usable counter data")
 
@@ -1452,6 +1549,9 @@ def _build_patch_payload_inner(patch_id, raw_outputs, hero_out_dir, patch_cache_
         "heroes": heroes_data,
         "tier_order_ids": [h["id"] for h in tier],
         "counters": counters,
+        # Hero-vs-enemy main effect, for ranking matchups; `counters` deltas
+        # are net of it. See compute_counters_for_patch.
+        "matchups": matchups,
         "hero_traits": hero_traits_by_id,
         "trait_taxonomy": list(TRAITS),
         "items_dict": items_dict,

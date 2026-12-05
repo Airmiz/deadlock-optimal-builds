@@ -140,6 +140,24 @@ def held_out_wr_delta(recommended_item_ids: list[int],
     }
 
 
+def expected_coverage(train_matches: int, test_matches: int, p: float,
+                      z: float = 1.96) -> float:
+    """P(train LB <= test observed WR) with no drift, normal approximation.
+
+    The train LB sits about z·s_train under the true rate p and the test WR
+    scatters around p with sd s_test, so the chance is
+    Φ(z·s_train / sqrt(s_train² + s_test²)). It is 0.975 only when the test
+    window is infinitely large; for a 12.8-day/7-day split it is ~0.88
+    (review M1).
+    """
+    v = p * (1 - p)
+    s_tr = math.sqrt(v / train_matches)
+    s_te = math.sqrt(v / test_matches)
+    if s_tr + s_te == 0:
+        return 1.0
+    return 0.5 * (1 + math.erf(z * s_tr / math.sqrt(s_tr ** 2 + s_te ** 2) / math.sqrt(2)))
+
+
 def calibration_check(train_item_stats: dict[int, dict],
                       test_item_stats: dict[int, dict],
                       z: float = 1.96) -> dict:
@@ -147,11 +165,13 @@ def calibration_check(train_item_stats: dict[int, dict],
 
     For each item with non-zero samples in both windows, compute
     train_LB = wilson_lb(train.wins, train.matches). Count it as covered
-    if train_LB ≤ test_observed_WR. Well-calibrated → coverage ≥ 0.95.
+    if train_LB ≤ test_observed_WR.
 
-    Also reports the symmetric over-coverage rate (fraction where
-    train_LB > test_WR — i.e. the LB was too high, indicating temporal
-    drift inflated WR in train).
+    Coverage is compared with `expected_coverage`, what it would be if
+    nothing changed between the windows, averaged over the same items. Not
+    with 0.95: the test WR is itself noisy, so even a perfect LB is beaten
+    by it more often than 5% of the time. `coverage_gap` = coverage −
+    expected; clearly negative means drift inflated the train window.
     """
     joint = []
     for iid, tr in train_item_stats.items():
@@ -160,20 +180,56 @@ def calibration_check(train_item_stats: dict[int, dict],
             continue
         train_lb = wilson_lb(tr["wins"], tr["matches"], z=z)
         test_wr = te["wins"] / te["matches"]
-        joint.append((iid, train_lb, test_wr))
+        pooled = (tr["wins"] + te["wins"]) / (tr["matches"] + te["matches"])
+        joint.append((iid, train_lb, test_wr,
+                      expected_coverage(tr["matches"], te["matches"], pooled, z=z)))
     if not joint:
-        return {"coverage": None, "n": 0, "z": z}
-    covered = sum(1 for _, lb, wr in joint if lb <= wr)
+        return {"coverage": None, "expected_coverage": None, "coverage_gap": None,
+                "n": 0, "z": z}
+    covered = sum(1 for _, lb, wr, _e in joint if lb <= wr)
     avg_violation_pp = (
-        sum(max(0.0, lb - wr) for _, lb, wr in joint) / max(1, len(joint) - covered) * 100
+        sum(max(0.0, lb - wr) for _, lb, wr, _e in joint) / max(1, len(joint) - covered) * 100
         if covered < len(joint) else 0.0
     )
+    expected = sum(e for *_, e in joint) / len(joint)
     return {
         "coverage": round(covered / len(joint), 4),
+        "expected_coverage": round(expected, 4),
+        "coverage_gap": round(covered / len(joint) - expected, 4),
         "n": len(joint),
         "z": z,
         "violations": len(joint) - covered,
         "avg_violation_pp": round(avg_violation_pp, 3),
+    }
+
+
+def held_out_adj_delta(recommended_item_ids: list[int],
+                       test_item_rows: list[dict],
+                       items_by_id: dict,
+                       test_baseline_wr: float) -> dict:
+    """Held-out lift of the picks net of buy time (review H3).
+
+    Like held_out_wr_delta, but each item's test-window WR is compared with
+    the WR expected for an item bought at the same time in the test window
+    (bias_correction.buy_time_trend), pooled by matches. held_out_wr_delta
+    rewards any expensive, late build: on patch 11-04 the 12 most expensive
+    items score 4.82pp against Wilson's 5.82pp and the 12 cheapest 0.09pp.
+    """
+    from bias_correction import buy_time_trend
+    trend = buy_time_trend(test_item_rows, items_by_id, test_baseline_wr)
+    by_id = {r["item_id"]: r for r in test_item_rows if r.get("matches")}
+    num = den = covered = 0
+    for iid in recommended_item_ids:
+        r = by_id.get(iid)
+        if not r or r.get("avg_buy_time_s") is None:
+            continue
+        num += r["wins"] - r["matches"] * trend(r["avg_buy_time_s"])
+        den += r["matches"]
+        covered += 1
+    return {
+        "adj_delta_pp": round(num / den * 100, 3) if den else None,
+        "coverage": covered,
+        "n_recommended": len(recommended_item_ids),
     }
 
 
