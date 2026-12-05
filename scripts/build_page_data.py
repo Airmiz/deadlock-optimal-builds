@@ -981,6 +981,17 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             slice_label: (d["items"].get(src) or {}).get("soul_budget")
             for slice_label, src in SLICE_KEYS
         },
+        # What the slice's item tags compare each item's WR with (review M4):
+        # "same_timing" when they were classified on adj_delta_pp (the WR
+        # expected of an item bought at the same time), "hero_baseline" under
+        # the classic rules and in pre-1.4 hero JSONs (wr_delta_pp).
+        "tag_reference_by_slice": {
+            slice_label: ("same_timing"
+                          if any("adj_delta_pp" in p for p in
+                                 ((d["items"].get(src) or {}).get("synergy_ilp") or {}).get("picks") or [])
+                          else "hero_baseline")
+            for slice_label, src in SLICE_KEYS
+        },
         "archetypes": archetypes or {"clusters": [], "total_builds": 0},
         # Joint item + ability archetypes (methodology review §3.6).
         # Per-MMR-slice list, each entry self-contained with its own
