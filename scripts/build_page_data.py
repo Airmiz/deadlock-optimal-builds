@@ -1300,6 +1300,25 @@ def build_patch_payload(patch_id: str) -> dict | None:
         heroes_assets, items_assets = saved_h, saved_i
 
 
+def _hero_picks(h: dict):
+    """Every item pick the page can render for one hero: the recommended
+    phases, each rank slice's build, the item-set archetype builds, and the
+    joint and match-only archetype items of every slice. The imbue fallback
+    and the items_dict harvest both walk this, so a pick can't get an imbue
+    target on one slice and not on another (or be shown without its
+    target's name)."""
+    for ph in ("early", "mid", "late"):
+        yield from (((h.get("recommended") or {}).get("items") or {}).get("phases") or {}).get(ph) or []
+    for picks in (h.get("items_by_slice") or {}).values():
+        yield from picks or []
+    for c in (h.get("archetypes") or {}).get("clusters", []):
+        yield from c.get("build") or []
+    for key in ("joint_archetypes_by_slice", "match_only_archetypes_by_slice"):
+        for archs in (h.get(key) or {}).values():
+            for a in archs or []:
+                yield from a.get("items") or []
+
+
 def _build_patch_payload_inner(patch_id, raw_outputs, hero_out_dir, patch_cache_dir, PATCH_REGISTRY):
     baselines = compute_cross_hero_baselines(raw_outputs)
 
@@ -1432,15 +1451,8 @@ def _build_patch_payload_inner(patch_id, raw_outputs, hero_out_dir, patch_cache_
             if c.get("imbue_target_id"):
                 seen_item_ids.add(c["imbue_target_id"])
     for h in heroes_data:
-        for ph in ("early", "mid", "late"):
-            for p in h["recommended"]["items"]["phases"][ph]:
-                _harvest_imbue_targets(p)
-        for slc in ("all", "high"):
-            for p in h["items_by_slice"][slc]:
-                _harvest_imbue_targets(p)
-        for c in (h.get("archetypes", {}) or {}).get("clusters", []):
-            for p in (c.get("build") or []):
-                _harvest_imbue_targets(p)
+        for p in _hero_picks(h):
+            _harvest_imbue_targets(p)
     items_dict: dict[int, dict] = {}
     for iid in seen_item_ids:
         it = items_assets.get(iid)
@@ -1793,15 +1805,8 @@ def main() -> None:
                                 c["imbue_target_inferred"] = True
                                 c["imbue_target_source_patch"] = modal[1]
                                 modal_filled += 1
-                for ph in ("early", "mid", "late"):
-                    for p in h["recommended"]["items"]["phases"][ph]:
-                        _fill(p)
-                for slc in ("all", "high"):
-                    for p in h["items_by_slice"][slc]:
-                        _fill(p)
-                for c in (h.get("archetypes", {}) or {}).get("clusters", []):
-                    for p in (c.get("build") or []):
-                        _fill(p)
+                for p in _hero_picks(h):
+                    _fill(p)
         # Re-harvest items_dict ids since we just added new imbue_target_ids.
         # The patch's items_dict was built before fallback ran, so any newly
         # filled target won't resolve to a name. Rebuild items_dict per patch.
@@ -1814,15 +1819,8 @@ def main() -> None:
                     for c in (p.get("lineage_chain") or []):
                         if c.get("imbue_target_id"):
                             seen.add(c["imbue_target_id"])
-                for ph in ("early", "mid", "late"):
-                    for p in h["recommended"]["items"]["phases"][ph]:
-                        _harvest_ids(p)
-                for slc in ("all", "high"):
-                    for p in h["items_by_slice"][slc]:
-                        _harvest_ids(p)
-                for c in (h.get("archetypes", {}) or {}).get("clusters", []):
-                    for p in (c.get("build") or []):
-                        _harvest_ids(p)
+                for p in _hero_picks(h):
+                    _harvest_ids(p)
             for iid in seen:
                 if str(iid) in payload["items_dict"] or iid in payload["items_dict"]:
                     continue
