@@ -1630,11 +1630,10 @@ HTML = """<!doctype html>
   const counterEnemiesByHero = {};
   function counterKey(heroId) { return activePatchId + ':' + heroId; }
 
-  // Build the patch-toggle buttons, newest first. The payload normally
-  // carries a single patch (the current one) — older patches stay in the
-  // repo as data but aren't shipped — so the toggle is hidden rather than
-  // rendered as one dead button. It reappears on its own if a payload ever
-  // ships history again.
+  // Build the patch-toggle buttons, newest first. The payload carries the
+  // current patch plus, when one qualifies, an older reference patch (see
+  // build_page_data.py). With only one patch the toggle is hidden rather
+  // than rendered as one dead button.
   const patchIds = Object.keys(DATA.patches)
     .sort((a, b) => (DATA.patches[a].min_unix_timestamp || 0) - (DATA.patches[b].min_unix_timestamp || 0))
     .reverse();
@@ -2213,7 +2212,7 @@ HTML = """<!doctype html>
     const itemsDict = activePatch.items_dict || {};
     if (Object.keys(counters).length === 0) {
       main.innerHTML = `<div class="empty-state"><p>No matchup data on this patch yet.</p>
-        <p style="font-size:13px;margin-top:8px">The matchup matrix needs the counter-pick data fetched per (hero, enemy) pair. The new patch (${escHtml(activePatch.title)}) is too thin for that yet — switch to the older patch in the header to see the matrix.</p></div>`;
+        <p style="font-size:13px;margin-top:8px">The matchup matrix needs the counter-pick data fetched per (hero, enemy) pair. ${escHtml(activePatch.title)} is too new for that yet${patchIds.length > 1 ? ' — switch to the other patch in the header to see the matrix' : ''}.</p></div>`;
       return;
     }
 
@@ -2593,6 +2592,16 @@ HTML = """<!doctype html>
     `;
   }
 
+  // Where a match-only archetype's items stand: 'resolved' (items found),
+  // 'empty' (the resolver ran and found no accounts or no items for it; it
+  // won't be retried), or 'pending' (not resolved yet). The payload's
+  // `resolution` field says which; without it, items mean resolved and
+  // anything else counts as pending.
+  function matchArchStatus(a) {
+    if (a.items && a.items.length) return 'resolved';
+    return a.resolution === 'resolved_empty' ? 'empty' : 'pending';
+  }
+
   function renderJointArchTabs(hero, archs, activeArch, matchArchs, activeMatchArch) {
     // Methodology review §3.6: tab strip above the build phases. Solid
     // tabs are template-based archetypes (items swap when clicked).
@@ -2636,17 +2645,22 @@ HTML = """<!doctype html>
       const liftSign = lift != null && lift > 0 ? '+' : '';
       const isActive = activeMatchArch && JSON.stringify(activeMatchArch.fingerprint_ability_ids) === JSON.stringify(a.fingerprint_ability_ids);
       const fpName = a.fingerprint_ability_names.join(' → ');
-      const resolved = !!(a.items && a.items.length);
+      const status = matchArchStatus(a);
+      const resolved = status === 'resolved';
       const sourceText = resolved
         ? `Items resolved from the player accounts running this priority.`
-        : `Items column stays at the recommended ILP build (resolver hasn't run for this fingerprint yet).`;
+        : status === 'empty'
+          ? `No player accounts with item data were found for this priority, so the items column stays at the recommended ILP build.`
+          : `Items column stays at the recommended ILP build until this priority's players are resolved.`;
       const tooltip = `Max order: ${fpName}. Observed in ${a.n_sequences} distinct full ability ladders across ${a.total_matches.toLocaleString()} matches (raw match data, no published Steam template). ${sourceText}`;
       // Solid border when resolved; dashed when items haven't been
       // aggregated from real accounts yet.
       const cls = resolved ? 'match-only resolved' : 'match-only';
       const sourceBadge = resolved
         ? '<span style="font-size:9px;opacity:0.75">match-resolved</span>'
-        : '<span style="font-size:9px;opacity:0.6">match-only</span>';
+        : status === 'empty'
+          ? '<span style="font-size:9px;opacity:0.6">no item data</span>'
+          : '<span style="font-size:9px;opacity:0.6">match-only</span>';
       return `<button class="joint-arch-tab ${cls} ${isActive ? 'active' : ''}"
         data-joint-match-arch-hero="${hero.id}" data-joint-match-arch-idx="${idx}"
         title="${escAttr(tooltip)}">
@@ -2660,13 +2674,17 @@ HTML = """<!doctype html>
     const tabs = [recTab, ...templateTabs, ...matchTabs];
     let note;
     if (activeMatchArch) {
-      if (activeMatchArch.items && activeMatchArch.items.length) {
+      const status = matchArchStatus(activeMatchArch);
+      if (status === 'resolved') {
         // Resolver has found the actual accounts running this ladder and
         // aggregated their item-stats. The items column below is those
         // players' real picks, not the cross-archetype recommendation.
         note = `Showing a <em>match-only</em> max-order archetype, resolved to concrete items. The build below aggregates item picks from the player accounts who actually run this ability priority — found by scanning leaderboard candidates, matching their per-account ability-order sequences, then pulling their joint item-stats. <strong>Caveat:</strong> the API can't filter items by ability ladder, so these are each account's items across <em>all</em> their ${escHtml(SLICE_LABELS[mmrSlice] || mmrSlice)} matches on this hero, not strictly the matches under this exact priority. Players tend not to swap item sets per-game, so it's a strong proxy. Sample: ${activeMatchArch.n_sequences} observed sequence${activeMatchArch.n_sequences === 1 ? '' : 's'} across ${activeMatchArch.total_matches.toLocaleString()} matches in the fingerprint.`;
       } else {
-        note = `Showing a <em>match-only</em> max-order archetype. The resolver hasn't run for this fingerprint yet, so the items below remain the cross-archetype synergy-ILP recommendation. The ability ladder itself is real (drawn from ${activeMatchArch.n_sequences} observed sequence${activeMatchArch.n_sequences === 1 ? '' : 's'} across ${activeMatchArch.total_matches.toLocaleString()} matches). Run <code>scripts/match_archetype_resolver.py --bulk</code> to populate the resolved items.`;
+        const why = status === 'empty'
+          ? 'No player accounts with item data could be found for this priority'
+          : "This priority's players haven't been resolved to item data yet";
+        note = `Showing a <em>match-only</em> max-order archetype. ${why}, so the items below are the cross-archetype synergy-ILP recommendation, not items specific to this priority. The ability ladder itself is real (drawn from ${activeMatchArch.n_sequences} observed sequence${activeMatchArch.n_sequences === 1 ? '' : 's'} across ${activeMatchArch.total_matches.toLocaleString()} matches).`;
       }
     } else if (activeArch) {
       note = `Build below is the community aggregate for this ability priority — items appear weighted by win rate × matches across the ${activeArch.n_builds} builds in this cluster.`;

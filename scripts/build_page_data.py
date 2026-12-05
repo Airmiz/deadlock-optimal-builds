@@ -1003,12 +1003,32 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
     import hashlib
     resolutions_dir = CACHE / "match_archetype_resolutions" / patch_id
 
+    def _resolution_path(slice_label: str, fp: tuple):
+        h = hashlib.sha1(",".join(str(a) for a in fp).encode()).hexdigest()[:10]
+        return resolutions_dir / f"{hid}_{slice_label}_{h}.json"
+
+    def _resolution_status(slice_label: str, fp: tuple) -> tuple[str, int | None]:
+        """(resolution, matching_account_count) for the page, read from the
+        resolver's own record. "resolved_empty" means it ran and came back
+        with no items (often 0 matching accounts); it doesn't re-run those,
+        so the page mustn't call them pending. A file it can't read counts
+        as pending."""
+        path = _resolution_path(slice_label, fp)
+        if not path.exists() or path.stat().st_size < 2:
+            return "pending", None
+        try:
+            with open(path, encoding="utf-8") as f:
+                res = json.load(f)
+        except Exception:
+            return "pending", None
+        n = res.get("matching_account_count")
+        return ("resolved" if res.get("items") else "resolved_empty"), n
+
     def _load_resolved_items(slice_label: str, fp: tuple) -> list | None:
         """Return decorated picks from a cached resolver run, or None."""
         if not resolutions_dir.exists():
             return None
-        h = hashlib.sha1(",".join(str(a) for a in fp).encode()).hexdigest()[:10]
-        path = resolutions_dir / f"{hid}_{slice_label}_{h}.json"
+        path = _resolution_path(slice_label, fp)
         if not path.exists() or path.stat().st_size < 2:
             return None
         try:
@@ -1119,6 +1139,12 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             if resolved:
                 bucket["items"] = resolved
                 bucket["resolved"] = True
+            status, n_accounts = _resolution_status(slice_label, fp)
+            # Items that didn't survive this mode's filtering (a classic run
+            # on a file without classic items) are pending, not empty.
+            bucket["resolution"] = ("resolved" if resolved else
+                                    "resolved_empty" if status == "resolved_empty" else "pending")
+            bucket["matching_account_count"] = n_accounts
             match_only.append(bucket)
         # Sort by lift descending so the headline "alternatives" land first.
         match_only.sort(key=lambda b: -(b.get("win_rate_lift_pp") or -999))
@@ -1557,7 +1583,8 @@ def main() -> None:
 
     # Patch folders are never deleted — older patches stay on disk as data
     # (and still feed the cross-patch imbue fallback below) — but the PAGE
-    # ships exactly one patch: the current one. Ordering comes from the
+    # ships at most two: the current patch and one reference patch (see
+    # below). Ordering comes from the
     # registry's min_ts, not folder-name sort, since patch ids are thread
     # ids whose string order breaks when they gain a digit.
     patches_root = ROOT / "heroes"
@@ -1810,10 +1837,9 @@ def main() -> None:
         if filled or modal_filled:
             print(f"  imbue-target fallback: {filled} cross-patch + {modal_filled} hero-modal-inferred")
 
-    # The shipped patch was already chosen above; `patches` has exactly one
-    # entry. The key is kept (rather than flattened) so the page's existing
-    # per-patch data model — and the option of showing history again later —
-    # stays intact.
+    # The shipped patches were chosen above: `chosen` (the default tab) and,
+    # when one qualifies, the older reference patch. They stay keyed by patch
+    # id, which is what the page's patch toggle reads.
     default_patch = chosen
 
     page_data = {
