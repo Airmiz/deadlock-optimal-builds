@@ -1166,6 +1166,7 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
                 if resolved:
                     bucket["items"] = resolved
                     bucket["resolved"] = True
+                bucket.update(_resolution_fields(slice_label, fp, resolved))
                 match_only.append(bucket)
             # Most played first: the lift is now centred near zero, so it no
             # longer says which alternative matters most.
