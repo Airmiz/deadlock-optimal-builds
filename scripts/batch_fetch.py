@@ -178,14 +178,73 @@ def _recorded_window(dest: Path) -> str | None:
         return _manifest(dest.parent).get(dest.name)
 
 
+# Inside a manifest: {filename: runs} for files whose closed final window
+# keeps answering empty (see _hold_live_era). Never a file name itself.
+_EMPTY_RUNS_KEY = "_empty_final_runs"
+# After this many empty answers the live-era copy is accepted as final, so
+# one file the API won't answer for can't keep a patch incomplete forever.
+EMPTY_FINAL_RUNS = 3
+
+
+def _write_manifest(directory: Path, manifest: dict) -> None:
+    """Call with the lock held."""
+    _atomic_write(directory / WINDOWS_FILE,
+                  json.dumps(manifest, sort_keys=True, indent=0).encode("utf-8"))
+
+
 def _record_window(dest: Path, window: str) -> None:
     with _windows_lock:
         manifest = _manifest(dest.parent)
-        if manifest.get(dest.name) == window:
+        runs = manifest.get(_EMPTY_RUNS_KEY) or {}
+        if manifest.get(dest.name) == window and dest.name not in runs:
             return
         manifest[dest.name] = window
-        _atomic_write(dest.parent / WINDOWS_FILE,
-                      json.dumps(manifest, sort_keys=True, indent=0).encode("utf-8"))
+        runs.pop(dest.name, None)
+        if not runs:
+            manifest.pop(_EMPTY_RUNS_KEY, None)
+        _write_manifest(dest.parent, manifest)
+
+
+def _bump_empty_runs(dest: Path) -> int:
+    with _windows_lock:
+        manifest = _manifest(dest.parent)
+        runs = manifest.setdefault(_EMPTY_RUNS_KEY, {})
+        runs[dest.name] = runs.get(dest.name, 0) + 1
+        _write_manifest(dest.parent, manifest)
+        return runs[dest.name]
+
+
+def _holds_empty(dest: Path) -> bool:
+    try:
+        with open(dest, encoding="utf-8") as f:
+            return _is_empty(json.load(f))
+    except (OSError, ValueError):
+        return False  # unreadable: treat as data, never overwrite it with nothing
+
+
+def _hold_live_era(url: str, dest: Path, window: str) -> str:
+    """An empty answer over a closed patch's final window, for a file that has
+    data from the patch's live era.
+
+    The final window contains the live-era one, so it can't really have fewer
+    matches: an empty answer is an API fault or lost retention, not data, and
+    taking it would show "nobody" where there were players (the H2 pattern).
+    So the live-era copy is kept, with no window recorded, and asked for again
+    next run. After EMPTY_FINAL_RUNS such answers it is accepted as final,
+    loudly, so the patch can complete (C2 rebuilds wait for that).
+    """
+    runs = _bump_empty_runs(dest)
+    size = dest.stat().st_size
+    if runs < EMPTY_FINAL_RUNS:
+        print(f"::warning::{dest.name}: empty answer over the closed window {window}, "
+              f"which contains its {size}-byte live-era copy; keeping that and asking "
+              f"again next run ({runs}/{EMPTY_FINAL_RUNS}). {url}")
+        return "stale-keep"
+    print(f"::warning::{dest.name}: still empty over the closed window {window} after "
+          f"{runs} runs; accepting its {size}-byte live-era copy as final. Its numbers "
+          f"stop where the live-era fetch did. {url}")
+    _record_window(dest, window)
+    return "stale-keep"
 
 
 def _atomic_write(dest: Path, data: bytes) -> None:
@@ -243,9 +302,10 @@ def fetch(url: str, dest: Path, timeout: int = 25,
     The body must parse as JSON (an HTML error page with a 200 is an error;
     pass expect_json=False for images),
     `transform` may rewrite the parsed payload, and the file is replaced
-    atomically. An empty payload never replaces a non-empty one for the same
-    or a growing window ('stale-keep', logged); a closed patch's final-window
-    answer is authoritative, so it does replace a file from a live-era window.
+    atomically. An empty payload never replaces a non-empty one ('stale-keep',
+    logged): not for the same or a growing window, and not for a closed
+    patch's final window either, which contains the live-era one (see
+    _hold_live_era).
     On failure the existing file is kept and the status is 'error: ...'.
 
     Live requests go through the global pacer above, and rate-limit
@@ -286,18 +346,18 @@ def fetch(url: str, dest: Path, timeout: int = 25,
                 data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             _breaker_note(True)
             if _is_empty(payload) and have:
-                replacing_live_era = bounded and _recorded_window(dest) != window
-                if replacing_live_era and payload is None:
-                    # No JSON at all is not an answer for the final window:
-                    # retry, and report an error if it persists, rather than
-                    # stale-keeping a file that can never get its window (N1).
-                    raise ValueError("empty response body over the closed window")
-                if not replacing_live_era:
+                if not (bounded and _recorded_window(dest) != window):
                     print(f"  stale-keep: {url} answered empty; keeping the "
                           f"{dest.stat().st_size}-byte {dest.name}")
                     return dest, "stale-keep"
-                print(f"  NOTE: {dest.name} is empty over the closed window {window}; "
-                      f"replacing its {dest.stat().st_size}-byte live-era copy")
+                # Over a closed patch's final window. [] and a zero-byte body
+                # (N1) are treated alike.
+                if not _holds_empty(dest):
+                    return dest, _hold_live_era(url, dest, window)
+                # Empty then and empty now: nothing to lose, so the file
+                # stands for the final window as it is.
+                _record_window(dest, window)
+                return dest, "ok"
             if payload is None:
                 raise ValueError("empty response body")
             _atomic_write(dest, data)
