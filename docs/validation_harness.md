@@ -2,6 +2,14 @@
 
 Implements roadmap item #1 from the [methodology review](https://github.com/airmiz/deadlock-optimal-builds): an objective basis for comparing the three build methods (Wilson Greedy, Synergy ILP, Build Replication) and for measuring whether future methodology changes actually improve recommendations on held-out data.
 
+> **Read this first (spec 1.4, Dec 2026).** A review found that the results below were judged on metrics that can't support them:
+>
+> - **Held-out Δpp rewards cost and lateness, not selection skill.** It pools each pick's test-window WR against the hero baseline, so any build of late, expensive items scores well. On patch 11-04 (All MMR, in-sample), the 12 most expensive items score +4.82pp against Wilson's +5.82pp; the 12 cheapest score +0.09pp. Every "Δpp" conclusion below, including "Wilson beats ILP", "bias correction hurts" and "the soul budget hurts", compares methods mostly by how expensive their picks are.
+> - **The 0.95 calibration target is wrong.** The train LB is compared with a noisy test WR, so with no drift at all the expected coverage for the 12.8d/7d split is about 0.88, not 0.95. The 0.79–0.83 coverage reported below is a few points under that, not 12–16.
+> - **"Hierarchical dominates" compared a posterior mean with Wilson's lower bound.** In-sample the raw mean scores 6.48pp, the posterior mean 6.36, the posterior LB 5.91 and Wilson's LB 5.82: the gap is mostly mean versus bound. `hierarchical.make_score_fn` now scores by the posterior lower bound (z = 1.96, like Wilson).
+>
+> The harness now reports **adj Δpp** (each pick's test WR against the test-window WR expected for its buy time) as the headline, shows two null rules that never look at win rates (`null_most_expensive`, `null_latest_buys`, under the same bands and budget), and compares calibration with the no-drift expectation. adj Δpp narrows the cost bias but doesn't remove it (in-sample on 11-04 the unbudgeted 12 most expensive items score +2.06 adj against +0.46 for the 12 cheapest), which is why the nulls get the same soul budget as the methods: compare a method with them, not with zero. Its default `--scoring production` is the spec-1.4 production rule (methodology.md, Survivorship); `--scoring wilson` is the old one. The tables below have not been re-run under the new metrics (that needs a fresh windowed fetch) and are kept as history.
+
 ## What it does
 
 The deadlock-api is aggregation-only — there is no per-match endpoint that returns a single match's items plus outcome — so the review's exact per-match log-loss harness is not directly achievable. The harness implements the same temporal hold-out idea using the available API:
@@ -18,10 +26,11 @@ For each (hero × MMR slice), the harness re-queries `/v1/analytics/item-stats`,
 
 | Metric | What it tells you |
 | --- | --- |
-| **Held-out Δpp** (headline) | Pooled WR of the recommended bundle in the test window minus the test-window hero baseline. Positive ⇒ picks really do beat baseline on unseen data. |
-| **Top-K hit rate** (K = 8, 16) | Fraction of the method's top-K picks that also rank top-K by raw WR in the test window. Robust to the method's exact scoring rule. |
+| **Held-out adj Δpp** (headline) | Pooled test-window WR of the recommended items, each against the test-window WR expected for an item bought at its time (`metrics.held_out_adj_delta`). Positive ⇒ the picks beat items bought at the same point of the game, on unseen data. |
+| **Held-out Δpp** | Pooled WR of the recommended bundle in the test window minus the test-window hero baseline. Rewards late, expensive picks (see the note above); read it against the `null_*` rows. |
+| **Top-K hit rate** (K = 8, 12) | Fraction of the method's top-K picks that also rank top-K by raw WR in the test window. Raw WR favours late items too. |
 | **Spearman ρ** (data-level) | Rank correlation between train- and test-window item scores. Property of the data, identical across methods. High ρ ⇒ ranking generalizes; low ρ ⇒ noise or genuine drift. |
-| **Wilson LB calibration** (data-level) | Fraction of items where train Wilson 95% LB ≤ test observed WR. Should be ≥ 0.95 if Wilson is well-calibrated under temporal drift. |
+| **Wilson LB calibration** (data-level) | Fraction of items where train Wilson 95% LB ≤ test observed WR, next to the fraction expected with no drift (`metrics.expected_coverage`, ~0.88 for the default split). Clearly under the expectation ⇒ drift. |
 
 ## How to run
 
@@ -38,8 +47,9 @@ python harness.py --mmr all,hmmr,asc,eter --patch patch_125825
 python harness.py --heroes 19,2,15 --test-days 5
 
 # Compare scoring rules head-to-head (methodology review §2.4)
-python harness.py --scoring wilson          # default — Wilson LB − baseline
-python harness.py --scoring hierarchical    # cross-hero EB pooling
+python harness.py --scoring production      # default — Wilson LB − buy-time trend, soul budget (spec 1.4)
+python harness.py --scoring wilson          # Wilson LB − baseline, no budget (production before 1.4)
+python harness.py --scoring hierarchical    # cross-hero EB pooling (posterior lower bound)
 ```
 
 Outputs land at:
@@ -66,7 +76,7 @@ Two patches, hmmr slice, 38/38 heroes evaluated each:
 
 **Wilson Greedy beats Synergy ILP by ~2.1× on held-out aggregate WR**, replicated across two independent patches. The site currently defaults the headline recommendation to ILP — that default is open to challenge once the joint item+ability model (§3.6) lands, since part of ILP's gap may be that pairwise synergies are confounded by ability investment.
 
-**Wilson LB calibration is under-covering badly** — mean coverage 0.83 on `patch_125825` and 0.79 on `patch_129989`, vs the 0.95 target. Only 2/38 (resp. 6/38) heroes hit ≥ 0.95. This confirms methodology review §2.6's hypothesis: temporal drift inflates the train-window WR enough that the 95% Wilson lower bound from the train window over-states the next week's true WR. Worth being explicit about in the user-facing methodology page.
+**Wilson LB calibration** — mean coverage 0.83 on `patch_125825` and 0.79 on `patch_129989`. This section first compared that with a 0.95 target and called it bad under-coverage; the right comparison is the ~0.88 expected with no drift (see the note at the top), so drift costs roughly 5–9 points of coverage, not 12–16.
 
 **Spearman ρ ≈ 0.84** across patches — rankings are highly stable across the train→test split, which is consistent with "the methods see real signal, but the level shifts under drift" rather than "the methods see noise".
 
@@ -89,7 +99,7 @@ Head-to-head on hmmr, 38/38 heroes evaluated:
 | `patch_129989` | Synergy ILP | +3.373 | +3.432 | +0.06 |
 | `patch_129989` | Build Replication | +2.507 | +2.620 | +0.11 |
 
-Hierarchical pooling strictly dominates Wilson scoring on every metric on both patches — better held-out Δpp for all three methods, higher top-K hit rates, higher mean Spearman ρ (0.834 → 0.878 on `patch_125825`). The biggest gains land on Wilson Greedy because pairwise synergies in the ILP already absorb some of the noise that hierarchical pooling removes; the ILP's room-to-improve is mostly orthogonal to scoring (it's slot-counting + synergy bonuses).
+*(Superseded: these runs scored by the posterior mean, against Wilson's lower bound; see the note at the top.)* Hierarchical pooling beat Wilson scoring on every metric on both patches — better held-out Δpp for all three methods, higher top-K hit rates, higher mean Spearman ρ (0.834 → 0.878 on `patch_125825`). The biggest gains land on Wilson Greedy because pairwise synergies in the ILP already absorb some of the noise that hierarchical pooling removes; the ILP's room-to-improve is mostly orthogonal to scoring (it's slot-counting + synergy bonuses).
 
 New heroes appearing in the hmmr top-8 under hierarchical scoring (Paige, Silver, Vindicta) are exactly the low-pick-rate case the review predicted would benefit. Seven, the worst-Wilson hero, also moves: +3.15 → +4.72.
 
@@ -99,11 +109,11 @@ To switch the production pipeline:
 DEADLOCK_SCORING=hierarchical python scripts/run_all_heroes.py
 ```
 
-Default remains `wilson` so the production output is unchanged until explicitly opted in. The flag flows through [scripts/run_all_heroes.py](../scripts/run_all_heroes.py) → [scripts/build_hero_output.py](../scripts/build_hero_output.py)'s new `score_fn_provider` parameter → `build_candidates`'s new `score_fn` parameter.
+Default remains the non-hierarchical rule, so production output is unchanged until explicitly opted in. The flag flows through [scripts/run_all_heroes.py](../scripts/run_all_heroes.py) → [scripts/build_hero_output.py](../scripts/build_hero_output.py)'s new `score_fn_provider` parameter → `build_candidates`'s new `score_fn` parameter.
 
 ### §3.6 — Joint item + ability optimization
 
-Implementation in [scripts/joint_optimization.py](../scripts/joint_optimization.py). For each (hero, MMR slice), clusters the cached community builds by their *ability-ladder fingerprint* — the ordered sequence of which abilities receive their first upgrade-point spend. Within each cluster, aggregates items using the same lift-weighted scheme as `method_build_replication`, then emits a self-contained `(items, ability_order)` archetype dict.
+Implementation in [scripts/joint_optimization.py](../scripts/joint_optimization.py). For each (hero, MMR slice), clusters the cached community builds by their *ability-ladder fingerprint* — the order in which abilities reach their tier-3 (max) upgrade. Within each cluster, aggregates items using the same weighting as `method_build_replication` (by matches since spec 1.4; lift-weighted before), then emits a self-contained `(items, ability_order)` archetype dict.
 
 The output lands as a new `joint_archetypes` field on `item_methods[<slice>]` in every per-hero JSON. Rendering on the public page is a separate UI task.
 
@@ -199,7 +209,7 @@ Head-to-head on patch_125825 hmmr against Wilson and hierarchical scoring:
 | `time_discount` | +4.922 | 0.148 | 0.646 |
 | `bucket_plus_discount` | +3.568 | 0.109 | 0.609 |
 
-**All three bias-correction rules degrade held-out performance** — `buy_time_bucket` loses ~0.7pp, `time_discount` loses ~2.5pp, the combined rule loses ~3.8pp. This contradicts the review's prediction that bucketing would attenuate survivorship inflation and improve scoring quality.
+**All three bias-correction rules scored lower on held-out Δpp** — `buy_time_bucket` ~0.7pp lower, `time_discount` ~2.5pp, the combined rule ~3.8pp. *(Superseded: held-out Δpp itself rewards late items, so a rule that stops favouring them scores lower on it whether or not its picks are better. Since spec 1.4 production uses a continuous version of `buy_time_bucket`; see methodology.md.)*
 
 The honest interpretation: on the deadlock-api's aggregate-level data, the cheap bias-correction proxies the review suggests don't separate genuine T4 item quality from survivorship inflation. Pooling T4 items against other T4 items removes real signal alongside the bias. Time-discount weighting is structurally too pessimistic about late-game items — Deadlock's snowball dynamics mean late T4 picks have disproportionate impact per second of use, not less.
 
@@ -227,17 +237,17 @@ Items from the methodology review's §9 roadmap that are intentionally not imple
 | § | Change | Status | Verdict |
 | --- | --- | --- | --- |
 | §7 | Validation harness | ✅ Shipped | Foundational |
-| §2.4 | Cross-hero hierarchical pooling | ✅ Shipped, opt-in via `DEADLOCK_SCORING=hierarchical` | **Improves Δpp + top-K + Spearman across both patches** |
+| §2.4 | Cross-hero hierarchical pooling | ✅ Shipped, opt-in via `DEADLOCK_SCORING=hierarchical` | Reported gain compared mean with LB; LB-vs-LB not re-run |
 | §2.5 | Per-MMR scoring | ✅ Shipped (harness supports 4 slices; production has them) | Mechanical |
-| §2.6 | Wilson LB calibration check | ✅ Shipped (data-level metric in every harness run) | Confirms under-coverage |
+| §2.6 | Wilson LB calibration check | ✅ Shipped, against the no-drift expectation since 1.4 | Modest under-coverage (~0.80 vs ~0.88) |
 | §3.6 | Joint item + ability archetypes | ✅ Shipped as new per-hero JSON field | 21/38 heroes show multi-archetype with 5–12pp WR spread |
 | §6.4 | 2D tag taxonomy | ✅ Shipped end-to-end (data + page) | Adds `trap_popular` signal |
 | §2.8 | Counter-pick continuous score | ✅ Shipped end-to-end | Removes hard-threshold discontinuity |
 | §2.8 | Counter-pick trait archetypes | ✅ Framework shipped, taxonomy hand-curated | Page-side aggregation is UI follow-up |
 | §3.4 | Counter-aware ILP | ✅ Shipped as opt-in param | UI wiring is follow-up |
 | §5.3 | Synergy top-K | ✅ Configurable | +0.20pp at K=2000 vs 400 |
-| §3.1 | ILP soul-budget constraint | ✅ Shipped as opt-in | **Default budgets hurt** — needs empirical soul curve |
-| §2.3 | Buy-time bucketing | ✅ Shipped as opt-in `--scoring` | **Hurts Δpp** — propensity weighting needs per-match data API doesn't expose |
+| §3.1 | ILP soul-budget constraint | ✅ Production since 1.4 as a per-hero total budget from held items; phase budgets stay opt-in | Earlier "hurts" result was on the cost-biased Δpp |
+| §2.3 | Buy-time correction | ✅ Production since 1.4 (continuous trend); buckets opt-in | Earlier "hurts" result was on the cost-biased Δpp |
 | §4.1 | Time-discount weighting | ✅ Shipped as opt-in `--scoring` | **Hurts Δpp** — structurally pessimistic about T4 |
 | §3.2 | Sequential MDP | ⏸ Deferred | Multi-week, depends on empirical soul curve |
 | §3.7 | Sell events in LP | ⏸ Deferred | Co-implementable with §3.2 |
@@ -248,7 +258,7 @@ Items from the methodology review's §9 roadmap that are intentionally not imple
 | §2.1 | Beta-binomial w/ category prior | ⏸ Superseded | §2.4 generalizes |
 | §2.2 | Floor cross-validation | ⏸ Open study | Harness now makes it cheap |
 
-The empirical takeaway: **the methodology review's predictions were partially right.** Hierarchical pooling (§2.4) and joint item+ability (§3.6) — the two changes the review marked as highest-leverage — both showed real, measurable improvements. The bias-correction proxies (§2.3, §4.1) and the cheap soul-budget constraint (§3.1) all degraded held-out performance with their out-of-the-box parameters, suggesting the review's intuitions about *why* they would help didn't survive contact with this data source's specific structure. Those changes are kept as opt-in for future tuning, not the production default.
+*(Superseded in part by the note at the top: the "degraded" verdicts in this paragraph were measured on the cost-biased Δpp.)* The empirical takeaway: **the methodology review's predictions were partially right.** Hierarchical pooling (§2.4) and joint item+ability (§3.6) — the two changes the review marked as highest-leverage — both showed real, measurable improvements. The bias-correction proxies (§2.3, §4.1) and the cheap soul-budget constraint (§3.1) all degraded held-out performance with their out-of-the-box parameters, suggesting the review's intuitions about *why* they would help didn't survive contact with this data source's specific structure. Those changes are kept as opt-in for future tuning, not the production default.
 
 The harness ([validation/harness.py](../validation/harness.py)) is the foundation that made the empirical comparison possible. Every methodology change since has either landed because the harness confirmed the lift or stayed opt-in because the harness flagged a regression. That decision quality compounds — every future change can be evaluated the same way.
 

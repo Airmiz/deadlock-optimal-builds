@@ -24,18 +24,23 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _paths import (
     ROOT, CACHE, PATCH_CACHE, HERO_OUT, HERO_DATA, BUILD_FILES, ASSETS,
-    PATCH_ID, PATCH_TITLE, PATCH_MIN_TS, HMMR_BADGE, SPEC_VERSION,
+    PATCH_ID, PATCH_TITLE, PATCH_MIN_TS, HMMR_BADGE, SPEC_VERSION, CLASSIC,
 )
 
 from build_hero_output import build_hero_output  # noqa: E402
-from inventory import select_picks  # noqa: E402
 
 
 FORCE = os.environ.get("FORCE") == "1"
 ONLY_HEROES = os.environ.get("ONLY", "")  # comma-sep ids, empty=all
-SCORING = os.environ.get("DEADLOCK_SCORING", "wilson").lower()
-if SCORING not in ("wilson", "hierarchical"):
-    raise SystemExit(f"DEADLOCK_SCORING must be 'wilson' or 'hierarchical', got {SCORING!r}")
+# "production" (the default) scores items by Wilson LB minus the WR expected
+# of a same-time buy (build_hero_output.production_scoring); under the classic
+# build system that falls back to plain Wilson LB. "wilson" is accepted as the
+# old name for the default.
+SCORING = os.environ.get("DEADLOCK_SCORING", "production").lower()
+if SCORING == "wilson":
+    SCORING = "production"
+if SCORING not in ("production", "hierarchical"):
+    raise SystemExit(f"DEADLOCK_SCORING must be 'production' or 'hierarchical', got {SCORING!r}")
 # We no longer use a blanket SKIP_EXISTING. Decision is per-hero based on
 # spec_version + whether the inputs are newer than the output.
 # FORCE bypasses the check.
@@ -52,59 +57,6 @@ with open(CACHE / "heroes.json", encoding="utf-8") as _f:
 def slug(name: str) -> str:
     s = re.sub(r"[^a-zA-Z0-9]+", "_", name).strip("_").lower()
     return s
-
-
-# Patch the build_hero_output module so method_build_replication can find build files
-# in BUILD_FILES dir (it currently looks for CACHE/build_{id}.json).
-import build_hero_output as bho
-
-
-def _patched_build_replication(candidates, build_stats_raw, baseline_wr, build_files_dir, build_match_floor,
-                               category_bands=None):
-    # Re-implement here so we use BUILD_FILES, not the passed dir.
-    from collections import Counter, defaultdict
-    stats_by_id = {b["hero_build_id"]: b for b in build_stats_raw}
-    item_weight = Counter()
-    builds_seen = []
-    qualifying_ids = [b["hero_build_id"] for b in build_stats_raw if b["matches"] >= build_match_floor]
-    for bid in qualifying_ids:
-        f = BUILD_FILES / f"build_{bid}.json"
-        if not f.exists():
-            f = CACHE / f"build_{bid}.json"
-        if not f.exists():
-            continue
-        try:
-            with open(f, encoding="utf-8") as fh:
-                d = json.load(fh)
-        except Exception:
-            continue
-        if not (isinstance(d, list) and d):
-            continue
-        b = d[0].get("hero_build")
-        if not b or "details" not in b:
-            continue
-        st = stats_by_id[bid]
-        wr = st["wins"] / st["matches"]
-        weight = st["matches"] * max(0, wr - baseline_wr + 0.02)
-        seen_in_build = set()
-        for cat in b["details"].get("mod_categories", []):
-            for mod in cat.get("mods", []):
-                aid = mod.get("ability_id")
-                if aid:
-                    seen_in_build.add(aid)
-        for iid in seen_in_build:
-            item_weight[iid] += weight
-        builds_seen.append({"build_id": bid, "name": b.get("name", "?"),
-                            "win_rate": round(wr, 4), "matches": st["matches"]})
-    ranked = []
-    for iid, w in item_weight.items():
-        if iid in candidates:
-            ranked.append({**candidates[iid], "build_freq_weight": round(w, 1)})
-    ranked.sort(key=lambda x: -x["build_freq_weight"])
-    return select_picks(ranked, category_bands), builds_seen
-
-
-bho.method_build_replication = _patched_build_replication
 
 
 # ------------------------------------------------------------------
@@ -161,7 +113,7 @@ def _load_slice_data(slice_label: str) -> tuple[dict, dict]:
 
 
 def _fit_priors_for_scoring() -> None:
-    """One-time prior fit per MMR slice. No-op when scoring is 'wilson'."""
+    """One-time prior fit per MMR slice. No-op unless scoring is 'hierarchical'."""
     if SCORING != "hierarchical":
         return
     import hierarchical as _h  # local import — only when needed
@@ -179,7 +131,7 @@ def _fit_priors_for_scoring() -> None:
 
 def _score_fn_provider(hero_id: int, slice_label: str, baseline_wr: float):
     """Closure factory passed to build_hero_output. Returns None for
-    'wilson' (preserves existing behavior) or a hierarchical scorer
+    the default production scoring, or a hierarchical scorer
     bound to this hero's baseline for 'hierarchical'."""
     if SCORING != "hierarchical":
         return None
@@ -271,7 +223,7 @@ def process_one(h):
         data = build_hero_output(hid, name, paths_for(hid),
                                  items_by_id, items_by_classname, heroes_by_id,
                                  score_fn_provider=_score_fn_provider)
-        data["scoring_mode"] = SCORING
+        data["scoring_mode"] = "wilson" if CLASSIC and SCORING == "production" else SCORING
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
         return (hid, name, "ok", out_path)

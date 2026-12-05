@@ -13,8 +13,10 @@ Two refresh knobs:
     items_dict). A new item that only shows up under an archetype tab
     still gets its icon pulled.
 """
+import hashlib
 import json
 import os
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -119,15 +121,63 @@ def collect_urls(data: dict) -> set[tuple[str, str]]:
     return {(u, k) for (u, k) in urls if u.startswith("http")}
 
 
-def local_path(url: str, kind: str) -> Path:
-    """Map a URL to its local asset path, preserving the filename."""
-    fname = Path(urllib.parse.urlparse(url).path).name
-    return ASSETS / kind / fname
+# One URL can be collected under several kinds (an ability icon that also
+# appears in an item table). Which folder it lands in used to depend on set
+# iteration order, i.e. on PYTHONHASHSEED, so the payload's paths flipped
+# between runs and re-stamped "updated" on unchanged data (M8). Lowest wins.
+KIND_PRIORITY = {"abilities": 0, "heroes": 1, "items": 2}
 
 
-def relative_uri(url: str, kind: str) -> str:
-    """Path the page should use to reference the local file (relative to the HTML root)."""
-    return f"assets/{kind}/{Path(urllib.parse.urlparse(url).path).name}"
+def plan_paths(urls: set[tuple[str, str]]) -> dict[str, tuple[str, Path]]:
+    """{url: (kind, local path)}, deterministic for a given set of URLs.
+
+    The file keeps the URL's basename unless another URL in the same folder
+    has it too (unrelated assets do share basenames upstream); later URLs, in
+    sorted order, then get a short hash of the URL appended, so one icon can
+    never overwrite another (L6).
+    """
+    kind_of: dict[str, str] = {}
+    for url, kind in sorted(urls):
+        if url not in kind_of or KIND_PRIORITY.get(kind, 9) < KIND_PRIORITY.get(kind_of[url], 9):
+            kind_of[url] = kind
+    planned: dict[str, tuple[str, Path]] = {}
+    claimed: set[Path] = set()
+    for url in sorted(kind_of):
+        kind = kind_of[url]
+        name = Path(urllib.parse.urlparse(url).path).name or "asset"
+        dest = ASSETS / kind / name
+        if dest in claimed:
+            digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
+            dest = ASSETS / kind / f"{Path(name).stem}_{digest}{Path(name).suffix}"
+        claimed.add(dest)
+        planned[url] = (kind, dest)
+    return planned
+
+
+def relative_uri(dest: Path) -> str:
+    """Path the page should use to reference a local file (relative to the HTML root)."""
+    return dest.relative_to(ROOT).as_posix()
+
+
+_IMAGE_MAGIC = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")
+
+
+def is_image(data: bytes) -> bool:
+    """Real image bytes, not an HTML error or challenge page served with a 200."""
+    if data.startswith(_IMAGE_MAGIC):
+        return True
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return True
+    head = data[:256].lstrip().lower()
+    return head.startswith(b"<svg") or (head.startswith(b"<?xml") and b"<svg" in data[:1024].lower())
+
+
+def _is_cached_image(dest: Path) -> bool:
+    try:
+        with open(dest, "rb") as f:
+            return is_image(f.read(1024))
+    except OSError:
+        return False
 
 
 def download(url: str, dest: Path) -> tuple[str, str]:
@@ -135,13 +185,18 @@ def download(url: str, dest: Path) -> tuple[str, str]:
     # icon even if it appears cached. Use sparingly — adds ~250 HTTP
     # requests to the run — but necessary when Valve quietly rotates
     # icons in place (the asset URL doesn't change, just the bytes).
-    if not FORCE_ASSETS and dest.exists() and dest.stat().st_size > 100:
+    if not FORCE_ASSETS and _is_cached_image(dest):
         return url, "cached"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "deadlock-build-analysis/1.0"})
         with urllib.request.urlopen(req, timeout=15) as r:
             data = r.read()
-        dest.write_bytes(data)
+        if not is_image(data):
+            raise ValueError(f"not an image ({len(data)} bytes)")
+        tmp = dest.with_name(f".{dest.name}.{threading.get_ident()}.tmp")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp.write_bytes(data)
+        os.replace(tmp, dest)
         return url, "ok"
     except Exception as e:
         return url, f"error: {e}"
@@ -157,21 +212,20 @@ def main() -> None:
         by_kind[k] = by_kind.get(k, 0) + 1
     print(f"  by kind: {by_kind}")
 
-    # Download in parallel
+    planned = plan_paths(urls)
+
+    # Download in parallel, one file per URL
     t0 = time.time()
     results = {"cached": 0, "ok": 0, "error": 0}
     with ThreadPoolExecutor(max_workers=10) as pool:
-        futs = {pool.submit(download, u, local_path(u, k)): (u, k) for u, k in urls}
+        futs = {pool.submit(download, u, dest): u for u, (_, dest) in planned.items()}
         for i, fut in enumerate(as_completed(futs), 1):
             u, status = fut.result()
             key = "error" if status.startswith("error") else status
             results[key] += 1
-            if i % 50 == 0 or i == len(urls):
-                print(f"  {i}/{len(urls)}  {results}  {time.time()-t0:.1f}s")
+            if i % 50 == 0 or i == len(planned):
+                print(f"  {i}/{len(planned)}  {results}  {time.time()-t0:.1f}s")
     print(f"\nDownloaded in {time.time()-t0:.1f}s: {results}")
-
-    # Rewrite the data to use relative paths
-    url_to_kind = {u: k for u, k in urls}
 
     def rewrite(url: str | None) -> str | None:
         if not url:
@@ -183,10 +237,9 @@ def main() -> None:
         # we must NOT remap them to the assets/<kind>/ namespace.
         if not url.startswith("http"):
             return url
-        kind = url_to_kind.get(url, "items")
-        local = local_path(url, kind)
-        if local.exists() and local.stat().st_size > 100:
-            return relative_uri(url, kind)
+        local = planned[url][1] if url in planned else None
+        if local is not None and _is_cached_image(local):
+            return relative_uri(local)
         # Fall back to the remote URL if download failed
         return url
 

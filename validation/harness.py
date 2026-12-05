@@ -21,8 +21,16 @@ Build Replication}):
        - Top-K hit rate (K=8, K=12) vs raw-WR ranking in test window.
        - Pooled bundle WR of recommended picks in test window vs the
          test-window hero baseline (Δ in percentage points).
+       - The same, net of buy time (`adj Δpp`): each pick's test WR
+         against the test-window WR expected for its buy time. This is
+         the headline: raw Δpp rewards any expensive, late build.
        - Wilson 95% LB calibration — coverage of test-window WR by
-         train-window Wilson LB. Well-calibrated → ≥ 0.95.
+         train-window Wilson LB, against the coverage expected with no
+         drift (~0.88 for the default split, not 0.95).
+
+Two null "methods" run beside the real ones and never look at win rates:
+the most expensive items that fit the bands, and the latest-bought ones.
+A real method is only worth anything by the margin it beats them.
 
 Outputs land under validation/reports/<patch>_<utc_iso>/:
   report.json    — full per-(hero,mmr,method) metric dump
@@ -59,9 +67,9 @@ from _paths import ROOT, CACHE, BUILD_FILES, PATCH_ID, PATCH_REGISTRY  # noqa: E
 from build_hero_output import (  # noqa: E402
     build_candidates, build_lineage_map,
     method_wilson, method_synergy_ilp, method_build_replication,
-    DEFAULT_SOUL_BUDGETS,
+    production_scoring, DEFAULT_SOUL_BUDGETS,
 )
-from inventory import INVENTORY_SLOTS, bands_from_item_stats  # noqa: E402
+from inventory import INVENTORY_SLOTS, bands_from_item_stats, select_picks  # noqa: E402
 import hierarchical  # noqa: E402
 import bias_correction  # noqa: E402
 
@@ -71,17 +79,20 @@ from fetch_window import (  # noqa: E402
     item_stats_path, pair_stats_path, build_stats_path,
 )
 from metrics import (  # noqa: E402
-    rank_correlation, top_k_hit_rate, held_out_wr_delta,
+    rank_correlation, top_k_hit_rate, held_out_wr_delta, held_out_adj_delta,
     calibration_check, rank_items_by_wr, wilson_lb,
 )
 
 
-METHODS = ("wilson_greedy", "synergy_ilp", "build_replication")
+METHODS = ("wilson_greedy", "synergy_ilp", "build_replication",
+           "null_most_expensive", "null_latest_buys")
 
 
 def _load_assets() -> tuple[dict, list]:
-    items = {i["id"]: i for i in json.load(open(CACHE / "items.json"))}
-    heroes = json.load(open(CACHE / "playable_heroes.json"))
+    with open(CACHE / "items.json", encoding="utf-8") as f:
+        items = {i["id"]: i for i in json.load(f)}
+    with open(CACHE / "playable_heroes.json", encoding="utf-8") as f:
+        heroes = json.load(f)
     return items, heroes
 
 
@@ -100,6 +111,9 @@ def _score_train_methods(
     score_fn=None,
     soul_budgets: dict | None = None,
     synergy_top_k: int = 400,
+    ancestors_of: dict | None = None,
+    budget: int | None = None,
+    reference_wr=None,
 ) -> dict[str, list]:
     """Compute the three method recommendations on the train window.
 
@@ -114,7 +128,7 @@ def _score_train_methods(
     candidates = build_candidates(
         train_item_stats, items_by_id, train_baseline_wr,
         floors["item"], lineage_canon=lineage_canon,
-        score_fn=score_fn,
+        score_fn=score_fn, ancestors_of=ancestors_of, reference_wr=reference_wr,
     )
     out: dict[str, list] = {}
     if not candidates:
@@ -122,21 +136,31 @@ def _score_train_methods(
     # Bands from the train window only, so the test window stays unseen. Production
     # uses long matches and all ranks, which this split doesn't fetch.
     bands = bands_from_item_stats(train_item_stats, items_by_id)
-    out["wilson_greedy"] = method_wilson(candidates, bands)
+    if budget and not soul_budgets:
+        soul_budgets = {"late": budget}
+    out["wilson_greedy"] = method_wilson(candidates, bands, budget=budget)
     try:
         out["synergy_ilp"] = method_synergy_ilp(
             candidates, train_pair_stats, floors["pair"],
             soul_budgets=soul_budgets,
             synergy_top_k=synergy_top_k,
             category_bands=bands,
+            baseline_wr=train_baseline_wr,
         )
     except Exception:
         out["synergy_ilp"] = list(out["wilson_greedy"])
     out["build_replication"], _ = method_build_replication(
         candidates, train_build_stats, train_baseline_wr,
         BUILD_FILES, floors["build"],
-        category_bands=bands,
+        category_bands=bands, ancestors_of=ancestors_of, budget=budget,
     )
+    # Null rules that never look at a win rate (review H3), under the same
+    # bands and soul budget as the real methods so the costs are comparable.
+    pool = list(candidates.values())
+    out["null_most_expensive"] = select_picks(
+        sorted(pool, key=lambda c: (-c["cost"], -c["matches"])), bands, budget=budget)
+    out["null_latest_buys"] = select_picks(
+        sorted(pool, key=lambda c: (-c["avg_buy_time_s"], -c["matches"])), bands, budget=budget)
     # Also keep the candidate scores for the rank correlation metric.
     out["__candidates__"] = candidates  # type: ignore[assignment]
     return out
@@ -148,6 +172,8 @@ def _evaluate_picks(
     test_item_stats: dict[int, dict],
     test_baseline_wr: float,
     test_ranking_by_wr: list[int],
+    test_item_rows: list | None = None,
+    items_by_id: dict | None = None,
 ) -> dict:
     """Compute the four metrics for one method's picks."""
     recommended_ids = [p["item_id"] for p in picks]
@@ -162,6 +188,10 @@ def _evaluate_picks(
         "top_8_hit": top_k_hit_rate(recommended_ids, test_ranking_by_wr, k=8),
         "top_12_hit": top_k_hit_rate(recommended_ids, test_ranking_by_wr, k=INVENTORY_SLOTS),
         "held_out": held_out_wr_delta(recommended_ids, test_item_stats, test_baseline_wr),
+        "held_out_adj": (held_out_adj_delta(recommended_ids, test_item_rows,
+                                            items_by_id, test_baseline_wr)
+                         if test_item_rows is not None and items_by_id is not None
+                         else {"adj_delta_pp": None}),
     }
 
 
@@ -172,9 +202,10 @@ def validate_hero(
     items_by_id: dict,
     lineage_canon: dict,
     priors: dict | None = None,
-    scoring_mode: str = "wilson",
+    scoring_mode: str = "production",
     soul_budgets: bool = False,
     synergy_top_k: int = 400,
+    ancestors_of: dict | None = None,
 ) -> dict:
     """Run all three methods on one (hero, mmr) and return metrics.
 
@@ -214,7 +245,14 @@ def validate_hero(
     # ---- Train: run all three methods (with optional alt scoring) ----
     score_fn = None
     bw = base_train["win_rate"]
-    if scoring_mode == "hierarchical" and priors:
+    # The production rule's trend reference (for adj_delta_pp and the tags)
+    # and soul budget come with every mode except legacy "wilson".
+    prod_fn, reference_wr, budget = production_scoring(train_item_stats, items_by_id, bw)
+    if scoring_mode == "production":
+        score_fn = prod_fn
+    elif scoring_mode == "wilson":
+        reference_wr = budget = None
+    elif scoring_mode == "hierarchical" and priors:
         score_fn = hierarchical.make_score_fn(priors, bw)
     elif scoring_mode == "buy_time_bucket":
         score_fn = bias_correction.make_buy_time_bucket_score_fn(
@@ -234,6 +272,9 @@ def validate_hero(
         score_fn=score_fn,
         soul_budgets=DEFAULT_SOUL_BUDGETS if soul_budgets else None,
         synergy_top_k=synergy_top_k,
+        ancestors_of=ancestors_of if scoring_mode != "wilson" else None,
+        budget=budget,
+        reference_wr=reference_wr,
     )
     train_candidates = scored.pop("__candidates__")
 
@@ -248,6 +289,7 @@ def validate_hero(
         by_method[m] = _evaluate_picks(
             picks, train_candidates, test_index,
             base_test["win_rate"], test_ranking,
+            test_item_rows=test_item_stats_raw, items_by_id=items_by_id,
         )
         by_method[m]["recommended_ids"] = [p["item_id"] for p in picks]
         by_method[m]["recommended_names"] = [p.get("name") for p in picks]
@@ -301,6 +343,8 @@ def aggregate(per_hero_results: list[dict]) -> dict:
     summaries: dict[str, dict] = {}
     for (m, mmr), entries in by_key.items():
         deltas = [e["held_out"]["delta_pp"] for e in entries if e["held_out"]["delta_pp"] is not None]
+        adj = [e["held_out_adj"]["adj_delta_pp"] for e in entries
+               if e.get("held_out_adj", {}).get("adj_delta_pp") is not None]
         h8 = [e["top_8_hit"]["hit_rate"] for e in entries if e["top_8_hit"]["hit_rate"] is not None]
         h12 = [e["top_12_hit"]["hit_rate"] for e in entries if e["top_12_hit"]["hit_rate"] is not None]
         n = len(entries)
@@ -310,12 +354,14 @@ def aggregate(per_hero_results: list[dict]) -> dict:
             "n_heroes": n,
             "mean_delta_pp": round(sum(deltas) / len(deltas), 3) if deltas else None,
             "median_delta_pp": round(sorted(deltas)[len(deltas)//2], 3) if deltas else None,
+            "mean_adj_delta_pp": round(sum(adj) / len(adj), 3) if adj else None,
             "mean_top8_hit_rate": round(sum(h8) / len(h8), 4) if h8 else None,
             "mean_top12_hit_rate": round(sum(h12) / len(h12), 4) if h12 else None,
             "heroes_positive_delta": sum(1 for d in deltas if d > 0),
         }
 
-    # Per-mmr method leaderboard by mean held-out delta_pp
+    # Per-mmr method leaderboard by mean held-out delta net of buy time
+    # (review H3: the raw delta ranks the most-expensive null near the top).
     leaderboard: dict[str, list[dict]] = {}
     by_mmr: dict[str, list] = {}
     for k, s in summaries.items():
@@ -323,7 +369,7 @@ def aggregate(per_hero_results: list[dict]) -> dict:
     for mmr, lst in by_mmr.items():
         leaderboard[mmr] = sorted(
             lst,
-            key=lambda s: -(s["mean_delta_pp"] if s["mean_delta_pp"] is not None else -999),
+            key=lambda s: -(s["mean_adj_delta_pp"] if s["mean_adj_delta_pp"] is not None else -999),
         )
 
     # Data-level metrics (independent of method): score stability + calibration
@@ -349,9 +395,13 @@ def aggregate(per_hero_results: list[dict]) -> dict:
             "max_spearman": max(corrs) if corrs else None,
             "calibration_mean": (round(sum(c["coverage"] for c in calibs) / len(calibs), 4)
                                   if calibs else None),
+            "calibration_expected_mean": (
+                round(sum(c["expected_coverage"] for c in calibs) / len(calibs), 4)
+                if calibs else None),
             "calibration_min": min((c["coverage"] for c in calibs), default=None),
             "calibration_max": max((c["coverage"] for c in calibs), default=None),
-            "well_calibrated_heroes": sum(1 for c in calibs if c["coverage"] >= 0.95),
+            # Within 0.05 of the no-drift expectation (review M1).
+            "well_calibrated_heroes": sum(1 for c in calibs if c["coverage_gap"] >= -0.05),
         }
 
     return {
@@ -368,8 +418,8 @@ def _write_csv(path: Path, per_hero: list[dict]) -> None:
         "train_matches", "test_matches", "n_candidates",
         "spearman", "n_joint_items",
         "top8_hit_rate", "top12_hit_rate",
-        "pooled_wr", "delta_pp", "coverage",
-        "calib_coverage", "calib_violations",
+        "pooled_wr", "delta_pp", "coverage", "adj_delta_pp",
+        "calib_coverage", "calib_expected", "calib_violations",
     ]
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -378,7 +428,7 @@ def _write_csv(path: Path, per_hero: list[dict]) -> None:
             if r.get("status") != "ok":
                 w.writerow([
                     r.get("hero_id"), r.get("hero_name"), r.get("mmr"), r.get("status"),
-                    "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
+                    "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
                 ])
                 continue
             tr, te = r["train"], r["test"]
@@ -393,7 +443,8 @@ def _write_csv(path: Path, per_hero: list[dict]) -> None:
                     met["top_8_hit"]["hit_rate"], met["top_12_hit"]["hit_rate"],
                     met["held_out"]["pooled_wr"], met["held_out"]["delta_pp"],
                     met["held_out"]["coverage"],
-                    calib.get("coverage"), calib.get("violations"),
+                    met.get("held_out_adj", {}).get("adj_delta_pp"),
+                    calib.get("coverage"), calib.get("expected_coverage"), calib.get("violations"),
                 ])
 
 
@@ -422,7 +473,7 @@ def _write_summary_md(path: Path, split: Split, summary: dict,
 
     P("## Method leaderboard")
     P()
-    P("Headline metric: held-out test-window WR of the recommended bundle minus the test-window hero baseline (pp). Higher = method's picks beat baseline on unseen data.")
+    P("Headline metric: **adj Δpp**, the held-out test-window WR of the recommended items net of buy time (each item against the test-window WR expected for an item bought when it is). Raw Δpp, against the hero baseline, is shown too but rewards any expensive late build; compare every method with the two `null_*` rows, which never look at win rates.")
     P()
     for mmr in mmr_slices:
         rows = summary["leaderboard_by_mmr"].get(mmr) or []
@@ -430,10 +481,11 @@ def _write_summary_md(path: Path, split: Split, summary: dict,
             continue
         P(f"### MMR slice: `{mmr}`")
         P()
-        P("| Rank | Method | Mean Δpp | Median Δpp | Heroes>0 | Top-8 hit | Top-12 hit | n |")
-        P("|---|---|---|---|---|---|---|---|")
+        P("| Rank | Method | Mean adj Δpp | Mean Δpp | Median Δpp | Heroes>0 | Top-8 hit | Top-12 hit | n |")
+        P("|---|---|---|---|---|---|---|---|---|")
         for i, s in enumerate(rows, 1):
             P(f"| {i} | `{s['method']}` | "
+              f"{_fmt(s['mean_adj_delta_pp'], '+.3f')} | "
               f"{_fmt(s['mean_delta_pp'], '+.3f')} | "
               f"{_fmt(s['median_delta_pp'], '+.3f')} | "
               f"{s['heroes_positive_delta']}/{s['n_heroes']} | "
@@ -444,19 +496,21 @@ def _write_summary_md(path: Path, split: Split, summary: dict,
 
     P("## Score stability & calibration (data-level, §2.6)")
     P()
-    P("These metrics describe the *data*, not the method. Spearman ρ is the rank correlation between train- and test-window item scores. Calibration coverage is the fraction of items whose train Wilson LB ≤ test observed WR (well-calibrated → ≥ 0.95).")
+    P("These metrics describe the *data*, not the method. Spearman ρ is the rank correlation between train- and test-window item scores. Calibration coverage is the fraction of items whose train Wilson LB ≤ test observed WR, set against the coverage expected if nothing changed between the windows (the test WR is noisy too, so this is ~0.88 for the default split, not 0.95).")
     P()
     for mmr in mmr_slices:
         dm = summary["data_metrics_by_mmr"].get(mmr)
         if not dm:
             continue
-        verdict = ("✓ well calibrated" if (dm["calibration_mean"] or 0) >= 0.95
-                   else "✗ under-coverage")
+        gap = (dm["calibration_mean"] or 0) - (dm["calibration_expected_mean"] or 0)
+        verdict = ("✓ as expected with no drift" if gap >= -0.05
+                   else f"✗ {-gap:.3f} under the no-drift expectation")
         P(f"### MMR slice: `{mmr}` (n = {dm['n_heroes']} heroes)")
         P()
         P(f"- Spearman ρ — mean **{_fmt(dm['mean_spearman'], '.3f')}**, "
           f"min {_fmt(dm['min_spearman'], '.3f')}, max {_fmt(dm['max_spearman'], '.3f')}")
         P(f"- Wilson LB calibration — mean coverage **{_fmt(dm['calibration_mean'], '.4f')}** "
+          f"vs {_fmt(dm['calibration_expected_mean'], '.4f')} expected "
           f"({verdict}), range [{_fmt(dm['calibration_min'], '.4f')}, "
           f"{_fmt(dm['calibration_max'], '.4f')}], "
           f"well-calibrated heroes: {dm['well_calibrated_heroes']}/{dm['n_heroes']}")
@@ -505,7 +559,8 @@ def _write_summary_md(path: Path, split: Split, summary: dict,
     P("- **Δpp** is the *aggregate* held-out WR signal: pooled `sum(wins) / sum(matches)` of the recommended items in the test window, minus the test-window hero baseline. Positive means the method's picks really do outperform an average buy on data the method never saw. Negative means the picks regress to (or below) baseline in the next 7 days.")
     P("- **Top-K hit rate** is the fraction of the method's top-K picks (K = 8, 12) that also rank in the top-K by raw test-window WR. Robust to the method's exact scoring rule.")
     P("- **Spearman ρ** is a *data* property — it doesn't depend on the method. It measures how stable any given item's score is across the train→test split. High ρ → ranking generalizes; low ρ → either noise or genuine patch drift.")
-    P("- **Calibration coverage** is also a *data* property. Wilson LB at 95% confidence is supposed to lie below the true WR ≥ 95% of the time. Coverage well under 0.95 means temporal drift inflates train-window WR — the LB is over-confident as soon as you cross the test boundary.")
+    P("- **adj Δpp** compares each recommended item with items bought at the same time in the test window, so it doesn't reward a build for being late or expensive. A method that doesn't beat the `null_*` rows on it isn't finding anything.")
+    P("- **Calibration coverage** is also a *data* property. The train-window Wilson LB lies below the true WR 97.5% of the time, but it is compared with a *test-window* WR, which scatters too; the expected coverage with no drift is shown beside it. Coverage clearly under the expectation means temporal drift inflated train-window WR.")
     P()
     P("_Generated by `validation/harness.py`._")
     path.write_text("\n".join(L), encoding="utf-8")
@@ -601,7 +656,8 @@ def run(args: argparse.Namespace) -> None:
                                    priors=priors_by_mmr.get(mmr),
                                    scoring_mode=args.scoring,
                                    soul_budgets=args.feasibility,
-                                   synergy_top_k=args.synergy_top_k)
+                                   synergy_top_k=args.synergy_top_k,
+                                   ancestors_of=lineage_ancestors)
             except Exception as e:
                 traceback.print_exc()
                 r = {"hero_id": h["id"], "hero_name": h["name"], "mmr": mmr,
@@ -675,11 +731,13 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--dry-run", action="store_true",
                    help="Skip network fetches; use already-cached windowed data")
     p.add_argument("--scoring",
-                   choices=("wilson", "hierarchical", "buy_time_bucket",
+                   choices=("production", "wilson", "hierarchical", "buy_time_bucket",
                             "time_discount", "bucket_plus_discount"),
-                   default="wilson",
-                   help="Item scoring rule: 'wilson' (Wilson LB - baseline, the current "
-                        "production scoring); 'hierarchical' (empirical-Bayes pooling "
+                   default="production",
+                   help="Item scoring rule: 'production' (Wilson LB minus the hero's "
+                        "buy-time trend, plus the soul budget; spec 1.4+); 'wilson' "
+                        "(Wilson LB - baseline, no budget: production before 1.4); "
+                        "'hierarchical' (empirical-Bayes pooling "
                         "across heroes, §2.4); 'buy_time_bucket' (per-phase baseline, "
                         "§2.3 option 1); 'time_discount' (§4.1 weighting); "
                         "'bucket_plus_discount' (both bias corrections combined)")

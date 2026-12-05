@@ -21,10 +21,20 @@ def slug(name: str) -> str:
 hero_files = sorted(HERO_OUT.glob("*_build.json"))
 print(f"Loading {len(hero_files)} hero output files...")
 
+# Hero JSONs stay on disk after a hero leaves the roster; index the roster only.
+try:
+    with open(CACHE / PATCH_ID / "playable_heroes.json", encoding="utf-8") as _f:
+        playable_ids = {h["id"] for h in json.load(_f)}
+except (OSError, ValueError):
+    playable_ids = None  # no roster snapshot: index everything, as before
+
 heroes = []
 for f in hero_files:
     with open(f, encoding="utf-8") as fh:
         d = json.load(fh)
+    if playable_ids is not None and d["hero"]["id"] not in playable_ids:
+        print(f"  skipping {f.name}: not in {PATCH_ID}'s roster")
+        continue
     rec = d["recommended"]
     rec_items = rec["items"]
     rec_ab = rec["abilities"]
@@ -45,7 +55,7 @@ for f in hero_files:
     heroes.append({
         "id": d["hero"]["id"],
         "name": d["hero"]["name"],
-        "file": f"heroes/{f.name}",
+        "file": f.relative_to(ROOT).as_posix(),  # heroes/<patch>/<name>_build.json
         "all_mmr_baseline_wr": d["mmr_slices"]["all_mmr"]["baseline_win_rate"],
         "all_mmr_matches": d["mmr_slices"]["all_mmr"]["matches"],
         "all_mmr_players": d["mmr_slices"]["all_mmr"].get("players"),

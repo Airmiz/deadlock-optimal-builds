@@ -12,16 +12,17 @@ The pipeline is patch-aware: each patch's data lives under `cache/<patch_id>/` a
 
 ## MMR slices
 
-Two skill cohorts, both rendered on the page via the All MMR / High MMR toggle:
+Four skill cohorts, each a button on the page's MMR toggle:
 
-- **All-MMR** — no rank filter. Lots of data, but mixes Initiate-tier players with top-ranked players. Win-rate signals are biased by skill confounds.
-- **High-MMR** (default) — `min_average_badge=91`, which is Phantom 1 and above. Roughly the top 15–20% of the player base. Sharper signal at the cost of a smaller sample. Most metrics on the page (signature stars, recommended build, archetype optimization) use this slice.
+- **All MMR** — no rank filter. Lots of data, but mixes Initiate-tier players with top-ranked players. Win-rate signals are biased by skill confounds.
+- **Phantom+** (default) — `min_average_badge=91`, Phantom 1 and above. About 2% of matches and 4% of players in Nov 2026 (not the "top 15–20%" this page used to say). Sharper signal at the cost of a much smaller sample. Most metrics on the page (signature stars, recommended build, archetype optimization) use this slice.
+- **Ascendant+** (`min_average_badge=101`) and **Eternus+** (`111`) — thinner still, with lower sample floors (below).
 
 ## Wilson lower bound (the "Wilson LB" tag in the data)
 
 For every item, we have `wins` and `matches`. Naive win rate is `wins / matches`, but small samples make this misleading — a 60% win rate over 5 matches is noise.
 
-Wilson's score interval at 95% confidence gives a **lower bound** on the true win rate that accounts for sample size. We use this as the item's score in the optimizer, then subtract the hero baseline win rate so positive scores mean "this item makes a Shiv better than the average Shiv player".
+Wilson's score interval at 95% confidence gives a **lower bound** on the true win rate that accounts for sample size. The item's score in the optimizer is this lower bound minus the win rate *expected for an item bought at the same point of the game* (next section). Under the classic 16-item build system the score is the lower bound minus the hero's baseline win rate, as it always was.
 
 ```
 Wilson_LB(wins, matches) = ((p + z²/2n) - z√(p(1-p)/n + z²/4n²)) / (1 + z²/n)
@@ -30,25 +31,36 @@ where p = wins/matches, n = matches, z = 1.96 (95% CI)
 
 Items with thousands of matches sit very close to their naive win rate; items with hundreds of matches get penalized more aggressively.
 
+## Survivorship: scoring items against items bought at the same time
+
+An item's win rate counts the matches in which it was bought. Late, expensive items are only bought in matches that last, and by players who are ahead, so their raw win rates are high whatever the items do. On patch 11-04, hero item win rates rise a median 1.4pp (All MMR) to 2.2pp (Phantom+) per 10 minutes of average buy time. Before spec 1.4, scoring against the hero baseline turned that into builds of almost nothing but T4 items: a median 10.8 T4s and 75,200 souls per All-MMR build, more than a full inventory costs.
+
+Since spec 1.4 (12-item builds only):
+
+- **Buy-time reference.** For each hero and slice, a straight line is fitted to item win rate against average buy time, over all the hero's upgrades, weighted by matches (`bias_correction.buy_time_trend`). An item's score is `Wilson_LB − line(avg_buy_time)`. A minute-30 item is compared with what minute-30 items win, not with the whole hero. Phase buckets (early / mid / late) were too coarse, because "late" runs from minute 25 to the end.
+- **Soul budget.** A build may cost no more than 12 × the mean cost of the upgrades this hero's players still hold at match end, in that slice (`inventory.soul_budget_from_item_stats`; per hero, about 37–45k souls). The greedy picks skip an item unless the build can still be finished inside both the bands and the budget with the cheapest items left (`inventory.min_build_cost`: each unmet category floor at its cheapest, then the cheapest items with room); the ILP gets it as a total-cost constraint. A budget below the cheapest build the bands allow is raised to that cost, in both methods, so a build always comes out full and inside its bands. Each slice's budget is in the hero JSON as `items.<slice>.soul_budget`.
+- **Tags** (CORE PROVEN, TRAP POPULAR, ...) use the same time-adjusted lift, `adj_delta_pp`, instead of the raw `wr_delta_pp`. Under raw lift, 609 T4 items were "core proven" against 21 T1s, and "trap popular" fell almost only on T1–T2.
+
+On patch 11-04 (All MMR, local cache) this takes the median build from 75,200 to 40,000 souls and from 10.8 to 5.1 T4 items. The line is a correction, not a cure: an item whose real value rises with game time is under-credited, and the line can't separate "bought late because it's good late" from "bought late because the game was already won". This is a judgement call, made because the uncorrected rule recommended builds the hero's players can't afford.
 ## Sample-size floors
 
 Every analysis stage requires a minimum match count for an item to be considered:
 
-- All-MMR slice: **500 matches** floor
-- High-MMR slice: **300 matches** floor (smaller pool, looser threshold)
-- Pair-synergy data: 500 / 200 minimum
-- Per-cluster optimization: items must appear in **≥30%** of cluster builds (relaxes to 15% if needed for build feasibility)
-- Matchup counter data: ≥100 matches in the matchup-specific slice AND ≥200 in the baseline
+- Item candidates: **500** matches (All MMR), **300** (Phantom+), **100** (Ascendant+), **30** (Eternus+)
+- Pair-synergy data: 500 / 200 / 100 / 30
+- Community builds: 200 / 100 / 50 / 15 matches; ability orders: the same
+- Per-cluster optimization: items must appear in **≥30%** of cluster builds, relaxing step-wise to 20%, 15% and 10% if needed for build feasibility
+- Matchup counter data: ≥25 matches in the matchup-specific slice and ≥50 in the baseline, then a confidence weight (below)
 
 ## Three build methods
 
 The recommended build is produced by one of three methods, each surfacing different signals:
 
-1. **Wilson Greedy** — Rank items by `Wilson_LB(item) − baseline_WR`, take the best 12 that fit the hero's category bands. Simple, defensible. Bias: prefers high-win-rate late-game items because they have tighter confidence intervals.
+1. **Wilson Greedy** — Rank items by score (above), take the best 12 that fit the hero's category bands and soul budget. Simple, defensible.
 
-2. **Synergy-aware ILP** *(the default "Recommended" build)* — Linear program that maximizes the sum of individual scores PLUS a pairwise-synergy bonus from `/v1/analytics/item-permutation-stats`, subject to the slot constraints (total = 12, each category inside the hero's band, per-lineage uniqueness). The pair bonus weights items that *combine* well, not just items good in isolation.
+2. **Synergy-aware ILP** *(the default "Recommended" build)* — Integer program that maximizes the sum of item scores PLUS a pairwise-synergy term from `/v1/analytics/item-permutation-stats`, subject to 12 items, each category inside the hero's band, and the soul budget. The pair term is the **interaction**: `WR(a and b) − WR(a) − WR(b) + baseline`, i.e. how much better the pair does than its two items' separate lifts add up to, shrunk to zero unless it clears 1.96 standard errors. Until spec 1.4 it was `WR(a and b) − mean(WR(a), WR(b))`, which credited every pair with the extra wealth of owning two items. That bonus grew with the pair's cost (+0.16pp for two T1s, +1.77pp for two T4s, Phantom+), 80% of pairs were positive, and in a typical top-12 the synergy sum was as large as the item scores. On patch 11-04 no Phantom+ pair clears the new threshold, so the Phantom+ recommended build is in practice the best-scoring 12 under the bands and budget. The All-MMR pairs that do clear it are mostly two expensive items that win less together than apart. If CBC stops at its 4-second limit with a build it hasn't proved optimal, the solve is retried at 60 s, and an unproven build is kept with a warning in the log.
 
-3. **Build Replication** — Aggregate items across the highest-WR community builds, weighted by `matches × max(0, win_rate − baseline + 0.02)`. Surfaces utility/defense items the win-rate-driven methods miss (Counter Spell, Dispel Magic, Metal Skin etc.).
+3. **Build Replication** — Aggregate items across the cached community builds, weighted by each build's matches. A listed item counts toward the candidate of its upgrade chain. Until spec 1.4 builds were weighted by `matches × max(0, win_rate − baseline + 0.02)`, which selected on the outcome a second time and so stopped replication from being an independent check on the scores. Surfaces utility/defense items the win-rate-driven methods miss (Counter Spell, Dispel Magic, Metal Skin etc.).
 
 The page shows the synergy-ILP build by default. The full per-hero JSON in `heroes/<patch_id>/` carries all three for inspection.
 
@@ -58,7 +70,7 @@ A hero holds at most **12 items**, and any slot takes any category. That has bee
 
 The game has no per-category limit, but real inventories have strong shapes. Of 3,651 full inventories from long matches in Sep–Nov 2026, 2.7% were 4/4/4, and mean weapon count ran from 0.1 (Kelvin) to 7.0 (Venator). Win rate alone doesn't capture that: left unconstrained, the optimizer leaves some heroes with no vitality at all. So each build stays inside a per-hero **category band**:
 
-- `band = floor(mean − 1.5) .. ceil(mean + 1.5)`, where `mean` is the hero's mean holding in that category, scaled to 12 items.
+- `band = ceil(mean − 1.5) .. floor(mean + 1.5)`, the whole counts within 1.5 of `mean`, the hero's mean holding in that category scaled to 12 items. A mean of 4.1 allows 3–5. (Before spec 1.4 the band rounded outward, allowing 2–6.)
 - `mean` comes from `/v1/analytics/item-stats` over matches of at least 35 minutes, counting `matches − sold` for each item: how often it was still held at match end. An item absorbed into an upgrade counts as sold.
 - Bands are per hero, not per rank slice. A hero with fewer than about 30 full inventories of data gets a wide default band.
 - Thin slices can have too few candidates in a category. Floors then drop to what exists and ceilings widen, so a build only comes up short when there are fewer than 12 candidates overall.
@@ -100,7 +112,9 @@ Compress Cooldown (T2) → Superior Cooldown (T3) → Transcendent Cooldown (T4)
 Sprint Boots (T1) → Enduring Speed (T2) → Juggernaut (T4)
 ```
 
-The optimizer uses **lineage dedup** — within the same upgrade family, only one item per slot. This used to be a big problem: previous builds showed both Extra Spirit and Boundless Spirit in two separate slots, double-counting cost and slot economy. After dedup, each slot represents a distinct lineage.
+The optimizer uses **lineage dedup**: an item is dropped when a better-scored candidate is built from it or into it. This used to be a big problem: previous builds showed both Extra Spirit and Boundless Spirit in two separate slots, double-counting cost and slot economy. After dedup, each slot represents a distinct lineage.
+
+Siblings built from the same component are not one lineage: Burst Fire and Swift Striker are both built from Rapid Rounds, and a player can hold both. Until spec 1.4 the dedup merged every item connected through a shared component into one family, so Grit's family held seven items (Weapon Shielding, Spirit Shielding, Guardian Ward, Reactive Barrier and their upgrades) and only one of them could ever be recommended. In the community-build methods (build replication and the joint archetypes), a build that lists an item with no candidate of its own credits the candidates in its chain instead; a component that feeds several candidates (Rapid Rounds, when Burst Fire and Swift Striker are both candidates) splits that build's weight between them. The classic 16-item system keeps the old rule.
 
 The page renders chain ancestors as their own *stage rows* in the phase column matching their actual buy time, with a "↑ upgrades into X in late game" footer. So you see when to buy Extra Spirit (~10 min) AND when it becomes Boundless Spirit (~30 min).
 
@@ -137,17 +151,20 @@ Most heroes have a single dominant archetype. About 7 heroes (Seven, Bebop, Dyna
 For every (hero, enemy_hero) pair, we pull `/v1/analytics/item-stats?hero_id=X&enemy_hero_ids=Y` and compute per-item delta:
 
 ```
-delta_pp = (WR with enemy on opposing team) − (baseline WR)
+matchup_pp = pooled WR vs enemy − pooled WR overall
+delta_pp   = (item WR vs enemy − pooled WR vs enemy) − (item WR overall − pooled WR overall)
 ```
 
-Positive delta = item works *better* than usual when this enemy is on the field; negative = it underperforms.
+Both pools are taken over the upgrades present in both files, each weighted by its own matches. `matchup_pp` (in the page data as `matchups[hero][enemy].delta_pp`) is how the matchup itself goes. `delta_pp` is how much better or worse the item does against this enemy than it usually does, *net of* the matchup. Positive = buy it into this enemy; negative = it underperforms here.
+
+Until spec 1.4 `delta_pp` was `item WR vs enemy − item WR overall`, which carried the whole matchup into every item: on patch 11-04, 637 of 1,184 pairs had every kept item with the same sign (1 of 1,184 now; both counts are of pairs with at least six kept items, and 4 pairs qualify now when lists of two or more are counted), and a pair's mean item delta correlated 0.97 with the matchup effect. Centring each file on its own pool also cancels a difference in overall WR between the time windows the counter file and the baseline were fetched over, though not a change in which items were bought.
 
 The panel:
-- **Easiest / Hardest matchups** — top 5 enemies sorted by sum of all per-item deltas. A positive sum means your hero generally wins this matchup; negative means you struggle.
+- **Easiest / Hardest matchups** — enemies ranked by `matchup_pp`.
 - **Enemy multi-select** — click up to 6 enemy hero portraits.
-- **Buy / Avoid columns** — the panel aggregates per-enemy deltas across the selected enemies and ranks the top 7 positive (buy these) and top 7 negative (avoid / sell) items.
+- **Buy / Avoid columns** — the panel aggregates per-enemy item deltas across the selected enemies and ranks the top 7 positive (buy these) and top 7 negative (avoid) items.
 
-Filters applied so the signal isn't noise: ≥100 matches in the matchup slice, ≥200 in the baseline, |delta| ≥ 0.4pp. Top 12 stored per pair.
+Filters: ≥25 matches in the matchup slice and ≥50 in the baseline, then `score = delta_pp × min(1, n_vs/300) × min(1, n_base/500)`, dropping |score| < 0.05. Top 12 by |score| stored per pair.
 
 ## Per-patch item overrides
 
@@ -162,8 +179,11 @@ Once the asset CDN refreshes, the override entries should be deleted and the cac
 Per hero, we have `/v1/analytics/ability-order-stats` records: each one is an ordered sequence of ability point spends with `wins`, `losses`, `matches`. From these we compute:
 
 - **Winner-weighted AP investment** — for each ability, the average AP spent on it weighted by `wins` only. We surface this AND the population-average value, plus the *winner premium* (`winner_avg − population_avg`). Items with positive winner premium are the abilities winners invest in more than the average player.
-- **Best opener (first 4 points)** — the ordered first-4-points pattern with highest WR over enough sample (≥400 all-MMR / ≥200 high-MMR).
-- **Best full sequence** — the highest-WR complete 16-point ordering with sample ≥ 200 / ≥ 100.
+- **Best opener (first 4 points)** — the first-4-points pattern with the highest Wilson lower bound, with at least twice the slice's ability-order floor in matches (≥400 All MMR / ≥200 Phantom+).
+- **Best order (first N points)** — every match's ladder is cut to its first N points, where N is the longest length that 90% of the slice's matches reach (14 on patch 11-04). Ladders sharing those N points are pooled, and the pooling with the highest Wilson lower bound wins, with sample ≥ 200 / ≥ 100. Its `reference_win_rate` is the WR of all ladders that reached N points.
+
+  Before spec 1.4 this was the highest-WR *complete* ladder. A match only reaches 15 or 16 points if it runs long, which the winners' matches do (Phantom+, patch 11-04: 16-point ladders win 69%, 14-point ones 33%), so the "best" ladder was always the longest one and showed WRs of 67–80%.
+- **Max-order archetypes** — the match-only archetypes on the page. Every ladder that maxes three abilities is grouped by the order they max in; the five most-played groups are kept, and each one's lift is measured against all such ladders, not the hero baseline. Until spec 1.4 they came from the five best-WR ladders, so every archetype inherited their survivorship (median lift +11pp, 96% positive; now about 0, half positive).
 
 ## Page structure
 
@@ -196,6 +216,6 @@ python3 scripts/build_page.py                                # assemble HTML
 
 - Live MMR-stratification within High MMR (Phantom-1 vs Eternus would be a follow-up)
 - Hero-level matchup matrix view (data is there, only per-hero rankings render today)
-- Solver-quality CD progression (CBC's 4-second timeout sometimes leaves provably-optimal slack)
-- Bayesian hierarchical pooling (would help low-pick heroes; not implemented)
+- Solver-quality CD progression (CBC's 4-second timeout, retried at 60 s, can still leave an unproven build)
+- Bayesian hierarchical pooling as the default: it exists (`scripts/hierarchical.py`, opt-in with `DEADLOCK_SCORING=hierarchical`), but its reported held-out gain compared its posterior *mean* with Wilson's lower bound. It now scores by its posterior lower bound, and that comparison hasn't been re-run held-out. See validation_harness.md.
 - Real-time push of patch updates (refresh is a manual `batch_fetch` re-run for now)

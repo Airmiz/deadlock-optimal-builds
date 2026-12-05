@@ -15,17 +15,22 @@ Asset metadata (not subject to the analytics rate limit):
   /v1/assets/items
 """
 import json
+import os
+import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from typing import Callable
 
 from _paths import (
     CACHE, HERO_DATA, PATCH_CACHE, PATCH_ID, PATCH_TITLE,
     PATCH_MAX_TS, TIME_BOUNDS_QS,
     HMMR_BADGE, ASCENDANT_BADGE, ETERNUS_BADGE,
+    WINDOWS_FILE, window_key,
 )
 from inventory import LONG_MATCH_S
 
@@ -135,33 +140,190 @@ def _retry_after_s(err: urllib.error.HTTPError) -> float:
         return 0.0
 
 
+# --- per-file fetch windows (H1) ----------------------------------------
+# The cache is keyed by filename, but a file's contents depend on the match
+# window in its URL. Each directory keeps a `_windows.json` recording the
+# window every file was last fetched for, so a file is reused only for the
+# same window, and a closed patch's files are fetched once more with its final
+# upper bound before they freeze. Files from before this manifest existed have
+# no entry: for the live patch they are trusted (same open window), for a
+# closed patch they are re-fetched once.
+_windows_lock = threading.Lock()
+_windows: dict[Path, dict] = {}
+
+
+def _url_window(url: str) -> str | None:
+    """The match window an analytics URL asks for, or None if it has none."""
+    qs = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    if "min_unix_timestamp" not in qs:
+        return None
+    max_ts = qs.get("max_unix_timestamp", [None])[0]
+    return window_key(int(qs["min_unix_timestamp"][0]), int(max_ts) if max_ts else None)
+
+
+def _manifest(directory: Path) -> dict:
+    """The (cached) window manifest of `directory`. Call with the lock held."""
+    if directory not in _windows:
+        try:
+            with open(directory / WINDOWS_FILE, encoding="utf-8") as f:
+                loaded = json.load(f)
+            _windows[directory] = loaded if isinstance(loaded, dict) else {}
+        except (OSError, ValueError):
+            _windows[directory] = {}
+    return _windows[directory]
+
+
+def _recorded_window(dest: Path) -> str | None:
+    with _windows_lock:
+        return _manifest(dest.parent).get(dest.name)
+
+
+# Inside a manifest: {filename: runs} for files whose closed final window
+# keeps answering empty (see _hold_live_era). Never a file name itself.
+_EMPTY_RUNS_KEY = "_empty_final_runs"
+# After this many empty answers the live-era copy is accepted as final, so
+# one file the API won't answer for can't keep a patch incomplete forever.
+EMPTY_FINAL_RUNS = 3
+
+
+def _write_manifest(directory: Path, manifest: dict) -> None:
+    """Call with the lock held."""
+    _atomic_write(directory / WINDOWS_FILE,
+                  json.dumps(manifest, sort_keys=True, indent=0).encode("utf-8"))
+
+
+def _record_window(dest: Path, window: str) -> None:
+    with _windows_lock:
+        manifest = _manifest(dest.parent)
+        runs = manifest.get(_EMPTY_RUNS_KEY) or {}
+        if manifest.get(dest.name) == window and dest.name not in runs:
+            return
+        manifest[dest.name] = window
+        runs.pop(dest.name, None)
+        if not runs:
+            manifest.pop(_EMPTY_RUNS_KEY, None)
+        _write_manifest(dest.parent, manifest)
+
+
+def _bump_empty_runs(dest: Path) -> int:
+    with _windows_lock:
+        manifest = _manifest(dest.parent)
+        runs = manifest.setdefault(_EMPTY_RUNS_KEY, {})
+        runs[dest.name] = runs.get(dest.name, 0) + 1
+        _write_manifest(dest.parent, manifest)
+        return runs[dest.name]
+
+
+def _holds_empty(dest: Path) -> bool:
+    try:
+        with open(dest, encoding="utf-8") as f:
+            return _is_empty(json.load(f))
+    except (OSError, ValueError):
+        return False  # unreadable: treat as data, never overwrite it with nothing
+
+
+def _hold_live_era(url: str, dest: Path, window: str) -> str:
+    """An empty answer over a closed patch's final window, for a file that has
+    data from the patch's live era.
+
+    The final window contains the live-era one, so it can't really have fewer
+    matches: an empty answer is an API fault or lost retention, not data, and
+    taking it would show "nobody" where there were players (the H2 pattern).
+    So the live-era copy is kept, with no window recorded, and asked for again
+    next run. After EMPTY_FINAL_RUNS such answers it is accepted as final,
+    loudly, so the patch can complete (C2 rebuilds wait for that).
+    """
+    runs = _bump_empty_runs(dest)
+    size = dest.stat().st_size
+    if runs < EMPTY_FINAL_RUNS:
+        print(f"::warning::{dest.name}: empty answer over the closed window {window}, "
+              f"which contains its {size}-byte live-era copy; keeping that and asking "
+              f"again next run ({runs}/{EMPTY_FINAL_RUNS}). {url}")
+        return "stale-keep"
+    print(f"::warning::{dest.name}: still empty over the closed window {window} after "
+          f"{runs} runs; accepting its {size}-byte live-era copy as final. Its numbers "
+          f"stop where the live-era fetch did. {url}")
+    _record_window(dest, window)
+    return "stale-keep"
+
+
+def _atomic_write(dest: Path, data: bytes) -> None:
+    """Write via a temp file + rename, so a cancelled run (whose cache is still
+    saved, `if: always()`) never leaves a half-written file behind."""
+    tmp = dest.with_name(f".{dest.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, dest)
+
+
+def _is_empty(payload) -> bool:
+    return payload in ([], {}, None, "")
+
+
+# --- systemic-failure breaker (M8) -----------------------------------------
+# A Cloudflare ban or an endpoint change fails every request, each only after
+# ~100 s of retries. Past this many consecutive failures, the rest of the run
+# fails fast instead of spending hours on requests that cannot succeed.
+_BREAKER_THRESHOLD = 20
+_breaker = {"consecutive": 0}
+_breaker_lock = threading.Lock()
+
+
+def _breaker_open() -> bool:
+    with _breaker_lock:
+        return _breaker["consecutive"] >= _BREAKER_THRESHOLD
+
+
+def _breaker_note(ok: bool) -> None:
+    with _breaker_lock:
+        if ok:
+            _breaker["consecutive"] = 0
+        else:
+            _breaker["consecutive"] += 1
+            if _breaker["consecutive"] == _BREAKER_THRESHOLD:
+                print(f"  CIRCUIT OPEN: {_BREAKER_THRESHOLD} fetches failed in a row; "
+                      f"failing the rest of this run's fetches without sending them")
+
+
 def fetch(url: str, dest: Path, timeout: int = 25,
-          ttl: int | None = DEFAULT_TTL) -> tuple[Path, str]:
-    """Fetch `url` to `dest`, returning ('cached'|'ok'|'error: ...').
+          ttl: int | None = DEFAULT_TTL,
+          transform: Callable | None = None,
+          expect_json: bool = True) -> tuple[Path, str]:
+    """Fetch `url` to `dest`. Returns (dest, status), status being one of
+    'cached', 'ok', 'stale-keep' or 'error: ...'.
 
     Caching rules:
       - Missing or empty file (<2 bytes): always fetch.
-      - File exists and ttl is None: always cached (immutable).
-      - File exists and is fresher than ttl seconds: cached.
-      - Otherwise: re-fetch. On network error, fall back to the stale cached
-        file rather than truncating it — preserves the "no diff means no
-        commit" property of the refresh workflow.
+      - The URL's match window differs from the one recorded for the file
+        (see _url_window): fetch. For a bounded (closed-patch) window only an
+        exact match counts; for an open one, a file with no record is trusted.
+      - Otherwise ttl None means cached forever, else cached while fresher
+        than ttl seconds.
 
-    Empty `[]` responses (2 bytes) are valid cached results for brand-new
-    patches where the API genuinely has no data yet, so we don't treat
-    them as missing.
+    The body must parse as JSON (an HTML error page with a 200 is an error;
+    pass expect_json=False for images),
+    `transform` may rewrite the parsed payload, and the file is replaced
+    atomically. An empty payload never replaces a non-empty one ('stale-keep',
+    logged): not for the same or a growing window, and not for a closed
+    patch's final window either, which contains the live-era one (see
+    _hold_live_era).
+    On failure the existing file is kept and the status is 'error: ...'.
 
     Live requests go through the global pacer above, and rate-limit
     responses (429/403/503) get up to three retries with escalating
     shared cooldowns before counting as an error.
     """
-    if dest.exists() and dest.stat().st_size >= 2:
-        if ttl is None:
-            return dest, "cached"
-        age = time.time() - dest.stat().st_mtime
-        if age < ttl:
-            return dest, "cached"
-        # Stale — fall through to re-fetch
+    window = _url_window(url)
+    bounded = window is not None and not window.endswith("..")
+    have = dest.exists() and dest.stat().st_size >= 2
+    if have:
+        recorded = _recorded_window(dest) if window else None
+        window_ok = window is None or recorded == window or (not bounded and recorded is None)
+        if window_ok:
+            if ttl is None or time.time() - dest.stat().st_mtime < ttl:
+                return dest, "cached"
+        # Stale, or fetched for another window: fall through to re-fetch.
+    if _breaker_open():
+        return dest, "error: circuit open"
     last_err: Exception | None = None
     retry_at = 0.0
     for cooldown in (0,) + _BACKOFF_S:
@@ -175,11 +337,32 @@ def fetch(url: str, dest: Path, timeout: int = 25,
             req = urllib.request.Request(url, headers=_HEADERS)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 data = r.read()
-            if len(data) < 2 and dest.exists() and dest.stat().st_size >= 2:
-                # API returned empty/error but we have a previous response —
-                # prefer the stale-but-real data over an empty replacement.
-                return dest, "stale-keep"
-            dest.write_bytes(data)
+            if not expect_json:
+                payload = data if len(data) >= 2 else None
+            else:
+                payload = json.loads(data) if data.strip() else None
+            if transform is not None and payload is not None:
+                payload = transform(payload)
+                data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            _breaker_note(True)
+            if _is_empty(payload) and have:
+                if not (bounded and _recorded_window(dest) != window):
+                    print(f"  stale-keep: {url} answered empty; keeping the "
+                          f"{dest.stat().st_size}-byte {dest.name}")
+                    return dest, "stale-keep"
+                # Over a closed patch's final window. [] and a zero-byte body
+                # (N1) are treated alike.
+                if not _holds_empty(dest):
+                    return dest, _hold_live_era(url, dest, window)
+                # Empty then and empty now: nothing to lose, so the file
+                # stands for the final window as it is.
+                _record_window(dest, window)
+                return dest, "ok"
+            if payload is None:
+                raise ValueError("empty response body")
+            _atomic_write(dest, data)
+            if window is not None:
+                _record_window(dest, window)
             return dest, "ok"
         except urllib.error.HTTPError as e:
             last_err = e
@@ -187,8 +370,9 @@ def fetch(url: str, dest: Path, timeout: int = 25,
             if e.code not in _RETRIABLE_HTTP:
                 break
         except Exception as e:
-            # Network hiccup — one paced retry via the loop is fine.
+            # Network hiccup or a non-JSON body — retried via the loop.
             last_err = e
+    _breaker_note(False)
     # Failure: keep the stale file (if any) rather than blowing it away.
     # Caller sees "error" so it can log + continue.
     return dest, f"error: {last_err}"
@@ -203,8 +387,13 @@ def _fetch_asset(name: str) -> None:
     the pipeline died a line later on a misleading FileNotFoundError.
     """
     dest = PATCH_CACHE / f"{name}.json"
+    # A closed patch keeps the snapshot it had while it was live (M4): the
+    # asset API only serves the current patch's items, so a refresh would put
+    # today's names, costs and tiers on an old patch's tab. A closed patch
+    # with no snapshot at all still gets one, the best there is.
+    ttl = TTL_ASSETS if is_active_patch() else None
     # Large payloads (items.json is ~6 MB), so a longer timeout than analytics.
-    _, status = fetch(f"{ASSETS_BASE}/{name}", dest, timeout=90, ttl=TTL_ASSETS)
+    _, status = fetch(f"{ASSETS_BASE}/{name}", dest, timeout=90, ttl=ttl)
     if status.startswith("error"):
         if not dest.exists():
             raise SystemExit(f"Could not fetch {ASSETS_BASE}/{name} ({status}) "
@@ -233,8 +422,7 @@ def _prefer_shop_icons() -> None:
     # Only rewrite after a fresh download: the file's mtime is what ages it
     # against TTL_ASSETS, so writing every run would stop it ever refreshing.
     if changed:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(items, f, ensure_ascii=False)
+        _atomic_write(path, json.dumps(items, ensure_ascii=False).encode("utf-8"))
 
 
 def is_playable(hero: dict) -> bool:
@@ -267,6 +455,16 @@ def bootstrap_assets() -> None:
     _fetch_asset("heroes")
     _fetch_asset("items")
     _prefer_shop_icons()
+    write_root_mirrors()
+
+
+def write_root_mirrors() -> None:
+    """Derive this patch's roster and stamp its snapshots into cache/ root.
+
+    The refresh runs the live patch first and any backfill after it, so it
+    calls this again for the live patch at the end (`--mirror-only`): the
+    page build and the per-hero steps read the root copies.
+    """
     # Mirror to cache/ root for legacy callers (build_page_data still
     # reads items_assets at module level; will migrate in a follow-up).
     # ALWAYS overwrite: the root mirror used to be written only when
@@ -276,8 +474,8 @@ def bootstrap_assets() -> None:
     # per-hero item metadata). Each patch's bootstrap now stamps its own
     # snapshot into the root, so within one patch's pipeline pass the
     # root always reflects that patch.
-    (CACHE / "heroes.json").write_bytes((PATCH_CACHE / "heroes.json").read_bytes())
-    (CACHE / "items.json").write_bytes((PATCH_CACHE / "items.json").read_bytes())
+    _atomic_write(CACHE / "heroes.json", (PATCH_CACHE / "heroes.json").read_bytes())
+    _atomic_write(CACHE / "items.json", (PATCH_CACHE / "items.json").read_bytes())
 
     with open(PATCH_CACHE / "heroes.json", encoding="utf-8") as f:
         heroes = json.load(f)
@@ -285,12 +483,11 @@ def bootstrap_assets() -> None:
     payload = [{"id": h["id"], "name": h["name"], "class_name": h["class_name"]}
                for h in playable]
     dest = PATCH_CACHE / "playable_heroes.json"
-    with open(dest, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
+    text = json.dumps(payload, indent=2).encode("utf-8")
+    _atomic_write(dest, text)
     # Mirror to legacy global path for backwards compat — always
     # overwritten for the same staleness reason as the asset mirrors above.
-    with open(CACHE / "playable_heroes.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
+    _atomic_write(CACHE / "playable_heroes.json", text)
     print(f"  playable heroes: {len(playable)} -> {dest.relative_to(PATCH_CACHE.parent.parent)}")
 
 
@@ -341,33 +538,39 @@ def hero_urls(hid: int) -> list[tuple[str, Path]]:
 
 
 def main() -> None:
-    # Old patches are frozen — once their analytics aggregates are on
-    # disk they don't change. Set ttl=None for non-active patches so
-    # every existing file is treated as a permanent cache hit. The
-    # active patch still uses the 2h analytics TTL so cron runs pick
-    # up fresh aggregates.
+    if "--mirror-only" in sys.argv[1:]:
+        # Re-stamp the cache/ root mirrors on this patch without touching the
+        # analytics; fetches the asset snapshots only if they are missing.
+        print(f"Re-stamping cache/ root mirrors on {PATCH_ID} ({PATCH_TITLE})")
+        if all((PATCH_CACHE / f"{n}.json").exists() for n in ("heroes", "items")):
+            write_root_mirrors()
+        else:
+            bootstrap_assets()
+        return
+
+    # A closed patch's files are final once fetched for its bounded window
+    # (fetch() re-fetches any that were fetched for another one), so they
+    # never expire. The active patch uses the 2h analytics TTL so cron runs
+    # pick up fresh aggregates.
     active = is_active_patch()
     ttl = None if not active else DEFAULT_TTL
     print(f"[1/3] Bootstrapping asset metadata for {PATCH_ID} ({PATCH_TITLE}) "
-          f"[{'ACTIVE — using 2h TTL' if active else 'CLOSED — using cache forever'}] …")
+          f"[{'ACTIVE — using 2h TTL' if active else 'CLOSED — final window, then cached forever'}] …")
     bootstrap_assets()
 
-    fetch(f"https://api.deadlock-api.com/v1/analytics/hero-stats?{TIME_BOUNDS_QS}",
-          PATCH_CACHE / "hero_stats_all.json", ttl=ttl)
-    fetch(f"https://api.deadlock-api.com/v1/analytics/hero-stats?{TIME_BOUNDS_QS}&min_average_badge={HMMR_BADGE}",
-          PATCH_CACHE / "hero_stats_hmmr.json", ttl=ttl)
-    fetch(f"https://api.deadlock-api.com/v1/analytics/hero-stats?{TIME_BOUNDS_QS}&min_average_badge={ASCENDANT_BADGE}",
-          PATCH_CACHE / "hero_stats_asc.json", ttl=ttl)
-    fetch(f"https://api.deadlock-api.com/v1/analytics/hero-stats?{TIME_BOUNDS_QS}&min_average_badge={ETERNUS_BADGE}",
-          PATCH_CACHE / "hero_stats_eter.json", ttl=ttl)
+    all_jobs: list[tuple[str, Path]] = [
+        (f"https://api.deadlock-api.com/v1/analytics/hero-stats?{TIME_BOUNDS_QS}{badge}",
+         PATCH_CACHE / f"hero_stats_{label}.json")
+        for label, badge in (("all", ""), ("hmmr", f"&min_average_badge={HMMR_BADGE}"),
+                             ("asc", f"&min_average_badge={ASCENDANT_BADGE}"),
+                             ("eter", f"&min_average_badge={ETERNUS_BADGE}"))]
 
     print("[2/3] Building per-hero job list …")
     with open(CACHE / "playable_heroes.json", encoding="utf-8") as _f:
         heroes = json.load(_f)
-    all_jobs: list[tuple[str, Path]] = []
     for h in heroes:
         all_jobs.extend(hero_urls(h["id"]))
-    print(f"  {len(all_jobs)} endpoints across {len(heroes)} heroes")
+    print(f"  {len(all_jobs)} endpoints across {len(heroes)} heroes (incl. 4 hero-stats)")
 
     print("[3/3] Fetching …")
     t0 = time.time()
@@ -388,6 +591,17 @@ def main() -> None:
                 elapsed = time.time() - t0
                 print(f"  {i}/{len(all_jobs)}  cached={cached} fetched={ok} stale-kept={stale} err={err}  {elapsed:.1f}s")
     print(f"\nDone in {time.time()-t0:.1f}s. cached={cached}, fetched={ok}, stale-kept={stale}, errors={err}")
+
+    # Scattered errors are tolerable (the earlier file is kept), but when most
+    # requests fail the "fresh" data is days old: fail the run rather than
+    # rebuild the page over it and stamp it "updated just now" (M8).
+    attempted = len(all_jobs) - cached
+    missing = [d.name for _, d in all_jobs[:4] if not d.exists()]
+    if missing or (attempted and err > attempted / 2):
+        print(f"FATAL: {err}/{attempted} fetches failed"
+              + (f"; no hero-stats file at all for {', '.join(missing)}" if missing else "")
+              + " — systemic API failure")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

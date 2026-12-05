@@ -25,22 +25,12 @@ on:
       - 'all_heroes_tier_list.csv'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
-  # Run after refresh.yml / resolve-archetypes.yml commit + push their
-  # rebuilt site files. Why this is needed: pushes made by the default
-  # GITHUB_TOKEN are intentionally blocked from triggering other
-  # workflows (anti-recursion safeguard). Without this `workflow_run`,
-  # nightly data refreshes commit fresh HTML/icons to main but Pages
-  # never republishes — the live site silently lags behind main.
-  # `workflow_run` is a separate event type that IS allowed to fire
-  # from a GITHUB_TOKEN-driven workflow completion, so it bridges
-  # the gap. We gate the job on conclusion=='success' below so a
-  # failed refresh doesn't trigger a stale deploy.
-  workflow_run:
-    workflows:
-      - "Refresh + deploy"
-      - "Resolve match-only archetypes"
-    types: [completed]
-    branches: [main]
+  # No workflow_run trigger (L1). refresh.yml deploys inline in its own
+  # `deploy` job, and resolve-archetypes.yml only commits resolution JSONs,
+  # which change nothing on the site until the next refresh rebuilds the
+  # page. Following both just redeployed the same files after every
+  # refresh and 8 times a day after resolve runs, and could cancel
+  # refresh's own deploy mid-flight.
 
 permissions:
   contents: read
@@ -48,22 +38,16 @@ permissions:
   id-token: write
 
 # Don't fight refresh.yml's deploy — share the same concurrency group so
-# Pages publishes serially. Cancel earlier deploys when a newer push lands
-# (the latest commit wins).
+# Pages publishes serially. Never cancel a deploy in progress: with
+# cancel-in-progress this workflow could kill refresh.yml's deploy job,
+# which shares the group. A newer run still waits and then publishes main.
 concurrency:
   group: pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # When triggered by workflow_run, skip deploy if the upstream
-    # refresh/resolve workflow failed — we don't want to publish a
-    # partial or broken site. The other event types (push,
-    # workflow_dispatch) have no upstream so this is a vacuous pass.
-    if: >-
-      ${{ github.event_name != 'workflow_run'
-          || github.event.workflow_run.conclusion == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -71,10 +55,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # When workflow_run triggers us, the default checkout is the
-          # tip of the workflow definition file — NOT the commit that
-          # refresh.yml just pushed. Explicitly checkout main to pick
-          # up the fresh site files.
+          # Always publish main's tip, even for a run that queued behind
+          # another deploy while main moved on.
           ref: main
 
       - name: Stage Pages content

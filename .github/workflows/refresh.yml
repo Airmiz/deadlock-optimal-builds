@@ -34,10 +34,10 @@ on:
         type: boolean
         default: false
 
+# Least privilege (L2): the data job only needs to push. The Pages and
+# OIDC permissions are granted to the deploy job alone, below.
 permissions:
   contents: write       # push regenerated files
-  pages: write          # publish to GitHub Pages from the deploy job
-  id-token: write       # OIDC for actions/deploy-pages
 
 # Workflow-level concurrency only blocks parallel REFRESH runs.
 # Don't put pages-deploy here or it'd block refresh from even starting
@@ -62,8 +62,13 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        # PuLP 4 no longer bundles a solver, which sends every ILP build to its fallback
-        run: pip install "pulp<4"
+        # Pinned exactly (L2): CBC's status semantics differ between PuLP
+        # releases (a time-limited solve with an incumbent reads as Optimal in
+        # 2.x), and the ILP code checks them; PuLP 4 also stopped bundling CBC.
+        # Keep in step with resolve-archetypes.yml.
+        run: |
+          pip install "pulp==2.9.0"
+          python3 -c "import pulp; print('PuLP', pulp.__version__)"
 
       # The pipeline is idempotent — every fetch script skips files already
       # on disk. Persisting cache/ between scheduled runs takes the nightly
@@ -99,12 +104,16 @@ jobs:
       # ones. Useful when Valve adds new items (e.g. Grit, Indomitable)
       # that fall inside the 7-day TTL window and would otherwise be
       # invisible until the next weekly refresh.
+      # Only the ACTIVE patch's snapshot (M4): the asset API serves the
+      # current patch only, so re-pulling a closed patch's snapshot would
+      # put today's item names, costs and tiers on its tab.
       - name: Bust asset metadata cache (refresh_assets only)
         if: ${{ github.event.inputs.refresh_assets == 'true' }}
         run: |
-          echo "Deleting cached asset metadata so batch_fetch re-pulls them"
+          ACTIVE="$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import ACTIVE_PATCH_ID; print(ACTIVE_PATCH_ID)")"
+          echo "Deleting cached asset metadata for $ACTIVE so batch_fetch re-pulls it"
           rm -f cache/items.json cache/heroes.json cache/playable_heroes.json
-          rm -f cache/patch_*/items.json cache/patch_*/heroes.json cache/patch_*/playable_heroes.json
+          rm -f "cache/$ACTIVE/items.json" "cache/$ACTIVE/heroes.json" "cache/$ACTIVE/playable_heroes.json"
           # Also clear local icon cache so download_images.py re-pulls every
           # PNG/WEBP from the CDN, picking up any silently-rotated icons.
           rm -rf assets/items assets/heroes assets/abilities
@@ -126,19 +135,22 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: python3 -u scripts/detect_patches.py
 
-      # Only the CURRENT patch is refreshed. Older patches are closed
-      # (max_ts set), so their aggregates are immutable — re-fetching them
-      # on every run just burned API calls and CI minutes to rewrite
-      # identical files. Their hero JSONs stay in the repo as data and
-      # still feed the cross-patch imbue fallback at page-build time.
-      # A specific patch can still be forced via the workflow_dispatch
-      # input (e.g. to backfill one after a schema change). The only other
-      # patch fetched is the one the page ships as its reference, and only
-      # when its data is incomplete (see patches_to_refresh). That pass can
-      # hit the API's hourly limit and wait it out, so a backfill run can
-      # take over an hour.
-      # Any script exiting non-zero fails this step — by design (see
-      # run_all_heroes.py): a red workflow beats a silently frozen site.
+      # Only the CURRENT patch is refreshed, plus any patch the page ships
+      # whose data is incomplete (see patches_to_refresh): one that closed
+      # before its matchups were all fetched, or whose files were fetched
+      # while it was live and must be fetched once more over its final,
+      # bounded window. A specific patch can still be forced via the
+      # workflow_dispatch input (e.g. to backfill one after a schema change);
+      # _paths refuses ids that aren't in patches.json.
+      #
+      # The live patch runs FIRST and is the only fatal pass: a backfill that
+      # fails (the API's hourly cap, a hero that only errors on a short closed
+      # patch) is reported as a warning and retried next run, instead of
+      # blocking the live refresh on every run. The backfill re-stamps the
+      # cache/ root mirrors on its own patch, so they are put back on the
+      # live patch at the end, before the page build reads them.
+      # Scripts exit non-zero on systemic failure (see run_all_heroes.py and
+      # batch_fetch.py): a red workflow beats a silently frozen site.
       - name: Refresh the current patch
         env:
           # Force unbuffered stdout so progress lines stream to the Actions
@@ -148,19 +160,48 @@ jobs:
           PYTHONUNBUFFERED: '1'
           PATCH_FILTER: ${{ github.event.inputs.patch_id }}
         run: |
-          PATCHES="${PATCH_FILTER:-$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import patches_to_refresh; print(' '.join(patches_to_refresh()))")}"
+          set -o pipefail
+          if [ -n "$PATCH_FILTER" ]; then
+            PATCHES="$PATCH_FILTER"
+          else
+            PATCHES="$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import patches_to_refresh; print(' '.join(patches_to_refresh()))")"
+          fi
           echo "Refreshing: $PATCHES"
-          for p in $PATCHES; do
-            echo "::group::$p"
-            export PATCH_ID=$p
-            python3 -u scripts/batch_fetch.py
-            python3 -u scripts/batch_fetch_builds.py
-            python3 -u scripts/batch_fetch_counters.py
-            python3 -u scripts/run_all_heroes.py
+          # One patch's full pass. A subshell with explicit && chaining:
+          # errexit is ignored inside a function called from `if !`, so the
+          # chain is what stops a pass at its first failing script.
+          # $2 = "backfill": the hero JSONs are rebuilt only once every
+          # cached analytics file is on the patch's final window (C2). Until
+          # then (the counters' per-run cap; a fetch cut short by the hourly
+          # API cap fails the pass before this) the committed JSONs stand:
+          # older, but each built from one window. The fetch resumes next run
+          # from its window manifest.
+          refresh_patch() (
+            export PATCH_ID="$1"
+            python3 -u scripts/batch_fetch.py &&
+            python3 -u scripts/batch_fetch_builds.py &&
+            python3 -u scripts/batch_fetch_counters.py || exit
+            if [ "${2:-}" = backfill ] && ! python3 -c 'import sys; sys.path.insert(0, "scripts"); from _paths import cache_on_final_window; sys.exit(0 if cache_on_final_window(sys.argv[1]) else 1)' "$1"; then
+              echo "::warning::Keeping the committed hero JSONs for $1: its cache is not all on the final window yet, so a rebuild would mix windows. The backfill resumes next run."
+              exit 0
+            fi
+            python3 -u scripts/run_all_heroes.py &&
             # The same data under the old 16-item rules, for the page's flip.
             BUILD_SYSTEM=classic python3 -u scripts/run_all_heroes.py
+          )
+          first=1
+          for p in $PATCHES; do
+            echo "::group::$p"
+            if [ -n "$first" ] || [ -n "$PATCH_FILTER" ]; then
+              refresh_patch "$p"   # live patch (or a manual pick): fatal
+            elif ! refresh_patch "$p" backfill; then
+              echo "::warning::Backfill of $p failed; the live patch is refreshed and the backfill resumes next run"
+            fi
+            first=
             echo "::endgroup::"
           done
+          # Put the cache/ root mirrors back on the live patch.
+          python3 -u scripts/batch_fetch.py --mirror-only
 
       # Methodology review §3.6 — match-only archetype resolution lives in
       # its own dedicated workflow (.github/workflows/resolve-archetypes.yml)
@@ -300,6 +341,10 @@ jobs:
     concurrency:
       group: pages-deploy
       cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write          # publish to GitHub Pages
+      id-token: write       # OIDC for actions/deploy-pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
