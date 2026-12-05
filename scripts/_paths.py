@@ -198,8 +198,12 @@ def page_patches(ordered_newest_first: list[str]) -> tuple[str | None, str | Non
 
 
 def patches_to_refresh() -> list[str]:
-    """Patches the scheduled refresh should process, the live one last so the
-    cache/ root mirrors end up on it.
+    """Patches the scheduled refresh should process, the live one FIRST.
+
+    The live patch goes first so a failing backfill (the hourly API cap, a
+    hero that errors only on a short closed patch) can never block it; the
+    workflow treats backfill failures as warnings and then re-stamps the
+    cache/ root mirrors on the live patch (`batch_fetch.py --mirror-only`).
 
     Normally that's just the live patch. The page also ships older patches
     (see page_patches), which already have their data from their time as the
@@ -219,12 +223,27 @@ def patches_to_refresh() -> list[str]:
             wanted.append(previous)
     for pid in dict.fromkeys(wanted):  # newest first, deduped
         if pid != ACTIVE_PATCH_ID and not _page_inputs_complete(pid):
-            out.insert(0, pid)
+            out.append(pid)
     return out
 
 
+# Match data from about 2026-01-27 to 2026-04-05 has duplicate open item rows
+# for ~8% of players (13-15 "held" items). Every aggregate here is computed
+# server-side, so it can't be deduped locally: refuse windows that reach into it.
+DUPLICATE_ROW_WINDOW_END = 1775433600  # 2026-04-06 00:00 UTC
+
 PATCH_ID = os.environ.get("PATCH_ID") or ACTIVE_PATCH_ID
+if PATCH_ID not in PATCH_REGISTRY and not os.environ.get("ALLOW_UNKNOWN_PATCH"):
+    # An unknown id has no window: every fetch would cover all matches since
+    # launch, and the run would commit a stray heroes/<id>/ folder.
+    raise SystemExit(f"PATCH_ID={PATCH_ID!r} is not in patches.json (newest: "
+                     f"{', '.join(PATCH_IDS_BY_AGE[-3:])}). "
+                     f"Set ALLOW_UNKNOWN_PATCH=1 to run it anyway.")
 _meta = PATCH_REGISTRY.get(PATCH_ID, {})
+if _meta.get("min_ts", 0) < DUPLICATE_ROW_WINDOW_END and not os.environ.get("ALLOW_DUPLICATE_ROW_WINDOW"):
+    raise SystemExit(f"{PATCH_ID} starts before 2026-04-06, inside the duplicate-row "
+                     f"artefact window, which nothing here can dedupe. Set "
+                     f"ALLOW_DUPLICATE_ROW_WINDOW=1 to run it anyway.")
 PATCH_TITLE = _meta.get("title", PATCH_ID)
 PATCH_MIN_TS = _meta.get("min_ts", 0)
 PATCH_MAX_TS = _meta.get("max_ts")  # None → open-ended (the live patch)

@@ -126,19 +126,22 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: python3 -u scripts/detect_patches.py
 
-      # Only the CURRENT patch is refreshed. Older patches are closed
-      # (max_ts set), so their aggregates are immutable — re-fetching them
-      # on every run just burned API calls and CI minutes to rewrite
-      # identical files. Their hero JSONs stay in the repo as data and
-      # still feed the cross-patch imbue fallback at page-build time.
-      # A specific patch can still be forced via the workflow_dispatch
-      # input (e.g. to backfill one after a schema change). The only other
-      # patch fetched is the one the page ships as its reference, and only
-      # when its data is incomplete (see patches_to_refresh). That pass can
-      # hit the API's hourly limit and wait it out, so a backfill run can
-      # take over an hour.
-      # Any script exiting non-zero fails this step — by design (see
-      # run_all_heroes.py): a red workflow beats a silently frozen site.
+      # Only the CURRENT patch is refreshed, plus any patch the page ships
+      # whose data is incomplete (see patches_to_refresh): one that closed
+      # before its matchups were all fetched, or whose files were fetched
+      # while it was live and must be fetched once more over its final,
+      # bounded window. A specific patch can still be forced via the
+      # workflow_dispatch input (e.g. to backfill one after a schema change);
+      # _paths refuses ids that aren't in patches.json.
+      #
+      # The live patch runs FIRST and is the only fatal pass: a backfill that
+      # fails (the API's hourly cap, a hero that only errors on a short closed
+      # patch) is reported as a warning and retried next run, instead of
+      # blocking the live refresh on every run. The backfill re-stamps the
+      # cache/ root mirrors on its own patch, so they are put back on the
+      # live patch at the end, before the page build reads them.
+      # Scripts exit non-zero on systemic failure (see run_all_heroes.py and
+      # batch_fetch.py): a red workflow beats a silently frozen site.
       - name: Refresh the current patch
         env:
           # Force unbuffered stdout so progress lines stream to the Actions
@@ -148,19 +151,38 @@ jobs:
           PYTHONUNBUFFERED: '1'
           PATCH_FILTER: ${{ github.event.inputs.patch_id }}
         run: |
-          PATCHES="${PATCH_FILTER:-$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import patches_to_refresh; print(' '.join(patches_to_refresh()))")}"
+          set -o pipefail
+          if [ -n "$PATCH_FILTER" ]; then
+            PATCHES="$PATCH_FILTER"
+          else
+            PATCHES="$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import patches_to_refresh; print(' '.join(patches_to_refresh()))")"
+          fi
           echo "Refreshing: $PATCHES"
-          for p in $PATCHES; do
-            echo "::group::$p"
-            export PATCH_ID=$p
-            python3 -u scripts/batch_fetch.py
-            python3 -u scripts/batch_fetch_builds.py
-            python3 -u scripts/batch_fetch_counters.py
-            python3 -u scripts/run_all_heroes.py
+          # One patch's full pass. A subshell with explicit && chaining:
+          # errexit is ignored inside a function called from `if !`, so the
+          # chain is what stops a pass at its first failing script.
+          refresh_patch() (
+            export PATCH_ID="$1"
+            python3 -u scripts/batch_fetch.py &&
+            python3 -u scripts/batch_fetch_builds.py &&
+            python3 -u scripts/batch_fetch_counters.py &&
+            python3 -u scripts/run_all_heroes.py &&
             # The same data under the old 16-item rules, for the page's flip.
             BUILD_SYSTEM=classic python3 -u scripts/run_all_heroes.py
+          )
+          first=1
+          for p in $PATCHES; do
+            echo "::group::$p"
+            if [ -n "$first" ] || [ -n "$PATCH_FILTER" ]; then
+              refresh_patch "$p"   # live patch (or a manual pick): fatal
+            elif ! refresh_patch "$p"; then
+              echo "::warning::Backfill of $p failed; the live patch is refreshed and the backfill resumes next run"
+            fi
+            first=
             echo "::endgroup::"
           done
+          # Put the cache/ root mirrors back on the live patch.
+          python3 -u scripts/batch_fetch.py --mirror-only
 
       # Methodology review §3.6 — match-only archetype resolution lives in
       # its own dedicated workflow (.github/workflows/resolve-archetypes.yml)
