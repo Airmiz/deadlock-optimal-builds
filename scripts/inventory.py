@@ -41,7 +41,7 @@ CLASSIC_BOUNDS = {"weapon": [4, 8], "vitality": [4, 8], "spirit": [4, 8]}
 
 # Bump when the way match-only archetypes pick items changes, so committed
 # resolutions get recomputed. See match_archetype_resolver.py.
-RESOLUTION_SCHEMA = 2
+RESOLUTION_SCHEMA = 3  # 3: siblings no longer share a chain; tighter bands
 
 
 def default_bands() -> dict:
@@ -74,10 +74,38 @@ def bands_from_item_stats(rows: list, items_by_id: dict) -> dict:
         "source": "hero",
         "inventories": inventories,
         "mean": {c: round(m, 2) for c, m in mean.items()},
-        "bounds": {c: [max(0, math.floor(m - BAND_HALF_WIDTH)),
-                       min(INVENTORY_SLOTS, math.ceil(m + BAND_HALF_WIDTH))]
+        # The whole counts within BAND_HALF_WIDTH of the mean: a mean of 4.1
+        # allows 3-5. (Rounding outward used to allow 2-6.) The floors sum to
+        # at most 10.5 and the ceilings to at least 13.5, so 12 always fits.
+        "bounds": {c: [max(0, math.ceil(m - BAND_HALF_WIDTH)),
+                       min(INVENTORY_SLOTS, math.floor(m + BAND_HALF_WIDTH))]
                    for c, m in mean.items()},
     }
+
+
+def soul_budget_from_item_stats(rows: list, items_by_id: dict,
+                                slots: int = INVENTORY_SLOTS) -> int | None:
+    """What a full inventory of this hero's held items costs, in souls.
+
+    `slots` times the mean cost of the upgrades players on this hero still hold
+    when the match ends (`matches - sold`, as in bands_from_item_stats). A
+    recommended build costing more than this asks for an inventory the hero's
+    players don't reach. None under the classic rules, and when there are too
+    few held items to say.
+    """
+    if CLASSIC:
+        return None
+    cost = held = 0
+    for r in rows or []:
+        it = items_by_id.get(r.get("item_id"))
+        if not it or it.get("type") != "upgrade" or it.get("item_slot_type") not in CATEGORIES:
+            continue
+        k = max(0, r.get("matches", 0) - (r.get("sold") or 0))
+        cost += k * (it.get("cost") or 0)
+        held += k
+    if held < MIN_INVENTORIES_FOR_BAND * slots:
+        return None
+    return int(round(slots * cost / held, -2))
 
 
 def fit_bounds(bands: dict | None, available: dict,
@@ -108,29 +136,56 @@ def fit_bounds(bands: dict | None, available: dict,
 
 
 def select_picks(ranked: list[dict], bands: dict | None = None,
-                 slots: int = INVENTORY_SLOTS) -> list[dict]:
+                 slots: int = INVENTORY_SLOTS, budget: int | None = None) -> list[dict]:
     """Take a build from best-first candidates, staying inside the bands.
 
     Each category's floor is filled with its best items first, then the rest of
     the build goes to the best remaining items whose category has room. Returns
     the picks in the order they were ranked.
+
+    With a `budget` (souls), an item is skipped when taking it would leave too
+    little to fill the remaining slots with the cheapest candidates. A budget
+    below the cheapest possible build is raised to it.
     """
     if CLASSIC:
         return classic_picks(ranked)
     ranked = [c for c in ranked if c.get("category") in CATEGORIES]
     floors, ceilings, target = fit_bounds(bands, Counter(c["category"] for c in ranked), slots)
+    costs = sorted(c.get("cost") or 0 for c in ranked)
+    if budget is not None:
+        budget = max(budget, sum(costs[:target]))
     chosen: set[int] = set()
     counts: Counter = Counter()
+    spent = 0
+
+    def affordable(c: dict) -> bool:
+        if budget is None:
+            return True
+        left = target - len(chosen) - 1
+        return spent + (c.get("cost") or 0) + sum(costs[:left]) <= budget
+
     for i, c in enumerate(ranked):
-        if counts[c["category"]] < floors[c["category"]]:
+        if counts[c["category"]] < floors[c["category"]] and affordable(c):
             chosen.add(i)
             counts[c["category"]] += 1
+            spent += c.get("cost") or 0
     for i, c in enumerate(ranked):
         if len(chosen) >= target:
             break
-        if i not in chosen and counts[c["category"]] < ceilings[c["category"]]:
+        if (i not in chosen and counts[c["category"]] < ceilings[c["category"]]
+                and affordable(c)):
             chosen.add(i)
             counts[c["category"]] += 1
+            spent += c.get("cost") or 0
+    if len(chosen) < target and budget is not None:
+        # The cheapest items sat in full categories: finish without the budget
+        # rather than ship a short build.
+        for i, c in enumerate(ranked):
+            if len(chosen) >= target:
+                break
+            if i not in chosen and counts[c["category"]] < ceilings[c["category"]]:
+                chosen.add(i)
+                counts[c["category"]] += 1
     return [c for i, c in enumerate(ranked) if i in chosen]
 
 
@@ -153,8 +208,31 @@ def label_slots(picks: list[dict]) -> list[dict]:
     return classic_picks(picks) if CLASSIC else picks
 
 
-def one_per_lineage(ranked: list[dict], lineage_canon: dict) -> list[dict]:
-    """Keep the first item of each upgrade chain, since a chain shares one slot."""
+def chain_conflict(a: int, b: int, ancestors_of: dict) -> bool:
+    """True when one item is built from the other, so they share a slot.
+
+    Siblings built from the same component (Burst Fire and Swift Striker, both
+    from Rapid Rounds) don't conflict: a player can hold both.
+    """
+    return a in ancestors_of.get(b, ()) or b in ancestors_of.get(a, ())
+
+
+def one_per_lineage(ranked: list[dict], lineage_canon: dict,
+                    ancestors_of: dict | None = None) -> list[dict]:
+    """Keep the first item of each upgrade chain, since a chain shares one slot.
+
+    With `ancestors_of`, an item is dropped only when a better-ranked item is
+    its ancestor or descendant. Without it, every item of a connected family
+    shares one key, which also drops siblings (Grit's family alone holds seven
+    items). The classic build system keeps that old rule, so that flipping back
+    shows what the site used to.
+    """
+    if ancestors_of is not None and not CLASSIC:
+        kept: list[dict] = []
+        for c in ranked:
+            if not any(chain_conflict(c["item_id"], k["item_id"], ancestors_of) for k in kept):
+                kept.append(c)
+        return kept
     seen: set[int] = set()
     out = []
     for c in ranked:

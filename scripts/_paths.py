@@ -190,7 +190,7 @@ TIME_BOUNDS_QS = f"min_unix_timestamp={PATCH_MIN_TS}" + (
 HMMR_BADGE = 91       # Phantom 1+
 ASCENDANT_BADGE = 101  # Ascendant 1+
 ETERNUS_BADGE = 111    # Eternus 1+
-SPEC_VERSION = "1.3.0"  # bumped — 12-item builds inside per-hero category bands; picks lose `slot`, heroes gain `category_bands`
+SPEC_VERSION = "1.4.0"  # bumped — time-adjusted item scores + soul budget, sibling items, ability orders on a common prefix, max_order_archetypes, matchup-net counters
 
 CACHE = ROOT / "cache"
 ASSETS = ROOT / "assets"

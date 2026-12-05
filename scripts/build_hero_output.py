@@ -27,7 +27,8 @@ from _paths import (
     HMMR_BADGE, ASCENDANT_BADGE, ETERNUS_BADGE, SPEC_VERSION, CLASSIC,
 )
 from inventory import (
-    INVENTORY_SLOTS, CATEGORIES, bands_from_item_stats, fit_bounds, label_slots, select_picks,
+    INVENTORY_SLOTS, CATEGORIES, bands_from_item_stats, chain_conflict, fit_bounds,
+    label_slots, one_per_lineage, select_picks, soul_budget_from_item_stats,
 )
 
 import json
@@ -155,7 +156,8 @@ def phase_for(buy_time_s: float) -> str:
 # ============================================================
 def build_candidates(item_stats: list, items_by_id: dict, baseline_wr: float,
                      min_matches: int, lineage_canon: dict | None = None,
-                     score_fn=None) -> dict:
+                     score_fn=None, ancestors_of: dict | None = None,
+                     reference_wr=None) -> dict:
     """Score each upgrade item meeting the sample floor.
 
     If lineage_canon is provided, dedupe the candidates so each upgrade-chain
@@ -163,6 +165,16 @@ def build_candidates(item_stats: list, items_by_id: dict, baseline_wr: float,
     downstream optimizers from picking, e.g., both Extra Spirit (T1) and
     Boundless Spirit (T4) in separate slots — they share an inventory slot
     when actually played because the higher tier consumes the lower.
+
+    Pass `ancestors_of` as well to drop only items that are built from one
+    another: siblings such as Burst Fire and Swift Striker (both built from
+    Rapid Rounds) can then both stay (review H1). The classic build system
+    keeps the old family-wide rule.
+
+    `reference_wr(avg_buy_time_s)` gives the win rate expected for an item
+    bought at that time (bias_correction.buy_time_trend). When provided, each
+    candidate also carries `adj_delta_pp`, its WR minus that reference, which
+    the 2D tags use instead of the raw `wr_delta_pp` (review M4).
 
     If `score_fn` is provided, it is called as `score_fn(wins, matches, item_id)`
     to compute the candidate's score, replacing the default `Wilson_LB(wins,
@@ -194,6 +206,8 @@ def build_candidates(item_stats: list, items_by_id: dict, baseline_wr: float,
             "wilson_lb": round(lb, 4),
             "score": round(sc, 4),
             "wr_delta_pp": round((wr - baseline_wr) * 100, 2),
+            **({"adj_delta_pp": round((wr - reference_wr(s["avg_buy_time_s"])) * 100, 2)}
+               if reference_wr is not None else {}),
             "avg_buy_time_s": round(s["avg_buy_time_s"], 1),
             "phase": phase_for(s["avg_buy_time_s"]),
             "avg_sell_time_s": round(sell_s, 1) if sell_s else None,
@@ -204,6 +218,10 @@ def build_candidates(item_stats: list, items_by_id: dict, baseline_wr: float,
 
     if not lineage_canon:
         return raw
+
+    if ancestors_of is not None and not CLASSIC:
+        ranked = sorted(raw.values(), key=lambda c: (-c["score"], -c["tier"]))
+        return {c["item_id"]: c for c in one_per_lineage(ranked, lineage_canon, ancestors_of)}
 
     # Per-lineage: keep the strongest tier (best score; break ties by higher tier)
     best_per_lineage: dict[int, dict] = {}
@@ -221,9 +239,28 @@ def build_candidates(item_stats: list, items_by_id: dict, baseline_wr: float,
     return {c["item_id"]: c for c in best_per_lineage.values()}
 
 
-def method_wilson(candidates: dict, category_bands: dict | None = None) -> list:
+def production_scoring(item_stats: list, items_by_id: dict, baseline_wr: float):
+    """(score_fn, reference_wr, soul_budget) for one hero and slice.
+
+    Outside the classic build system, items are scored against items bought
+    at the same point of the game, and a build may cost no more than a full
+    inventory of what the hero's players hold at the end of the slice's
+    matches (review H2; see docs/methodology.md). The classic system keeps
+    the old rule: (None, None, None), i.e. Wilson LB minus the hero baseline
+    and no budget.
+    """
+    if CLASSIC:
+        return None, None, None
+    from bias_correction import buy_time_trend, make_buy_time_trend_score_fn
+    return (make_buy_time_trend_score_fn(item_stats, items_by_id, baseline_wr),
+            buy_time_trend(item_stats, items_by_id, baseline_wr),
+            soul_budget_from_item_stats(item_stats, items_by_id))
+
+
+def method_wilson(candidates: dict, category_bands: dict | None = None,
+                  budget: int | None = None) -> list:
     ranked = sorted(candidates.values(), key=lambda x: -x["score"])
-    return [dict(c) for c in select_picks(ranked, category_bands)]
+    return [dict(c) for c in select_picks(ranked, category_bands, budget=budget)]
 
 
 # Default cumulative soul budget by end of each phase, in souls. These are
@@ -239,12 +276,33 @@ DEFAULT_SOUL_BUDGETS = {
 }
 
 
+def pair_interaction(pair_wr: float, pair_matches: int, a: dict, b: dict,
+                     baseline_wr: float, z: float = 1.96) -> float:
+    """What owning both items adds beyond each one alone, shrunk to zero
+    unless it clears z standard errors (review H6).
+
+    The interaction is `WR(a and b) − WR(a) − WR(b) + baseline`: zero when
+    the pair wins exactly as often as the two items' separate lifts add up
+    to. Comparing the pair with the mean of its two items instead (the old
+    rule) credited every pair with the extra wealth of owning two items,
+    which grew with the pair's cost. The shrink (|d| − z·se, floored at 0)
+    is the pair analogue of ranking items by their Wilson lower bound. On
+    patch 11-04 no Phantom+ pair clears it, and the all-MMR pairs that do
+    are mostly expensive pairs that win less together than apart.
+    """
+    d = pair_wr - a["win_rate"] - b["win_rate"] + baseline_wr
+    se = math.sqrt(0.25 / pair_matches + 0.25 / a["matches"] + 0.25 / b["matches"])
+    return math.copysign(max(0.0, abs(d) - z * se), d)
+
+
 def method_synergy_ilp(candidates: dict, pair_stats: list, pair_min_matches: int,
                        soul_budgets: dict | None = None,
                        matchup_score_augment: dict[int, float] | None = None,
                        matchup_weight: float = 0.5,
                        synergy_top_k: int = 400,
-                       category_bands: dict | None = None) -> list:
+                       category_bands: dict | None = None,
+                       baseline_wr: float | None = None,
+                       time_limit_s: int = 4) -> list:
     """Synergy-aware ILP with optional per-phase cumulative cost constraints.
 
     Picks INVENTORY_SLOTS items, with each category inside `category_bands`.
@@ -275,9 +333,15 @@ def method_synergy_ilp(candidates: dict, pair_stats: list, pair_min_matches: int
     a tractability heuristic; modern CBC handles 2000+ comfortably. Pass
     a larger number to let the long tail influence the build.
 
-    Default behavior (all kwargs None / default) is unchanged from the
-    pre-§3 ILP, so production output is stable until callers opt in.
+    `baseline_wr` is the slice's hero win rate, used by pair_interaction.
+    It is required outside the classic build system.
+
+    If CBC stops at `time_limit_s` with a build it hasn't proved optimal, the
+    solve is retried once with 15x the time; a build still unproven after that
+    is kept (it beats the greedy fallback) with a printed warning (review L8).
     """
+    if not CLASSIC and baseline_wr is None:
+        raise ValueError("method_synergy_ilp needs baseline_wr")
     import pulp
 
     pair_wr = {}
@@ -292,10 +356,13 @@ def method_synergy_ilp(candidates: dict, pair_stats: list, pair_min_matches: int
     for (a, b), (pwr, pm) in pair_wr.items():
         if a not in candidates or b not in candidates:
             continue
-        ind_avg = (candidates[a]["win_rate"] + candidates[b]["win_rate"]) / 2
-        weight = min(1.0, pm / max(1, pair_min_matches * 4))
-        bonus = (pwr - ind_avg) * weight
-        synergy_full[(a, b)] = bonus
+        if CLASSIC:
+            ind_avg = (candidates[a]["win_rate"] + candidates[b]["win_rate"]) / 2
+            weight = min(1.0, pm / max(1, pair_min_matches * 4))
+            synergy_full[(a, b)] = (pwr - ind_avg) * weight
+            continue
+        synergy_full[(a, b)] = pair_interaction(
+            pwr, pm, candidates[a], candidates[b], baseline_wr)
     # Keep only the strongest synergies. Default top-400 was a 2024-era
     # tractability heuristic; §5.3 says modern CBC handles 2000+ fine.
     sorted_pairs = sorted(synergy_full.items(), key=lambda kv: -abs(kv[1]))[:synergy_top_k]
@@ -351,11 +418,20 @@ def method_synergy_ilp(candidates: dict, pair_stats: list, pair_min_matches: int
         if "late" in soul_budgets:
             prob += pulp.lpSum(candidates[i]["cost"] * x[i] for i in cum_late) <= soul_budgets["late"]
 
-    prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=4))
+    prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=time_limit_s))
     # The classic system keeps whatever the solver reached, even a short build,
     # so that flipping back gives exactly what the site used to show.
-    if not CLASSIC and pulp.LpStatus[prob.status] != "Optimal":
-        raise ValueError(f"no ILP solution ({pulp.LpStatus[prob.status]})")
+    if not CLASSIC:
+        # PuLP reports status "Optimal" for a build CBC found but stopped
+        # proving when the time ran out; only sol_status tells the two apart.
+        proven = getattr(pulp, "LpSolutionOptimal", 1)
+        if pulp.LpStatus[prob.status] == "Optimal" and getattr(prob, "sol_status", proven) != proven:
+            prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=time_limit_s * 15))
+            if getattr(prob, "sol_status", proven) != proven:
+                print(f"  ILP stopped at {time_limit_s * 15}s without proving the build optimal; "
+                      f"keeping the best one found")
+        if pulp.LpStatus[prob.status] != "Optimal":
+            raise ValueError(f"no ILP solution ({pulp.LpStatus[prob.status]})")
 
     chosen = [i for i in item_ids if (pulp.value(x[i]) or 0) > 0.5]
     if not chosen or (not CLASSIC and len(chosen) != target):
@@ -363,10 +439,35 @@ def method_synergy_ilp(candidates: dict, pair_stats: list, pair_min_matches: int
     return label_slots([dict(candidates[i]) for i in sorted(chosen, key=lambda i: -candidates[i]["score"])])
 
 
+def credit_to_candidate(iid: int, candidates: dict, ancestors_of: dict | None) -> int | None:
+    """The candidate a community build's item counts toward: the item itself,
+    or else the candidate in its upgrade chain that build_candidates kept in
+    its place (a build listing Extra Spirit supports a Boundless Spirit pick).
+    None when the chain has no candidate."""
+    if iid in candidates:
+        return iid
+    if not ancestors_of or CLASSIC:
+        return None
+    for cid in candidates:
+        if chain_conflict(iid, cid, ancestors_of):
+            return cid
+    return None
+
+
 def method_build_replication(candidates: dict, build_stats_raw: list,
                              baseline_wr: float, build_files_dir: Path,
                              build_match_floor: int,
-                             category_bands: dict | None = None) -> tuple[list, list]:
+                             category_bands: dict | None = None,
+                             ancestors_of: dict | None = None,
+                             budget: int | None = None) -> tuple[list, list]:
+    """Rank items by how many matches the community builds that list them played.
+
+    Builds are weighted by matches alone (review M5). Weighting them by win
+    rate as well selected on the outcome a second time, on top of the item
+    scores, and so stopped this method from being an independent check on
+    them. Outside the classic system each listed item credits the candidate
+    of its upgrade chain. `baseline_wr` is kept for the classic system.
+    """
     stats_by_id = {b["hero_build_id"]: b for b in build_stats_raw}
     item_weight: Counter = Counter()
     builds_seen = []
@@ -375,20 +476,27 @@ def method_build_replication(candidates: dict, build_stats_raw: list,
         f = build_files_dir / f"build_{bid}.json"
         if not f.exists():
             continue
-        with open(f, encoding="utf-8") as fh:
-            d = json.load(fh)
+        try:
+            with open(f, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (OSError, ValueError):
+            continue
         if not (isinstance(d, list) and d):
             continue
-        b = d[0]["hero_build"]
+        b = d[0].get("hero_build")
+        if not b or "details" not in b:
+            continue
         st = stats_by_id[bid]
         wr = st["wins"] / st["matches"]
-        weight = st["matches"] * max(0, wr - baseline_wr + 0.02)
+        weight = (st["matches"] * max(0, wr - baseline_wr + 0.02) if CLASSIC
+                  else st["matches"])
         seen_in_build = set()
-        for cat in b["details"]["mod_categories"]:
+        for cat in b["details"].get("mod_categories", []):
             for mod in cat.get("mods", []):
                 aid = mod.get("ability_id")
                 if aid:
-                    seen_in_build.add(aid)
+                    cid = credit_to_candidate(aid, candidates, ancestors_of)
+                    seen_in_build.add(aid if cid is None else cid)
         for iid in seen_in_build:
             item_weight[iid] += weight
         builds_seen.append({
@@ -403,7 +511,7 @@ def method_build_replication(candidates: dict, build_stats_raw: list,
         if iid in candidates:
             ranked.append({**candidates[iid], "build_freq_weight": round(w, 1)})
     ranked.sort(key=lambda x: -x["build_freq_weight"])
-    return select_picks(ranked, category_bands), builds_seen
+    return select_picks(ranked, category_bands, budget=budget), builds_seen
 
 
 # ============================================================
@@ -437,18 +545,50 @@ def analyze_ability_orders(records: list, ability_id_to_name: dict, sample_floor
         })
     priority.sort(key=lambda x: -x["avg_ap_winners"])
 
-    # Top full orders (need a meaningful sample)
-    meaningful = sorted([r for r in records if r["matches"] >= sample_floor], key=lambda r: -r["wr"])
+    # Top full orders (review H4). A record is a whole match's ladder, and a
+    # match only gets to 15 or 16 points if it runs long, which the winning
+    # side's games do: on patch 11-04 (Phantom+) 16-point ladders win 69%,
+    # 14-point ones 33%. Ranking whole ladders by WR therefore crowned the
+    # longest ones. Instead compare every ladder on the same first
+    # `prefix_len` points, the most that ORDER_PREFIX_COVERAGE of the slice's
+    # matches reach, pooling the matches that share that opening, and rank the
+    # openings by Wilson lower bound so a thin one can't win on noise (L4).
+    prefix_len = order_prefix_len(records)
+    by_prefix: dict[tuple, dict] = {}
+    pool_w = pool_m = 0
+    for r in records:
+        if len(r["abilities"]) < prefix_len:
+            continue
+        pool_w += r["wins"]
+        pool_m += r["matches"]
+        agg = by_prefix.setdefault(tuple(r["abilities"][:prefix_len]),
+                                   {"wins": 0, "losses": 0, "matches": 0, "players": 0})
+        for f in ("wins", "losses", "matches"):
+            agg[f] += r[f]
+        agg["players"] += r.get("players") or 0
+    meaningful = sorted(
+        ((k, v) for k, v in by_prefix.items() if v["matches"] >= sample_floor),
+        key=lambda kv: -wilson_lb(kv[1]["wins"], kv[1]["matches"]),
+    )
     top_orders = []
-    for r in meaningful[:5]:
+    for seq, v in meaningful[:5]:
         top_orders.append({
-            "sequence_ids": r["abilities"],
-            "sequence_names": [ability_id_to_name.get(a, "?") for a in r["abilities"]],
-            "wins": r["wins"],
-            "losses": r["losses"],
-            "matches": r["matches"],
-            "players": r["players"],
-            "win_rate": round(r["wr"], 4),
+            "sequence_ids": list(seq),
+            "sequence_names": [ability_id_to_name.get(a, "?") for a in seq],
+            "wins": v["wins"],
+            "losses": v["losses"],
+            "matches": v["matches"],
+            # Summed over the ladders sharing this opening, so a player
+            # with several of them counts more than once.
+            "players": v["players"],
+            "win_rate": round(v["wins"] / v["matches"], 4),
+            "wilson_lb": round(wilson_lb(v["wins"], v["matches"]), 4),
+            "prefix_len": prefix_len,
+            # WR of every ladder that reached prefix_len points: those
+            # matches already ran longer than the shortest 10%, so this,
+            # not the hero baseline, is what an opening should be read
+            # against.
+            "reference_win_rate": round(pool_w / pool_m, 4),
         })
 
     # First-4-points patterns
@@ -460,11 +600,12 @@ def analyze_ability_orders(records: list, ability_id_to_name: dict, sample_floor
             first4_wr[k][1] += r["matches"]
     first4_rows = sorted(
         [(k, w, m) for k, (w, m) in first4_wr.items() if m >= sample_floor * 2],
-        key=lambda x: -x[1] / x[2],
+        key=lambda x: -wilson_lb(x[1], x[2]),
     )
     first4 = [{
         "sequence_names": [ability_id_to_name.get(a, "?") for a in k],
         "wins": w, "matches": m, "win_rate": round(w / m, 4),
+        "wilson_lb": round(wilson_lb(w, m), 4),
     } for k, w, m in first4_rows[:5]]
 
     return {
@@ -473,7 +614,96 @@ def analyze_ability_orders(records: list, ability_id_to_name: dict, sample_floor
         "ability_priority": priority,
         "best_full_orders": top_orders,
         "best_openers_first4": first4,
+        "max_order_archetypes": max_order_archetypes(records, ability_id_to_name, sample_floor),
     }
+
+
+# Share of a slice's matches whose ladder must reach the compared length.
+ORDER_PREFIX_COVERAGE = 0.9
+# How many max-order archetypes analyze_ability_orders reports per slice.
+MAX_ORDER_ARCHETYPES = 5
+
+
+def order_prefix_len(records: list) -> int:
+    """The longest ladder length that ORDER_PREFIX_COVERAGE of matches reach."""
+    by_len: Counter = Counter()
+    for r in records:
+        by_len[len(r["abilities"])] += r["matches"]
+    total = sum(by_len.values())
+    if not total:
+        return 0
+    reached = 0
+    for n in sorted(by_len, reverse=True):
+        reached += by_len[n]
+        if reached >= ORDER_PREFIX_COVERAGE * total:
+            return n
+    return min(by_len)
+
+
+def max_order_fingerprint(seq: list, k: int = 3) -> tuple:
+    """The first k abilities in the order they reach their 4th point (max
+    rank). Same rule as match_archetype_resolver._max_order_fingerprint."""
+    counts: Counter = Counter()
+    maxed = []
+    for aid in seq or []:
+        counts[aid] += 1
+        if counts[aid] == 4:
+            maxed.append(aid)
+    return tuple(maxed[:k])
+
+
+def max_order_archetypes(records: list, ability_id_to_name: dict,
+                         sample_floor: int) -> list:
+    """The most-played max orders, for the page's match-only archetypes (review X2).
+
+    They used to be read off `best_full_orders`, the five highest-WR ladders,
+    so every archetype inherited the winners' long games: a median +11pp lift
+    against +0.3pp for the community-build archetypes. Here every ladder that
+    maxes three abilities counts, archetypes are picked by matches, and the
+    lift is measured against all such ladders, which are the matches that
+    lasted long enough to define a max order, rather than against the hero's
+    baseline. `representative_*` is the most-played full ladder of the
+    archetype, not its best-WR one.
+    """
+    groups: dict[tuple, dict] = {}
+    pool_w = pool_m = 0
+    for r in records:
+        fp = max_order_fingerprint(r["abilities"])
+        if len(fp) < 3:
+            continue
+        pool_w += r["wins"]
+        pool_m += r["matches"]
+        g = groups.setdefault(fp, {"wins": 0, "matches": 0, "players": 0, "n_sequences": 0, "rep": None})
+        g["wins"] += r["wins"]
+        g["matches"] += r["matches"]
+        g["players"] += r.get("players") or 0
+        g["n_sequences"] += 1
+        if g["rep"] is None or r["matches"] > g["rep"]["matches"]:
+            g["rep"] = r
+    if not pool_m:
+        return []
+    pool_wr = pool_w / pool_m
+    out = []
+    for fp, g in sorted(groups.items(), key=lambda kv: -kv[1]["matches"]):
+        if g["matches"] < sample_floor or len(out) >= MAX_ORDER_ARCHETYPES:
+            continue
+        wr = g["wins"] / g["matches"]
+        rep = g["rep"]
+        out.append({
+            "fingerprint_ability_ids": list(fp),
+            "fingerprint_ability_names": [ability_id_to_name.get(a, "?") for a in fp],
+            "n_sequences": g["n_sequences"],
+            "wins": g["wins"],
+            "matches": g["matches"],
+            "players": g["players"],
+            "win_rate": round(wr, 4),
+            "reference_win_rate": round(pool_wr, 4),
+            "win_rate_lift_pp": round((wr - pool_wr) * 100, 2),
+            "representative_sequence_ids": list(rep["abilities"]),
+            "representative_matches": rep["matches"],
+            "representative_win_rate": round(rep["wins"] / rep["matches"], 4) if rep["matches"] else None,
+        })
+    return out
 
 
 # ============================================================
@@ -608,10 +838,10 @@ def classify_2d_tag(pick_rate: float, wr_delta_pp: float) -> str:
 
     Replaces the previous one-axis (pick_rate only) CORE/FLEX/SIT/STAT
     with a five-class system that combines pick frequency with adjusted
-    lift. Lift here is the raw `wr_delta_pp` already on each candidate
-    (item WR minus hero baseline). Once §2.3 propensity correction is
-    real, swap in the propensity-corrected lift; until then the raw
-    lift is the best signal we have.
+    lift. Since spec 1.4 the lift is `adj_delta_pp` (item WR minus the WR
+    expected for an item bought at the same time; see
+    bias_correction.buy_time_trend). Raw `wr_delta_pp` (item WR minus hero
+    baseline) is the fallback, and under it the tags tracked item tier.
 
     The 'trap_popular' tag is the highest-value addition: it's the only
     way the page can ever tell a user "stop buying this even though
@@ -651,7 +881,10 @@ def decorate_picks(picks: list, metadata: dict) -> list:
         meta = metadata.get(p["item_id"])
         pick_rate = meta["pick_rate"] if meta else 0.0
         legacy_tag = (meta["tag"] if meta else "stat")
-        lift = p.get("wr_delta_pp", 0.0)
+        # Time-adjusted lift where build_candidates computed it (review M4):
+        # raw lift put 609 T4 items in core_proven against 21 T1s, and made
+        # trap_popular almost all T1-T2.
+        lift = p.get("adj_delta_pp", p.get("wr_delta_pp", 0.0))
         p["tag"] = classify_2d_tag(pick_rate, lift)
         p["pick_rate_tag"] = legacy_tag  # legacy 1D banding
         p["pick_rate"] = pick_rate
@@ -919,6 +1152,7 @@ def build_hero_output(
             ability[slice_label] = {
                 "total_records": 0, "total_matches": 0,
                 "ability_priority": [], "best_full_orders": [], "best_openers_first4": [],
+                "max_order_archetypes": [],
             }
             continue
 
@@ -933,16 +1167,25 @@ def build_hero_output(
         # output is unchanged.
         score_fn = (score_fn_provider(hero_id, slice_label, baseline_wr)
                     if score_fn_provider is not None else None)
+        # Outside the classic system, items are compared with items bought at
+        # the same point of the game (review H2; bias_correction module doc),
+        # and a build may cost no more than a full inventory of what this
+        # hero's players actually hold at the end of the slice's matches.
+        default_fn, reference_wr, budget = production_scoring(item_stats, items_by_id, baseline_wr)
+        score_fn = score_fn or default_fn
         candidates = build_candidates(item_stats, items_by_id, baseline_wr,
                                       min_match_floor, lineage_canon=lineage_canon,
-                                      score_fn=score_fn)
+                                      score_fn=score_fn, ancestors_of=ancestors_of,
+                                      reference_wr=reference_wr)
 
-        m1 = method_wilson(candidates, category_bands)
+        m1 = method_wilson(candidates, category_bands, budget=budget)
         # Synergy ILP can fail on tiny candidate pools (no feasible solution
         # under category constraints) — fall back to the Wilson greedy picks.
         try:
             m2 = (method_synergy_ilp(candidates, pair_stats, pair_floor,
-                                     category_bands=category_bands)
+                                     soul_budgets={"late": budget} if budget else None,
+                                     category_bands=category_bands,
+                                     baseline_wr=baseline_wr)
                   if candidates else [])
         except Exception as e:
             # Printed because the fallback looks like a normal build. PuLP 4 dropping
@@ -950,8 +1193,8 @@ def build_hero_output(
             print(f"  [{hero_name} {slice_label}] ILP failed, using Wilson: {e!r}")
             m2 = list(m1)
         m3, builds_seen = method_build_replication(
-            candidates, build_stats_raw, baseline_wr, CACHE, build_floor,
-            category_bands=category_bands,
+            candidates, build_stats_raw, baseline_wr, BUILD_FILES, build_floor,
+            category_bands=category_bands, ancestors_of=ancestors_of, budget=budget,
         )
 
         # Per-slice item metadata (pick rate + best annotation across community builds)
@@ -976,7 +1219,8 @@ def build_hero_output(
             joint_archetypes = archetypes_for_slice(
                 candidates, build_stats_raw, baseline_wr,
                 BUILD_FILES, build_floor, ability_id_to_name,
-                category_bands=category_bands,
+                category_bands=category_bands, ancestors_of=ancestors_of,
+                budget=budget,
             )
             # Decorate per-archetype items with the same metadata + lineage
             # the other methods get.
@@ -991,6 +1235,7 @@ def build_hero_output(
         item_methods[slice_label] = {
             "candidate_count": len(candidates),
             "min_matches_filter": min_match_floor,
+            "soul_budget": budget,
             "wilson_greedy": {"picks": m1},
             "synergy_ilp": {"picks": m2},
             "build_replication": {"picks": m3, "source_builds": builds_seen},

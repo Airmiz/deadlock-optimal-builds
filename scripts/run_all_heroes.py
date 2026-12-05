@@ -28,7 +28,6 @@ from _paths import (
 )
 
 from build_hero_output import build_hero_output  # noqa: E402
-from inventory import select_picks  # noqa: E402
 
 
 FORCE = os.environ.get("FORCE") == "1"
@@ -52,59 +51,6 @@ with open(CACHE / "heroes.json", encoding="utf-8") as _f:
 def slug(name: str) -> str:
     s = re.sub(r"[^a-zA-Z0-9]+", "_", name).strip("_").lower()
     return s
-
-
-# Patch the build_hero_output module so method_build_replication can find build files
-# in BUILD_FILES dir (it currently looks for CACHE/build_{id}.json).
-import build_hero_output as bho
-
-
-def _patched_build_replication(candidates, build_stats_raw, baseline_wr, build_files_dir, build_match_floor,
-                               category_bands=None):
-    # Re-implement here so we use BUILD_FILES, not the passed dir.
-    from collections import Counter, defaultdict
-    stats_by_id = {b["hero_build_id"]: b for b in build_stats_raw}
-    item_weight = Counter()
-    builds_seen = []
-    qualifying_ids = [b["hero_build_id"] for b in build_stats_raw if b["matches"] >= build_match_floor]
-    for bid in qualifying_ids:
-        f = BUILD_FILES / f"build_{bid}.json"
-        if not f.exists():
-            f = CACHE / f"build_{bid}.json"
-        if not f.exists():
-            continue
-        try:
-            with open(f, encoding="utf-8") as fh:
-                d = json.load(fh)
-        except Exception:
-            continue
-        if not (isinstance(d, list) and d):
-            continue
-        b = d[0].get("hero_build")
-        if not b or "details" not in b:
-            continue
-        st = stats_by_id[bid]
-        wr = st["wins"] / st["matches"]
-        weight = st["matches"] * max(0, wr - baseline_wr + 0.02)
-        seen_in_build = set()
-        for cat in b["details"].get("mod_categories", []):
-            for mod in cat.get("mods", []):
-                aid = mod.get("ability_id")
-                if aid:
-                    seen_in_build.add(aid)
-        for iid in seen_in_build:
-            item_weight[iid] += weight
-        builds_seen.append({"build_id": bid, "name": b.get("name", "?"),
-                            "win_rate": round(wr, 4), "matches": st["matches"]})
-    ranked = []
-    for iid, w in item_weight.items():
-        if iid in candidates:
-            ranked.append({**candidates[iid], "build_freq_weight": round(w, 1)})
-    ranked.sort(key=lambda x: -x["build_freq_weight"])
-    return select_picks(ranked, category_bands), builds_seen
-
-
-bho.method_build_replication = _patched_build_replication
 
 
 # ------------------------------------------------------------------

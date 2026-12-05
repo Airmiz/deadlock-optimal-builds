@@ -23,14 +23,16 @@ Each cached build_<id>.json carries
 `currency_type=1` is the upgrade-points spent to level a specific
 ability past its base unlock.
 
-The cluster key is the ordered sequence of which abilities receive
-their *first* upgrade-point spend (currency_type=1). For most heroes
-this stabilizes the cluster at 2–4 archetypes — e.g. Shiv splits into
-"Bloodletting-first" vs "Slice-first" vs the rest.
+The cluster key is the order in which abilities reach their tier-3
+upgrade (the 5-point "max" spend), first K of them; see `_cluster_key`.
+For most heroes this stabilizes the cluster at 2–4 archetypes — e.g.
+Shiv splits into "Bloodletting-first" vs "Slice-first" vs the rest.
 
 Aggregation within a cluster mirrors `method_build_replication`: weight
-each build by `matches × max(0, wr − baseline + 0.02)`, count item
-appearances across builds, then take the top-K per category. The
+each build by its matches (outside the classic build system, where it
+was `matches × max(0, wr − baseline + 0.02)`; review M5), credit each item
+to the candidate of its upgrade chain, count appearances across builds,
+then fill the build inside the hero's category bands. The
 returned dict includes the cluster's modal full ladder (longest common
 prefix of the per-build ladders) so the page can render an archetype's
 ability order directly from the cluster.
@@ -42,6 +44,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable
 
+from _paths import CLASSIC
 from inventory import select_picks
 
 
@@ -220,20 +223,29 @@ def aggregate_cluster_items(
     candidates: dict,
     baseline_wr: float,
     category_bands: dict | None = None,
+    ancestors_of: dict | None = None,
+    budget: int | None = None,
 ) -> list[dict]:
-    """Roll up items across builds in one cluster, weighted by lift × matches.
+    """Roll up items across builds in one cluster, weighted by matches.
 
-    Mirrors method_build_replication's weighting:
-      weight(build) = matches × max(0, wr − baseline + 0.02)
+    Mirrors method_build_replication's weighting: matches, or under the
+    classic build system matches × max(0, wr − baseline + 0.02).
 
     Returns picks sorted by weighted count, with the same dict schema as
     the existing build_replication output (compatible with downstream
     decoration and page rendering).
     """
+    from build_hero_output import credit_to_candidate  # lazy: it imports us
+
     item_weight: Counter = Counter()
     for b in cluster["builds"]:
-        weight = b["matches"] * max(0, b["win_rate"] - baseline_wr + 0.02)
+        weight = (b["matches"] * max(0, b["win_rate"] - baseline_wr + 0.02) if CLASSIC
+                  else b["matches"])
+        credited = set()
         for iid in b["items"]:
+            cid = credit_to_candidate(iid, candidates, ancestors_of)
+            credited.add(iid if cid is None else cid)
+        for iid in credited:
             item_weight[iid] += weight
 
     ranked: list[dict] = []
@@ -241,7 +253,7 @@ def aggregate_cluster_items(
         if iid in candidates:
             ranked.append({**candidates[iid], "joint_freq_weight": round(w, 1)})
     ranked.sort(key=lambda x: -x["joint_freq_weight"])
-    return select_picks(ranked, category_bands)
+    return select_picks(ranked, category_bands, budget=budget)
 
 
 def archetypes_for_slice(
@@ -252,6 +264,8 @@ def archetypes_for_slice(
     build_match_floor: int,
     ability_id_to_name: dict,
     category_bands: dict | None = None,
+    ancestors_of: dict | None = None,
+    budget: int | None = None,
 ) -> list[dict]:
     """Top-level entry: return a list of joint archetypes for one MMR slice.
 
@@ -296,7 +310,8 @@ def archetypes_for_slice(
             "modal_full_ladder_names": [
                 ability_id_to_name.get(aid, "?") for aid in modal_ladder
             ],
-            "items": aggregate_cluster_items(cluster, candidates, baseline_wr, category_bands),
+            "items": aggregate_cluster_items(cluster, candidates, baseline_wr, category_bands,
+                                             ancestors_of=ancestors_of, budget=budget),
             "source_builds": [
                 {"build_id": b["build_id"], "name": b["name"],
                  "win_rate": b["win_rate"], "matches": b["matches"]}
