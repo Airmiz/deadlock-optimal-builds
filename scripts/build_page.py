@@ -2035,6 +2035,7 @@ HTML = """<!doctype html>
     const orderLine = (label, o) => {
       if (!o || !(o.sequence_names || []).length) return;
       const pl = (o.players ? ` · ${o.players.toLocaleString()} players` : '')
+               + (o.reference_win_rate != null ? ` · ${(o.win_rate - o.reference_win_rate) >= 0 ? '+' : ''}${((o.win_rate - o.reference_win_rate)*100).toFixed(1)}pp vs all ladders that reached ${o.prefix_len || o.sequence_names.length} points` : '')
                + (o.wilson_lb != null ? ` · LB ${(o.wilson_lb*100).toFixed(2)}%` : '');
       lines.push(`${label}: ${o.sequence_names.join(' → ')} (${(o.win_rate*100).toFixed(2)}% over ${o.matches.toLocaleString()} matches${pl})`);
     };
@@ -2789,7 +2790,7 @@ HTML = """<!doctype html>
       const n = order.prefix_len;
       return {
         heading: `Most-Shared Opening — First ${n} Ability Points`,
-        note: `Every ladder in this slice that starts with these ${n} points, pooled together, then ranked by the lower bound of its win rate, so a small sample can't top the list. ${n} points is as far as 90% of matches get. After that, players split too many ways to rank.`,
+        note: `Every ladder in this slice that starts with these ${n} points, pooled together, then ranked by the lower bound of its win rate, so a small sample can't top the list. ${n} points is as far as 90% of matches get. After that, players split too many ways to rank. Its win rate is shown against all ladders that reached ${n} points, the like-for-like reference, rather than the hero baseline.`,
         exportLabel: `Most-shared opening (first ${n} points)`,
         inflated: false,
       };
@@ -2806,7 +2807,15 @@ HTML = """<!doctype html>
     const seq = order.sequence_names || [];
     // Survivorship-inflated full ladders (pre-1.4 data) get a neutral badge.
     const inflated = (kind === 'full' || kind === 'full-alt') && !order.prefix_len;
-    const badgeCls = inflated ? 'plain' : wrClass(order.win_rate);
+    // An opening is judged against every ladder that reached the same
+    // length (reference_win_rate), not the hero's baseline.
+    const ref = order.reference_win_rate;
+    const vsRef = ref != null ? (order.win_rate - ref) * 100 : null;
+    const badgeCls = inflated ? 'plain'
+      : vsRef != null ? (vsRef > 1 ? 'good' : vsRef < -1 ? 'bad' : 'neutral')
+      : wrClass(order.win_rate);
+    const refText = vsRef != null
+      ? ` · <span title="Win rate of every ladder that reached ${order.prefix_len || seq.length} points: ${fmtPct(ref)}">${vsRef >= 0 ? '+' : ''}${vsRef.toFixed(1)}pp vs all ${order.prefix_len || seq.length}-point ladders</span>` : '';
     const lb = order.wilson_lb != null
       ? ` · <span title="95% Wilson lower bound on the win rate: what it's ranked by">LB ${fmtPct(order.wilson_lb)}</span>` : '';
     return `
@@ -2817,7 +2826,7 @@ HTML = """<!doctype html>
         <div class="order-stats">
           <span class="wr-badge ${badgeCls}"${inflated ? ' title="Counts only games that reached every point, so it runs high"' : ''}>${fmtPct(order.win_rate)}</span>
           over <strong>${order.matches.toLocaleString()}</strong> matches
-          ${order.players ? `· ${order.players.toLocaleString()} players` : ''}${lb}
+          ${order.players ? `· ${order.players.toLocaleString()} players` : ''}${refText}${lb}
         </div>
       </div>
     `;
