@@ -19,7 +19,6 @@ Output: cache/<patch_id>/counters/<hero_id>_vs_<enemy_id>.json
 """
 import json
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -28,7 +27,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _paths import (
     CACHE, PATCH_CACHE, PATCH_ID, PATCH_TITLE, TIME_BOUNDS_QS, HMMR_BADGE,
 )
-from batch_fetch import _HEADERS, fetch, is_active_patch, DEFAULT_TTL  # reuse the same fetch helper
+from batch_fetch import (  # reuse the same fetch helper
+    fetch, is_active_patch, DEFAULT_TTL, _url_window, _recorded_window,
+)
 
 
 COUNTERS_DIR = PATCH_CACHE / "counters"
@@ -36,21 +37,33 @@ COUNTERS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Analytics are capped at 2,500 requests/hour, and matchups grow with the
 # square of the roster: at 44 heroes one refresh would be 704 per-hero requests
-# plus 1,892 of these, over the cap on its own. So each run of a live patch only
-# re-pulls this many, oldest first, and the matrix turns over every couple of
-# runs. Closed patches are exempt: they're only ever fetched once, and fetch()
-# waits out the limit if they hit it.
+# plus 1,892 of these, over the cap on its own. So each run only re-pulls this
+# many, oldest first, and the matrix turns over every couple of runs. A closed
+# patch is capped too: its one-off pass over its final window (see fetch())
+# would otherwise land on top of the live patch's requests in the same hour.
+# The window manifest makes that pass resumable, so it finishes a run later.
 MAX_FETCHES_PER_RUN = 1200
 
 
-def _due_jobs(jobs: list[tuple[str, Path]], ttl: int) -> list[tuple[str, Path]]:
-    """The jobs this run should fetch: missing files first, then the stalest."""
+def _due_jobs(jobs: list[tuple[str, Path]], ttl: int | None) -> list[tuple[str, Path]]:
+    """The jobs this run should fetch: missing files first, then files fetched
+    for another match window, then (live patch only) the stalest."""
     now = time.time()
     due = []
     for url, dest in jobs:
-        mtime = dest.stat().st_mtime if dest.exists() and dest.stat().st_size >= 2 else 0
-        if now - mtime >= ttl:
-            due.append((mtime, url, dest))
+        have = dest.exists() and dest.stat().st_size >= 2
+        recorded = _recorded_window(dest) if have else None
+        window = _url_window(url)
+        bounded = window is not None and not window.endswith("..")
+        if not have:
+            rank = 0.0
+        elif recorded != window and (bounded or recorded is not None):
+            rank = 1.0  # wrong window: refetch before merely old files
+        elif ttl is not None and now - dest.stat().st_mtime >= ttl:
+            rank = dest.stat().st_mtime  # epoch seconds: always > 1
+        else:
+            continue
+        due.append((rank, url, dest))
     due.sort(key=lambda j: j[0])
     return [(url, dest) for _, url, dest in due[:MAX_FETCHES_PER_RUN]]
 
@@ -72,7 +85,7 @@ def main() -> None:
     active = is_active_patch()
     ttl = None if not active else DEFAULT_TTL
     print(f"[1/2] Patch {PATCH_ID} ({PATCH_TITLE}) "
-          f"[{'ACTIVE — 2h TTL' if active else 'CLOSED — cache forever'}]")
+          f"[{'ACTIVE — 2h TTL' if active else 'CLOSED — final window, then cached forever'}]")
     print(f"      {len(heroes)} heroes × {len(heroes)} enemies = {len(heroes)**2} matchups")
 
     jobs = []
@@ -84,27 +97,29 @@ def main() -> None:
             jobs.append((hero_vs_enemy_url(h["id"], e["id"]), dest))
 
     print(f"      {len(jobs)} jobs (excluding self-mirror)")
-    if active:
-        total = len(jobs)
-        jobs = _due_jobs(jobs, ttl)
-        print(f"      {len(jobs)} due this run (at most {MAX_FETCHES_PER_RUN}); "
-              f"{total - len(jobs)} still fresh or left for the next run")
+    total = len(jobs)
+    jobs = _due_jobs(jobs, ttl)
+    print(f"      {len(jobs)} due this run (at most {MAX_FETCHES_PER_RUN}); "
+          f"{total - len(jobs)} still current or left for the next run")
 
     print(f"[2/2] Fetching with 6 workers (paced under the 200/min IP cap) …")
     t0 = time.time()
-    cached = ok = err = 0
+    cached = ok = stale = err = 0
     with ThreadPoolExecutor(max_workers=6) as pool:
         futs = {pool.submit(fetch, u, d, 25, ttl): (u, d) for u, d in jobs}
         for i, fut in enumerate(as_completed(futs), 1):
             _, status = fut.result()
-            if status == "cached": cached += 1
-            elif status == "ok":   ok += 1
-            else:                  err += 1
+            if status == "cached":       cached += 1
+            elif status == "ok":         ok += 1
+            # The API answered (empty) and the earlier file was kept: not a
+            # failed fetch, so it doesn't count toward the guard below (L8).
+            elif status == "stale-keep": stale += 1
+            else:                        err += 1
             if i % 100 == 0 or i == len(jobs):
                 elapsed = time.time() - t0
-                rate = (cached + ok) / max(elapsed, 0.1)
-                print(f"  {i}/{len(jobs)}  cached={cached} ok={ok} err={err}  {elapsed:.1f}s  ({rate:.0f}/s)")
-    print(f"\nDone in {time.time()-t0:.1f}s. cached={cached}, fetched={ok}, errors={err}")
+                rate = (cached + ok + stale) / max(elapsed, 0.1)
+                print(f"  {i}/{len(jobs)}  cached={cached} ok={ok} stale-kept={stale} err={err}  {elapsed:.1f}s  ({rate:.0f}/s)")
+    print(f"\nDone in {time.time()-t0:.1f}s. cached={cached}, fetched={ok}, stale-kept={stale}, errors={err}")
 
     # A few scattered errors are tolerable (stale files are kept and the
     # matchup matrix degrades gracefully), but a majority-error run means

@@ -1,7 +1,8 @@
 name: Resolve match-only archetypes
 
 # Backfills the match-only archetype resolutions (methodology review
-# §3.6) for the CURRENT patch, on a schedule — no manual trigger needed.
+# §3.6) for the patches the page ships (current + reference tab), on a
+# schedule — no manual trigger needed.
 #
 # The expensive resolution lives here rather than in the scheduled
 # refresh because a cold pass is slow: Eternus+ uses a 1500-deep
@@ -10,8 +11,11 @@ name: Resolve match-only archetypes
 #
 # Why a daily schedule works despite that cost:
 #   - Resolutions are cached per (patch, hero, slice, fingerprint) AND
-#     committed to the repo, so a resolved archetype is never recomputed.
-#     Steady-state runs finish in minutes with nothing to do.
+#     committed to the repo. A resolution over a closed patch is final; one
+#     made while the patch is live is provisional (thin or empty ones are
+#     re-swept every 2 days, and every one is finalised once when the patch
+#     closes). See match_archetype_resolver._work_needed. Steady-state runs
+#     finish in minutes with nothing to do.
 #   - Real work only appears when a new patch lands (new fingerprints) —
 #     which detect_patches.py now picks up on its own, so this workflow
 #     starts chewing on the new patch without anyone noticing it dropped.
@@ -66,15 +70,20 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        # PuLP 4 no longer bundles a solver, which sends every ILP build to its fallback
-        run: pip install "pulp<4"
+        # Pinned exactly, in step with refresh.yml (L2; see the note there).
+        run: |
+          pip install "pulp==2.9.0"
+          python3 -c "import pulp; print('PuLP', pulp.__version__)"
 
-      # Share the same cache layout as refresh.yml. This ensures the
-      # resolver can read the per-hero JSONs that refresh.yml just
-      # produced, AND that resolved files land in cache/ which the
-      # refresh workflow's build_page_data.py will pick up next run.
+      # Read the refresh workflow's cache (item snapshots) but never save it.
+      # Everything this workflow produces is committed, and a save from a
+      # multi-hour pass would carry the cache as it was when the pass began:
+      # the newest-wins prefix restore would then hand the next refresh that
+      # older snapshot, losing its counter rotation and backfill progress (M2).
+      # restore-only, because actions/cache@v4 also saves in a post step
+      # whenever its key misses, which a run_id key always does.
       - name: Restore cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: cache
           # Keep the key prefix in lockstep with refresh.yml — both
@@ -93,16 +102,16 @@ jobs:
       # joint_archetypes and ability_orders fields) for the resolver
       # to enumerate which fingerprints to resolve. The refresh
       # workflow commits them to main, so a fresh checkout has them.
-      # Defaults to the current patch only — that's the one the site
-      # ships, and a full sweep of every historical patch would blow past
-      # the job timeout. Pass patch_id to resolve an older one on purpose.
+      # Defaults to the patches the page ships (page_patches: the current
+      # tab and the reference tab) — a full sweep of every historical patch
+      # would blow past the job timeout. Pass patch_id to resolve another
+      # one on purpose.
       #
-      # timeout-minutes + continue-on-error are load-bearing, not sloppy:
-      # a cold patch can legitimately need more than one job's worth of
-      # time. A STEP timeout (unlike the job timeout) lets the remaining
-      # steps run, so whatever was resolved still gets committed and the
-      # next scheduled run picks up from there. The outcome is surfaced
-      # as a warning in "Report resolution status" below.
+      # A cold patch can legitimately need more than one job's worth of
+      # time, so the resolve step runs under `timeout` against a deadline:
+      # running out of time (exit 124) is recorded and reported as a
+      # warning, and whatever was resolved still gets committed so the next
+      # scheduled run picks up from there. A crash fails the run (M5).
       # Cheap precheck (file-existence only, no API calls, ~0.3s). Runs
       # every 3 hours, so once the patch is fully populated this is the
       # whole job: it reports 0 outstanding and everything below skips,
@@ -113,15 +122,28 @@ jobs:
         env:
           PATCH_FILTER: ${{ github.event.inputs.patch_id }}
         run: |
-          PATCHES="${PATCH_FILTER:-$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import ACTIVE_PATCH_ID; print(ACTIVE_PATCH_ID)")}"
+          set -o pipefail
+          if [ -n "$PATCH_FILTER" ]; then
+            # Reject ids that aren't in patches.json rather than skipping them
+            # as "no hero JSONs yet" (M9).
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import PATCH_REGISTRY as R; bad = [p for p in sys.argv[1:] if p not in R]; sys.exit('unknown patch id(s): ' + ' '.join(bad) if bad else 0)" $PATCH_FILTER
+            PATCHES="$PATCH_FILTER"
+          else
+            PATCHES="$(python3 -c "import sys; sys.path.insert(0, 'scripts'); from _paths import page_patches, PATCH_IDS_BY_AGE, ACTIVE_PATCH_ID; shipped = [p for p in page_patches(list(reversed(PATCH_IDS_BY_AGE))) if p]; print(' '.join(shipped or [ACTIVE_PATCH_ID]))")"
+          fi
           echo "patches=$PATCHES" >> "$GITHUB_OUTPUT"
           total=0
           for p in $PATCHES; do
             [ -d "heroes/$p" ] || { echo "no hero JSONs for $p yet — skipping"; continue; }
-            n=$(python3 scripts/match_archetype_resolver.py --bulk --patch "$p" --dry-run \
-                  | grep '^OUTSTANDING=' | tail -1 | cut -d= -f2)
-            echo "  $p: ${n:-0} outstanding"
-            total=$((total + ${n:-0}))
+            # A dry run that crashes, or prints no count, is an error, not
+            # "0 outstanding" (M5).
+            out="$(python3 scripts/match_archetype_resolver.py --bulk --patch "$p" --dry-run)"
+            n="$(printf '%s\n' "$out" | sed -n 's/^OUTSTANDING=//p' | tail -1)"
+            case "$n" in
+              ''|*[!0-9]*) echo "::error::No OUTSTANDING count from the dry run for $p"; exit 1 ;;
+            esac
+            echo "  $p: $n outstanding"
+            total=$((total + n))
           done
           echo "Total outstanding: $total"
           echo "outstanding=$total" >> "$GITHUB_OUTPUT"
@@ -129,17 +151,32 @@ jobs:
       - name: Resolve archetypes
         id: resolve
         if: steps.check.outputs.outstanding != '0'
-        continue-on-error: true
-        timeout-minutes: 280
+        # Backstop only: the deadline below ends the pass first and says so.
+        timeout-minutes: 290
         env:
           PYTHONUNBUFFERED: '1'
+          PATCHES: ${{ steps.check.outputs.patches }}
         run: |
-          for p in ${{ steps.check.outputs.patches }}; do
+          deadline=$(( $(date +%s) + 280 * 60 ))
+          ended=ok
+          for p in $PATCHES; do
             echo "::group::$p"
-            [ -d "heroes/$p" ] || { echo "no hero JSONs for $p yet — skipping"; echo "::endgroup::"; continue; }
-            python3 -u scripts/match_archetype_resolver.py --bulk --patch "$p"
+            if [ ! -d "heroes/$p" ]; then
+              echo "no hero JSONs for $p yet — skipping"; echo "::endgroup::"; continue
+            fi
+            left=$(( deadline - $(date +%s) ))
+            if [ "$left" -le 0 ]; then ended=timeout; echo "::endgroup::"; break; fi
+            rc=0
+            timeout "${left}s" python3 -u scripts/match_archetype_resolver.py --bulk --patch "$p" || rc=$?
             echo "::endgroup::"
+            if [ "$rc" -eq 124 ]; then ended=timeout; break; fi
+            if [ "$rc" -ne 0 ]; then
+              echo "ended=crash" >> "$GITHUB_OUTPUT"
+              echo "::error::The resolver crashed on $p (exit $rc)"
+              exit "$rc"
+            fi
           done
+          echo "ended=$ended" >> "$GITHUB_OUTPUT"
 
       # NOTE: this job deliberately does NOT rebuild deadlock_builds.html.
       # It used to, and that made the workflow structurally unable to ship
@@ -190,53 +227,52 @@ jobs:
           echo "Push still failing after 5 retries — giving up"
           exit 1
 
-      - name: Save cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: cache
-          key: deadlock-cache-v2-${{ github.run_id }}
-
       # Make the resolve step's outcome explicit. Running out of time on a
-      # cold patch is expected and self-healing (tomorrow's run resumes),
-      # so it's a warning, not a red run. Any OTHER failure is a real bug
-      # and fails the workflow — the frozen-pipeline lesson: never let a
-      # broken step pass as green.
+      # cold patch is expected and self-healing (the next run resumes), so
+      # it's a warning, not a red run. A crash, a failed check, or a pass in
+      # which nothing at all could be resolved is a real problem and fails
+      # the workflow — the frozen-pipeline lesson: never let a broken step
+      # pass as green.
       - name: Report resolution status
         if: always()
         env:
           BEFORE: ${{ steps.check.outputs.outstanding }}
+          CHECK: ${{ steps.check.outcome }}
           OUTCOME: ${{ steps.resolve.outcome }}
+          ENDED: ${{ steps.resolve.outputs.ended }}
+          PATCHES: ${{ steps.check.outputs.patches }}
         run: |
+          set -o pipefail
+          if [ "$CHECK" != "success" ]; then
+            echo "::error::The outstanding-archetype check failed — investigate."
+            exit 1
+          fi
           if [ "$BEFORE" = "0" ]; then
             echo "Fully populated — nothing to resolve. Idling until a new patch lands."
             exit 0
           fi
           # Recount from disk so the summary reflects reality, not intent.
           LEFT=0
-          for p in ${{ steps.check.outputs.patches }}; do
-            n=$(python3 scripts/match_archetype_resolver.py --bulk --patch "$p" --dry-run \
-                  | grep '^OUTSTANDING=' | tail -1 | cut -d= -f2)
-            LEFT=$((LEFT + ${n:-0}))
+          for p in $PATCHES; do
+            [ -d "heroes/$p" ] || continue
+            n="$(python3 scripts/match_archetype_resolver.py --bulk --patch "$p" --dry-run | sed -n 's/^OUTSTANDING=//p' | tail -1)"
+            LEFT=$((LEFT + ${n:?no OUTSTANDING count for $p}))
           done
           echo "Outstanding: $BEFORE -> $LEFT"
-          case "$OUTCOME" in
-            success)
-              if [ "$LEFT" = "0" ]; then
-                echo "Patch fully populated."
-              else
-                echo "::warning::Pass finished but $LEFT archetype(s) remain "\
-          "(individual failures). The next run retries them."
-              fi ;;
-            failure)
-              # Expected on a cold patch: the step hit its 280-min wall.
-              # Progress was committed, so the next tick (3h) continues.
-              echo "::warning::Pass ran out of time with $LEFT remaining. "\
-          "Progress was committed; the next scheduled run resumes." ;;
-            *)
-              echo "::error::Resolve step outcome was '$OUTCOME' — investigate."
-              exit 1 ;;
-          esac
+          if [ "$OUTCOME" != "success" ] || [ "$ENDED" = "crash" ]; then
+            echo "::error::Resolve step outcome was '$OUTCOME' (${ENDED:-no end state}) — investigate."
+            exit 1
+          fi
+          if [ "$ENDED" = "timeout" ]; then
+            echo "::warning::Pass ran out of time with $LEFT remaining. Progress was committed; the next scheduled run resumes."
+          elif [ "$LEFT" = "0" ]; then
+            echo "Fully populated."
+          elif [ "$LEFT" -ge "$BEFORE" ]; then
+            echo "::error::Not one of $BEFORE archetype(s) could be resolved (every attempt failed) — investigate."
+            exit 1
+          else
+            echo "::warning::Pass finished but $LEFT archetype(s) remain (individual failures). The next run retries them."
+          fi
 
       # Pages deployment handled by .github/workflows/deploy.yml — it
       # auto-triggers off the commit step above pushing the rebuilt page
