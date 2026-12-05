@@ -832,8 +832,16 @@ HTML = """<!doctype html>
     box-sizing: border-box;
   }
   .hero-search:focus {
-    outline: none;
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
     border-color: var(--accent);
+  }
+  /* Keyboard focus ring for everything clickable: real buttons and the
+     tiles, chips and matrix cells that act as buttons. */
+  button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
+  .matrix [tabindex]:focus-visible, h2[tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .hero-search::placeholder { color: var(--text-dim); }
   .empty-filter {
@@ -1514,7 +1522,7 @@ HTML = """<!doctype html>
 <div class="mobile-backdrop" id="mobile-backdrop"></div>
 <div class="layout">
   <aside>
-    <input id="hero-search" class="hero-search" type="search" placeholder="Search heroes…" autocomplete="off">
+    <input id="hero-search" class="hero-search" type="search" placeholder="Search heroes…" aria-label="Search heroes" autocomplete="off">
     <div class="sort" id="sort-buttons">
       <button data-sort="alpha" class="active">A–Z</button>
       <button data-sort="tier">By WR</button>
@@ -1530,6 +1538,66 @@ HTML = """<!doctype html>
 <script id="page-data" type="application/json">__DATA__</script>
 <script>
   const DATA = JSON.parse(document.getElementById('page-data').textContent);
+
+  // One escaper for text and attribute contexts alike. `&` goes first so the
+  // entities produced after it aren't double-escaped, and both quote kinds are
+  // covered because player-written build names land inside quoted attributes.
+  // Every string from the payload goes through it before reaching innerHTML,
+  // API names included: they're third-party text too. Defined first because
+  // the header is rendered before the rest of the script runs.
+  const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const escAttr = escHtml;
+
+  // A missing or broken icon becomes the same placeholder everywhere: an SVG
+  // tile with a short label ("T3", a hero's initial), drawn into the <img>
+  // itself so each spot's sizing CSS keeps applying. The label travels in
+  // data-ph, escaped, never inside the handler's own JS.
+  function placeholderSrc(label) {
+    const t = String(label ?? '?').slice(0, 3).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#1c2230"/>' +
+      '<text x="20" y="25" font-family="sans-serif" font-size="13" font-weight="700" fill="#8b94a3" text-anchor="middle">' + t + '</text></svg>');
+  }
+  function imgFallback(img) {
+    img.onerror = null;
+    img.src = placeholderSrc(img.dataset.ph);
+  }
+  // `attrs` is markup written in this file (class, style, loading), never data.
+  function imgTag(src, label, attrs = '') {
+    return src
+      ? `<img src="${escAttr(src)}" ${attrs} alt="" data-ph="${escAttr(label)}" onerror="imgFallback(this)">`
+      : `<img src="${placeholderSrc(label)}" ${attrs} alt="">`;
+  }
+
+  // Toggle groups: the active button is both styled and announced.
+  function setPressed(groupSel, isOn) {
+    document.querySelectorAll(groupSel + ' button').forEach(b => {
+      const on = !!isOn(b);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  // Keyboard use of the tiles, chips and matrix cells that act as buttons
+  // (role="button" on a div). Enter or Space clicks them. Their click
+  // handlers re-render the panel, which drops focus, so focus goes back to
+  // the element with the same data-focus-key in the new markup, or to the
+  // hero heading when the click navigated somewhere else (a matrix jump).
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target;
+    if (!el || el.getAttribute?.('role') !== 'button' || el.tagName === 'BUTTON') return;
+    e.preventDefault();
+    const fk = el.dataset.focusKey;
+    el.click();
+    const again = fk && document.querySelector(`[data-focus-key="${CSS.escape(fk)}"]`);
+    if (again) again.focus();
+    else if (!document.activeElement || document.activeElement === document.body) {
+      const head = document.querySelector('#main h2[tabindex], #main h3');
+      if (head) { if (!head.hasAttribute('tabindex')) head.setAttribute('tabindex', '-1'); head.focus(); }
+    }
+  });
 
   let activePatchId = DATA.default_patch;
   let activePatch = DATA.patches[activePatchId];
@@ -1593,7 +1661,7 @@ HTML = """<!doctype html>
       const tag = i === 0
         ? ' <span style="color:var(--good);font-size:9px;margin-left:3px">NEW</span>'
         : ' <span style="color:var(--text-dim);font-size:9px;margin-left:3px">' + nStr + '</span>';
-      return `<button data-patch="${pid}" class="${cls}" title="${tip}">${p.title}${tag}</button>`;
+      return `<button data-patch="${escAttr(pid)}" class="${cls}" aria-pressed="${pid === activePatchId}" title="${escAttr(tip)}">${escHtml(p.title)}${tag}</button>`;
     }).join('');
   }
 
@@ -1658,7 +1726,7 @@ HTML = """<!doctype html>
   // and move off the selected slice if it is one of them.
   function refreshMmrToggleAvailability() {
     mmrSlice = sliceFrom(preferredSlice);
-    document.querySelectorAll('#mmr-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mmr === mmrSlice));
+    setPressed('#mmr-toggle', b => b.dataset.mmr === mmrSlice);
     document.querySelectorAll('#mmr-toggle button').forEach(b => {
       const has = patchHasSliceData(b.dataset.mmr);
       b.disabled = !has;
@@ -1680,7 +1748,7 @@ HTML = """<!doctype html>
       freshness = ` · <span style="color:var(--accent)">young patch (${(totalMatches/1000).toFixed(0)}K matches)</span>`;
     }
     document.getElementById('patch-info').innerHTML =
-      activePatchId + ' — ' + activePatch.title + '  ·  ' + activePatch.heroes.length + ' heroes' + freshness;
+      escHtml(activePatchId) + ' — ' + escHtml(activePatch.title) + '  ·  ' + activePatch.heroes.length + ' heroes' + freshness;
     refreshMmrToggleAvailability();
   }
   updatePatchInfo();
@@ -1829,9 +1897,14 @@ HTML = """<!doctype html>
       const wr = sliceData.wr;
       const cls = wr == null ? '' : wrClass(wr);
       const hasData = sliceData.matches > 0;
+      div.tabIndex = 0;
+      div.setAttribute('role', 'button');
+      div.setAttribute('aria-pressed', h.id === selectedHeroId ? 'true' : 'false');
+      div.setAttribute('aria-label', `${h.name}, ${hasData ? fmtPct(wr) + ' win rate' : 'no data'}`);
+      div.dataset.focusKey = 'hero:' + h.id;
       div.innerHTML = `
-        <img src="${h.image || ''}" loading="lazy" onerror="this.style.opacity=0.2" ${hasData ? '' : 'style="opacity:0.4"'}>
-        <div class="name">${h.name}</div>
+        ${imgTag(h.image, h.name.charAt(0), `loading="lazy"${hasData ? '' : ' style="opacity:0.4"'}`)}
+        <div class="name">${escHtml(h.name)}</div>
         <div class="wr ${cls}">${hasData ? fmtPct(wr) : '—'}</div>
       `;
       div.addEventListener('click', () => selectHero(h.id));
@@ -2044,7 +2117,7 @@ HTML = """<!doctype html>
         counterEnemiesByHero[k] = set;
       }
       viewMode = 'detail';
-      document.querySelectorAll('#view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === 'detail'));
+      setPressed('#view-toggle', b => b.dataset.view === 'detail');
       renderHeroGrid();
       renderMain();
       return;
@@ -2065,6 +2138,23 @@ HTML = """<!doctype html>
       renderMain();
       return;
     }
+  });
+
+  // Arrow keys move through the matrix grid; Tab only stops on the row and
+  // column heads, so the 1,900 cells don't each need a tab stop.
+  document.addEventListener('keydown', e => {
+    const dirs = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+    if (!dirs[e.key]) return;
+    const grid = e.target.closest && e.target.closest('.matrix');
+    if (!grid || e.target.parentElement !== grid) return;
+    const cells = Array.from(grid.children);
+    const cols = parseInt(grid.dataset.cols, 10);
+    const i = cells.indexOf(e.target);
+    const [dr, dc] = dirs[e.key];
+    const r = Math.floor(i / cols) + dr, c = (i % cols) + dc;
+    if (r < 0 || c < 0 || c >= cols || r * cols + c >= cells.length) return;
+    e.preventDefault();
+    cells[r * cols + c].focus();
   });
 
   function renderMatrix() {
@@ -2106,28 +2196,30 @@ HTML = """<!doctype html>
 
     // Build the grid as one flat sequence of items: corner, col-headers, then row-by-row
     const cellsHtml = [];
-    cellsHtml.push(`<div class="corner">vs →<br>↓ you</div>`);
+    cellsHtml.push(`<div class="corner" tabindex="-1">vs →<br>↓ you</div>`);
     for (const e of heroes) {
-      cellsHtml.push(`<div class="col-head" data-jump-enemy="${e.id}" title="${escAttr(e.name)}">
-        <img src="${e.image || ''}" loading="lazy">
+      cellsHtml.push(`<div class="col-head" data-jump-enemy="${e.id}" title="${escAttr(e.name)}"
+        role="button" tabindex="0" aria-label="Add ${escAttr(e.name)} as an enemy for the selected hero">
+        ${imgTag(e.image, e.name.charAt(0), 'loading="lazy"')}
       </div>`);
     }
     for (const h of heroes) {
-      cellsHtml.push(`<div class="row-head" data-jump-hero="${h.id}" title="${escAttr(h.name)}">
-        <img src="${h.image || ''}" loading="lazy">
+      cellsHtml.push(`<div class="row-head" data-jump-hero="${h.id}" title="${escAttr(h.name)}"
+        role="button" tabindex="0" aria-label="Open ${escAttr(h.name)}">
+        ${imgTag(h.image, h.name.charAt(0), 'loading="lazy"')}
         <span class="lbl">${escHtml(h.name)}</span>
       </div>`);
       for (const e of heroes) {
         if (e.id === h.id) {
-          cellsHtml.push(`<div class="matrix-cell diag">—</div>`);
+          cellsHtml.push(`<div class="matrix-cell diag" tabindex="-1">—</div>`);
           continue;
         }
         const s = signal[h.id]?.[e.id];
         if (s == null) {
-          cellsHtml.push(`<div class="matrix-cell empty" title="No data">·</div>`);
+          cellsHtml.push(`<div class="matrix-cell empty" title="No data" tabindex="-1">·</div>`);
         } else {
           cellsHtml.push(`<div class="matrix-cell" style="${cellColor(s)}"
-            data-jump-hero="${h.id}" data-jump-enemy="${e.id}"
+            data-jump-hero="${h.id}" data-jump-enemy="${e.id}" role="button" tabindex="-1"
             title="${escAttr(h.name)} vs ${escAttr(e.name)}: ${s > 0 ? '+' : ''}${s.toFixed(1)}pp">${s > 0 ? '+' : ''}${s.toFixed(0)}</div>`);
         }
       }
@@ -2145,7 +2237,7 @@ HTML = """<!doctype html>
           Click any cell to switch to detail view with that hero selected and the enemy pre-added to the counter panel.
           Click a row label or column header to jump to that hero's detail view.
         </div>
-        <div class="matrix" style="grid-template-columns: 100px repeat(${heroes.length}, 28px)">
+        <div class="matrix" role="group" aria-label="Matchup matrix: Tab between hero headers, arrow keys to move between cells" data-cols="${colCount}" style="grid-template-columns: 100px repeat(${heroes.length}, 28px)">
           ${cellsHtml.join('')}
         </div>
         <div class="matrix-legend">
@@ -2316,9 +2408,9 @@ HTML = """<!doctype html>
 
     main.innerHTML = `
       <div class="hero-header">
-        <img src="${h.image || ''}" class="hero-portrait" onerror="this.style.opacity=0.2">
+        ${imgTag(h.image, h.name.charAt(0), 'class="hero-portrait"')}
         <div class="hero-title">
-          <h2>${h.name}</h2>
+          <h2 tabindex="-1">${escHtml(h.name)}</h2>
           <div class="stats">
             <div class="stat"><strong>Baseline WR:</strong> <span class="wr-badge ${wrClass(wr)}">${fmtPct(wr)}</span></div>
             <div class="stat"><strong>Sample:</strong> ${slice.matches.toLocaleString()} matches${slice.players ? ` · ${slice.players.toLocaleString()} players` : ''}</div>
@@ -2576,9 +2668,9 @@ HTML = """<!doctype html>
       const sign = premium > 0 ? '+' : '';
       return `
         <div class="ability-row">
-          <div class="icon">${img ? `<img src="${img}" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>${a.name.charAt(0)}</span>'">` : `<span class="placeholder">${a.name.charAt(0)}</span>`}</div>
+          <div class="icon">${img ? imgTag(img, a.name.charAt(0)) : `<span class="placeholder">${escHtml(a.name.charAt(0))}</span>`}</div>
           <div>
-            <div class="name">${a.name}</div>
+            <div class="name">${escHtml(a.name)}</div>
             <div class="role">avg AP across all players: ${a.avg_ap_all_players}</div>
           </div>
           <div class="ap-stat"><div class="v">${a.avg_ap_winners}</div>winners' avg AP</div>
@@ -2598,7 +2690,7 @@ HTML = """<!doctype html>
     return `
       <div class="order-card">
         <div class="order-seq">
-          ${seq.map((n,i) => `<span class="step"><span class="num">${i+1}</span>${n}</span>`).join('')}
+          ${seq.map((n,i) => `<span class="step"><span class="num">${i+1}</span>${escHtml(n)}</span>`).join('')}
         </div>
         <div class="order-stats">
           <span class="wr-badge ${wrClass(order.win_rate)}">${fmtPct(order.win_rate)}</span>
@@ -2633,13 +2725,6 @@ HTML = """<!doctype html>
     situational:    'Used in <30% of top builds — buy when needed',
     stat:           'Stat-derived pick (no community build uses it yet)',
   };
-  // One escaper for text and attribute contexts alike. `&` goes first so the
-  // entities produced after it aren't double-escaped, and both quote kinds are
-  // covered because player-written build names land inside quoted attributes.
-  const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  const escAttr = escHtml;
-
   function renderEvent(e) {
     if (e.kind === 'stage') return renderStageRow(e);
     if (e.kind === 'sell')  return renderSellRow(e);
@@ -2649,15 +2734,15 @@ HTML = """<!doctype html>
   function renderSellRow(sell) {
     const cat = sell.category;
     const imgPart = sell.image
-      ? `<img src="${sell.image}" style="filter:grayscale(0.6);opacity:0.7" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>T${sell.tier}</span>'">`
-      : `<span class="placeholder">T${sell.tier}</span>`;
+      ? imgTag(sell.image, 'T' + sell.tier, 'style="filter:grayscale(0.6);opacity:0.7"')
+      : `<span class="placeholder">T${escHtml(sell.tier)}</span>`;
     return `
       <div class="item-row is-sell" title="Population avg: this slot gets sold around minute ${sell.sell_min}, refunding roughly half the cost — frees a slot for late-game purchases">
         <div class="icon">${imgPart}</div>
         <div>
           <div class="name"><span class="sell-tag">↓ Sell</span>${escHtml(sell.name)}</div>
           <div class="meta">
-            <span class="cat-pill cat-${cat}">${cat}</span>
+            <span class="cat-pill cat-${escAttr(cat)}">${escHtml(cat)}</span>
             sell@${sell.sell_min}min · originally bought for ${fmtCost(sell.original_cost || 0)}
           </div>
         </div>
@@ -2709,15 +2794,15 @@ HTML = """<!doctype html>
     // image is missing OR fails to load — mirroring the renderItemCard
     // (line ~2809) pattern so behavior is consistent across the page.
     const stageIcon = stage.image
-      ? `<img src="${escAttr(stage.image)}" alt="${escAttr(stage.name)}" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>T${stage.tier||'?'}</span>'">`
-      : `<span class="placeholder">T${stage.tier||'?'}</span>`;
+      ? imgTag(stage.image, 'T' + (stage.tier || '?'))
+      : `<span class="placeholder">T${escHtml(stage.tier || '?')}</span>`;
     return `
       <div class="item-row is-stage" title="Pre-buy that upgrades to ${escAttr(stage.upgrades_to_name)} later in the build">
         <div class="icon">${stageIcon}</div>
         <div>
           <div class="name">T${stage.tier} ${escHtml(stage.name)}</div>
           <div class="meta">
-            <span class="cat-pill cat-${cat}">${cat}</span>
+            <span class="cat-pill cat-${escAttr(cat)}">${escHtml(cat)}</span>
             ${stageImbBadge}
             buy@${stage.buy_min}min · pre-buy chip
           </div>
@@ -2850,7 +2935,7 @@ HTML = """<!doctype html>
     const isSignature = !!item.signature;
     const affinity = item.affinity;
     const sigStar = isSignature
-      ? `<span class="signature-star" title="Hero-specific: this hero picks ${item.name} ${affinity ? affinity.toFixed(1) + '× ' : ''}more often than the average hero">⭐</span>`
+      ? `<span class="signature-star" title="Hero-specific: this hero picks ${escAttr(item.name)} ${affinity ? affinity.toFixed(1) + '× ' : ''}more often than the average hero">⭐</span>`
       : '';
     const pickBar = pickRate > 0
       ? `<span class="pick-rate-bar" title="${(pickRate*100).toFixed(0)}% of top community builds use this"><i style="width:${(pickRate*100).toFixed(0)}%"></i></span>`
@@ -2922,12 +3007,12 @@ HTML = """<!doctype html>
     return `
       <div class="${rowClasses.join(' ')}"${dataAnn}>
         <div class="icon">
-          ${item.image ? `<img src="${item.image}" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=placeholder>T${item.tier||'?'}</span>'">` : `<span class="placeholder">T${item.tier||'?'}</span>`}
+          ${item.image ? imgTag(item.image, 'T' + (item.tier || '?')) : `<span class="placeholder">T${escHtml(item.tier || '?')}</span>`}
         </div>
         <div>
-          <div class="name">${sigStar}${item.name}<span class="tag-pill tag-${tag}" title="${tagTitle}">${tagLabel}</span>${pickBar}</div>
+          <div class="name">${sigStar}${escHtml(item.name)}<span class="tag-pill tag-${escAttr(tag)}" title="${escAttr(tagTitle)}">${escHtml(tagLabel)}</span>${pickBar}</div>
           <div class="meta">
-            <span class="cat-pill cat-${cat}">${cat}</span>
+            <span class="cat-pill cat-${escAttr(cat)}">${escHtml(cat)}</span>
             ${cdBadge}${imbBadge}
             ${isFlex ? '<span class="slot-flex">FLEX SLOT · </span>' : ''}
             T${item.tier} · buy@${item.buy_min}min · WR ${fmtPct(item.wr)}
@@ -2963,8 +3048,9 @@ HTML = """<!doctype html>
     const hardest = ranked.slice(-5).reverse();
 
     const renderRow = (r) => `
-      <div class="row" data-enemy-id="${r.enemy.id}" data-hero-id="${hero.id}" title="Click to add ${escAttr(r.enemy.name)} to selection">
-        <img src="${r.enemy.image || ''}" loading="lazy" onerror="this.style.opacity=0.3">
+      <div class="row" data-enemy-id="${r.enemy.id}" data-hero-id="${hero.id}" title="Click to add ${escAttr(r.enemy.name)} to selection"
+        role="button" tabindex="0" data-focus-key="rank:${r.enemy.id}" aria-label="Toggle ${escAttr(r.enemy.name)} in the enemy selection">
+        ${imgTag(r.enemy.image, r.enemy.name.charAt(0), 'loading="lazy"')}
         <div class="name">${escHtml(r.enemy.name)}</div>
         <div class="delta">${r.signal >= 0 ? '+' : ''}${r.signal.toFixed(1)}pp</div>
       </div>
@@ -3000,8 +3086,9 @@ HTML = """<!doctype html>
       .map(e => {
         const isActive = selected.has(e.id);
         const dim = !counters[e.id] && !counters[String(e.id)] ? ' style="opacity:0.4"' : '';
-        return `<div class="counter-enemy ${isActive ? 'active' : ''}" data-enemy-id="${e.id}" data-hero-id="${hero.id}"${dim}>
-            <img src="${e.image || ''}" loading="lazy" onerror="this.style.opacity=0.3">
+        return `<div class="counter-enemy ${isActive ? 'active' : ''}" data-enemy-id="${e.id}" data-hero-id="${hero.id}"${dim}
+            role="button" tabindex="0" aria-pressed="${isActive}" data-focus-key="enemy:${e.id}" aria-label="Enemy: ${escAttr(e.name)}">
+            ${imgTag(e.image, e.name.charAt(0), 'loading="lazy"')}
             <div class="lbl">${escHtml(e.name)}</div>
           </div>`;
       }).join('');
@@ -3044,12 +3131,12 @@ HTML = """<!doctype html>
         return `
           <div class="counter-row ${sign}">
             <div class="icon">${info.image
-              ? `<img src="${info.image}" onerror="this.style.display='none'">`
-              : `<span style="font-size:11px;color:var(--text-dim)">T${info.tier||'?'}</span>`}</div>
+              ? imgTag(info.image, 'T' + (info.tier || '?'))
+              : `<span style="font-size:11px;color:var(--text-dim)">T${escHtml(info.tier || '?')}</span>`}</div>
             <div>
               <div class="name">${escHtml(info.name || '?')}</div>
               <div class="meta">
-                <span class="cat-pill cat-${info.category}">${info.category||''}</span>
+                <span class="cat-pill cat-${escAttr(info.category)}">${escHtml(info.category || '')}</span>
                 T${info.tier||'?'} · matters in ${r.occurrences}/${selected.size} matchup${selected.size === 1 ? '' : 's'}
               </div>
             </div>
@@ -3155,7 +3242,7 @@ HTML = """<!doctype html>
     const v = e.target.dataset.view;
     if (!v || v === viewMode) return;
     viewMode = v;
-    document.querySelectorAll('#view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    setPressed('#view-toggle', b => b.dataset.view === v);
     renderMain();
   });
 
@@ -3167,15 +3254,16 @@ HTML = """<!doctype html>
   });
 
   document.getElementById('patch-toggle').addEventListener('click', e => {
-    if (e.target.tagName !== 'BUTTON') return;
-    const pid = e.target.dataset.patch;
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const pid = btn.dataset.patch;
     if (!pid || pid === activePatchId) return;
     activePatchId = pid;
     activePatch = DATA.patches[pid];
     activeArchetypeIdxByHero = {};  // archetype refs are per-patch hero objects
     activeJointArchByHeroSlice = {};  // joint archetype refs are per-patch too
     activeMatchArchByHeroSlice = {};  // match-only archetype refs same
-    document.querySelectorAll('#patch-toggle button').forEach(b => b.classList.toggle('active', b.dataset.patch === pid));
+    setPressed('#patch-toggle', b => b.dataset.patch === pid);
     updatePatchInfo();  // also refreshes MMR toggle availability for new patch
     renderHeroGrid();
     renderMain();
@@ -3184,14 +3272,14 @@ HTML = """<!doctype html>
     if (e.target.tagName !== 'BUTTON') return;
     if (e.target.disabled) return;  // ignore clicks on slices with no data on the active patch
     mmrSlice = preferredSlice = e.target.dataset.mmr;
-    document.querySelectorAll('#mmr-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mmr === mmrSlice));
+    setPressed('#mmr-toggle', b => b.dataset.mmr === mmrSlice);
     renderHeroGrid();
     renderMain();
   });
   document.getElementById('sort-buttons').addEventListener('click', e => {
     if (e.target.tagName !== 'BUTTON') return;
     sortMode = e.target.dataset.sort;
-    document.querySelectorAll('#sort-buttons button').forEach(b => b.classList.toggle('active', b.dataset.sort === sortMode));
+    setPressed('#sort-buttons', b => b.dataset.sort === sortMode);
     renderHeroGrid();
   });
   // (Methodology toggle removed — v2 is unconditional.)
