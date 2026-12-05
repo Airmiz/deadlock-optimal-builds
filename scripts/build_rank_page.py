@@ -104,7 +104,7 @@ def _local_badge(tier: int, meta: dict) -> str:
         return ""
     dest = ASSETS / "ranks" / f"tier{tier:02d}.png"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    _, status = fetch(url, dest, ttl=TTL_ASSETS)
+    _, status = fetch(url, dest, ttl=TTL_ASSETS, expect_json=False)
     if status.startswith("error") and not dest.exists():
         print(f"  WARNING: no badge art for tier {tier} ({status})")
         return ""

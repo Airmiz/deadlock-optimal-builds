@@ -75,6 +75,44 @@ PATCH_IDS_BY_AGE = sorted(PATCH_REGISTRY, key=lambda p: PATCH_REGISTRY[p].get("m
 ACTIVE_PATCH_ID = PATCH_IDS_BY_AGE[-1] if PATCH_IDS_BY_AGE else ""
 
 
+# --- fetch windows --------------------------------------------------------
+# A cached analytics file is only as good as the match window it was fetched
+# for. While a patch is live its files carry a lower bound only; once it
+# closes they must be fetched again with its upper bound, or the closed patch
+# keeps whatever its last live run saw (cut short, or blended with the next
+# patch's matches if detection lagged). batch_fetch.fetch() records each
+# file's window in a `_windows.json` next to it, and a closed patch's files
+# count as final only when their recorded window is the patch's full one.
+WINDOWS_FILE = "_windows.json"
+
+
+def window_key(min_ts, max_ts) -> str:
+    """The canonical text of a match window, as recorded per file."""
+    return f"{min_ts if min_ts is not None else ''}..{max_ts if max_ts else ''}"
+
+
+def patch_window(patch_id: str) -> str:
+    meta = PATCH_REGISTRY.get(patch_id, {})
+    return window_key(meta.get("min_ts", 0), meta.get("max_ts"))
+
+
+def read_windows(directory: Path) -> dict:
+    """{filename: window} recorded for the files in `directory` ({} if none)."""
+    try:
+        with open(directory / WINDOWS_FILE, encoding="utf-8") as f:
+            loaded = json.load(f)
+        return loaded if isinstance(loaded, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def windows_complete(directory: Path, expected: str, pattern: str = "*.json") -> bool:
+    """Every analytics file in `directory` matching `pattern` was fetched for
+    exactly the window `expected`."""
+    recorded = read_windows(directory)
+    return all(recorded.get(p.name) == expected
+               for p in directory.glob(pattern) if p.name != WINDOWS_FILE)
+
 
 def _page_inputs_complete(patch_id: str) -> bool:
     """Does this patch have what the page build reads for it?
@@ -99,7 +137,18 @@ def _page_inputs_complete(patch_id: str) -> bool:
             n = len(json.load(f))
     except (OSError, ValueError):
         return False
-    return sum(1 for _ in (CACHE / patch_id / "counters").glob("*.json")) >= n * (n - 1)
+    counters = CACHE / patch_id / "counters"
+    n_counters = sum(1 for p in counters.glob("*.json") if p.name != WINDOWS_FILE)
+    if n_counters < n * (n - 1):
+        return False
+    # A closed patch is only complete once every file was re-fetched for its
+    # full, bounded window (files from its live runs stop early).
+    if PATCH_REGISTRY.get(patch_id, {}).get("max_ts"):
+        expected = patch_window(patch_id)
+        return (windows_complete(CACHE / patch_id, expected, "hero_stats_*.json")
+                and windows_complete(CACHE / patch_id / "hero_data", expected)
+                and windows_complete(counters, expected))
+    return True
 
 
 # The page opens on Phantom+ (`mmrSlice = 'high'` in build_page.py), so a patch
