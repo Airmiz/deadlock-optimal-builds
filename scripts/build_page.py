@@ -2533,11 +2533,12 @@ HTML = """<!doctype html>
           Hover any item with a community-build note to see the tooltip authors wrote about it.
         </div>
         <div class="summary-line" style="margin-top:-8px">
-          <span class="tag-pill tag-core_proven">CORE PROVEN</span> popular &amp; data confirms &nbsp;·&nbsp;
-          <span class="tag-pill tag-core_inherited">CORE INHERITED</span> popular but flat WR &nbsp;·&nbsp;
-          <span class="tag-pill tag-tech_pick">TECH</span> low pick, high lift &nbsp;·&nbsp;
-          <span class="tag-pill tag-trap_popular">TRAP</span> popular but hurts WR &nbsp;·&nbsp;
-          <span class="tag-pill tag-stat_anomaly">STAT ✱</span> tiny sample, high lift &nbsp;·&nbsp;
+          Win rates compared with items bought at the same point in the game:
+          <span class="tag-pill tag-core_proven">CORE ✓</span> popular, wins more &nbsp;·&nbsp;
+          <span class="tag-pill tag-core_inherited">CORE ~</span> popular, no edge &nbsp;·&nbsp;
+          <span class="tag-pill tag-tech_pick">TECH</span> rare, wins more &nbsp;·&nbsp;
+          <span class="tag-pill tag-trap_popular">TRAP</span> popular, wins less &nbsp;·&nbsp;
+          <span class="tag-pill tag-stat_anomaly">STAT ✱</span> tiny sample, big edge &nbsp;·&nbsp;
           <span class="tag-pill tag-flex">FLEX</span> &nbsp;·&nbsp;
           <span class="tag-pill tag-situational">SIT.</span> &nbsp;·&nbsp;
           <span class="tag-pill tag-stat">STAT</span>
@@ -2802,12 +2803,15 @@ HTML = """<!doctype html>
     situational:    'SIT.',
     stat:           'STAT',
   };
+  // Lift here is adj_delta_pp: the item's WR minus the WR expected for an
+  // item bought at the same point in the game, so late, expensive items
+  // aren't flattered just for showing up in long (often won) games.
   const TAG_TITLE = {
-    core_proven:    'Popular AND data confirms it wins — default buy',
-    core_inherited: 'Popular but flat WR — probably meta inertia, try replacing',
-    tech_pick:      'Low pick rate but high lift — real edge for consensus-breakers',
-    trap_popular:   'Popular but hurts WR — stop buying this even though everyone does',
-    stat_anomaly:   'Tiny sample with very high lift — speculative bet worth testing',
+    core_proven:    'Popular, and wins more than items bought at the same point in the game',
+    core_inherited: 'Popular, but wins no more than items bought at the same point in the game',
+    tech_pick:      'Rarely picked, but wins more than items bought at the same point in the game',
+    trap_popular:   'Popular, but wins less than items bought at the same point in the game: worth questioning',
+    stat_anomaly:   'Tiny sample with a large edge over same-timing items: speculative',
     core:           'In >70% of top community builds for this hero',
     flex:           'In 30–70% of top community builds — situational pick',
     situational:    'Used in <30% of top builds — buy when needed',

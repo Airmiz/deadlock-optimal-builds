@@ -473,18 +473,26 @@ $$
 </div>
 
 <h2 id="tags">7. Item tags</h2>
-<p>Every pick on the page wears one of four tag colors based on how often it appears across the community's top builds <em>for this hero</em>:</p>
+<p>Every pick gets a tag from two things: its <strong>pick rate</strong>, meaning how often it appears in the community's top builds <em>for this hero</em>, and its <strong>timing-adjusted lift</strong>, <code>adj_delta_pp</code>. The lift is the item's win rate minus the win rate expected for <em>any</em> item bought at the same point in the game:</p>
+<div class="eq">
+$$
+\text{adj\_delta\_pp}_i = 100 \cdot \big(\mathrm{WR}_i - \mathrm{WR}_{\text{ref}}(\bar t^{\,\text{buy}}_i)\big)
+$$
+</div>
+<p>Items bought late show up mostly in long games, and long games are mostly won, so a raw "WR minus hero baseline" flatters every late, expensive item. Under that raw lift the tags tracked item tier: almost every popular T4 read as proven and almost every popular T1–T2 as a trap. Comparing against same-timing items removes that.</p>
 <table>
   <thead>
-    <tr><th>Tag</th><th>Pick rate</th><th>Meaning</th></tr>
+    <tr><th>Tag</th><th>Pick rate</th><th>Adjusted lift</th><th>Meaning</th></tr>
   </thead>
   <tbody>
-    <tr><td><span class="badge core">CORE</span></td><td class="num">&gt; 70%</td><td>universal pick for this hero</td></tr>
-    <tr><td><span class="badge flex">FLEX</span></td><td class="num">30–70%</td><td>situational pick</td></tr>
-    <tr><td><span class="badge situational">SIT.</span></td><td class="num">≤ 30%</td><td>counter / utility role; appears in some builds</td></tr>
-    <tr><td><span class="badge stat">STAT</span></td><td>n/a</td><td>purely stat-derived: optimizer found this WR, no community build uses it</td></tr>
+    <tr><td><span class="badge core">CORE ✓</span></td><td class="num">≥ 50%</td><td class="num">&gt; +1pp</td><td>popular, and wins more than same-timing items</td></tr>
+    <tr><td><span class="badge core">CORE ~</span></td><td class="num">≥ 50%</td><td class="num">−1 to +1pp</td><td>popular, with no edge over same-timing items</td></tr>
+    <tr><td><span class="badge stat">TRAP</span></td><td class="num">≥ 40%</td><td class="num">&lt; −1pp</td><td>popular, but wins less than same-timing items: worth questioning</td></tr>
+    <tr><td><span class="badge flex">TECH</span></td><td class="num">&lt; 30%</td><td class="num">&gt; +2pp</td><td>rarely picked, but wins more than same-timing items</td></tr>
+    <tr><td><span class="badge stat">STAT ✱</span></td><td class="num">&lt; 10%</td><td class="num">&gt; +3pp</td><td>tiny sample with a big edge: speculative</td></tr>
   </tbody>
 </table>
+<p>Picks that fit none of these fall back to a pick-rate band: <span class="badge core">CORE</span> (&gt; 70%), <span class="badge flex">FLEX</span> (30–70%), <span class="badge situational">SIT.</span> (under 30%), or <span class="badge stat">STAT</span> (no community build uses it; the optimizer found it from win rates alone).</p>
 <div class="callout warn">
   <strong>About <span class="badge stat">STAT</span> picks.</strong> The optimizer found a winning item that the community hasn't validated. It could be a hidden gem, or it could be sample noise the community has correctly identified as a trap. Treat with appropriate skepticism — these are bets, not consensus. Patches with thin data (e.g. brand-new patches) tend to have lots of <span class="badge stat">STAT</span> picks.
 </div>
