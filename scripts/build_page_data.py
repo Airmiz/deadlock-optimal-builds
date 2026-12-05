@@ -1024,6 +1024,15 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
         n = res.get("matching_account_count")
         return ("resolved" if res.get("items") else "resolved_empty"), n
 
+    def _resolution_fields(slice_label: str, fp: tuple, resolved) -> dict:
+        """The page's resolution fields for one match-only bucket. Items that
+        didn't survive this mode's filtering (a classic run on a file
+        without classic items) count as pending, not empty."""
+        status, n_accounts = _resolution_status(slice_label, fp)
+        return {"resolution": ("resolved" if resolved else
+                               "resolved_empty" if status == "resolved_empty" else "pending"),
+                "matching_account_count": n_accounts}
+
     def _load_resolved_items(slice_label: str, fp: tuple) -> list | None:
         """Return decorated picks from a cached resolver run, or None."""
         if not resolutions_dir.exists():
@@ -1139,12 +1148,7 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
             if resolved:
                 bucket["items"] = resolved
                 bucket["resolved"] = True
-            status, n_accounts = _resolution_status(slice_label, fp)
-            # Items that didn't survive this mode's filtering (a classic run
-            # on a file without classic items) are pending, not empty.
-            bucket["resolution"] = ("resolved" if resolved else
-                                    "resolved_empty" if status == "resolved_empty" else "pending")
-            bucket["matching_account_count"] = n_accounts
+            bucket.update(_resolution_fields(slice_label, fp, resolved))
             match_only.append(bucket)
         # Sort by lift descending so the headline "alternatives" land first.
         match_only.sort(key=lambda b: -(b.get("win_rate_lift_pp") or -999))
