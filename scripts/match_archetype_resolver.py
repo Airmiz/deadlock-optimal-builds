@@ -21,10 +21,34 @@ This module bridges the gap by:
      hold at match end, inside the hero's category bands.
 
 Results are cached per (patch_id, hero_id, slice, fingerprint) in
-cache/match_archetype_resolutions/. Once a patch's data is settled
-(~24h after release), an archetype's matching accounts don't change. A
-resolution older than RESOLUTION_SCHEMA keeps its accounts and only has
-its items picked again, which takes one request instead of a full sweep.
+cache/match_archetype_resolutions/ and committed. Each file says what it
+found and whether that can still change (see RESOLUTION FILE CONTRACT
+below); _work_needed() decides what an existing file still needs:
+
+  - final (resolved over a closed patch's bounded window): nothing, except
+    re-picking items when RESOLUTION_SCHEMA moves on (one request).
+  - "resolved" on the live patch: kept while the patch is live. Once it
+    closes, its items are re-picked over the final window from the stored
+    accounts (one request) and it becomes final.
+  - "thin" / "no_match" on the live patch: swept again every
+    RETRY_AFTER_S (early in a patch the scoreboards are short), and once
+    more over the final window when the patch closes.
+
+RESOLUTION FILE CONTRACT (read by build_page_data.py):
+  status   "resolved"  items is a build from >= MIN_FINGERPRINT_MATCHES
+                       matches of players running this order.
+           "thin"      players were found, but their fingerprint matches
+                       total fewer than MIN_FINGERPRINT_MATCHES; items is
+                       kept for inspection but is not a build to show.
+           "no_match"  no scanned player runs this order (enough), or
+                       they have no item data; items is [].
+  final    true once resolved over the patch's closed window: it will not
+           change. false while the patch is live: it may be re-resolved.
+  window   the match window it was resolved over ("min..max").
+  candidates_scanned, matching_account_count,
+  total_matches_in_fingerprint: the evidence behind the status.
+  No file means not resolved yet. A file without `status` predates the
+  contract; status_of() derives one from items and match totals.
 
 Run as a module to resolve a single archetype:
 
@@ -43,6 +67,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -50,9 +75,11 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _paths import (  # noqa: E402
     ROOT, CACHE, PATCH_REGISTRY, PATCH_CACHE, ACTIVE_PATCH_ID,
-    HMMR_BADGE, ASCENDANT_BADGE, ETERNUS_BADGE,
+    HMMR_BADGE, ASCENDANT_BADGE, ETERNUS_BADGE, patch_window,
 )
-from batch_fetch import _HEADERS, _RETRIABLE_HTTP, _retry_after_s, fetch as _http_fetch  # noqa: E402
+from batch_fetch import (  # noqa: E402
+    _HEADERS, _RETRIABLE_HTTP, _retry_after_s, _pace, _pace_penalty,
+)
 from build_hero_output import build_lineage_map, phase_for  # noqa: E402
 from inventory import CATEGORIES, RESOLUTION_SCHEMA, classic_picks, one_per_lineage, select_picks  # noqa: E402
 
@@ -70,31 +97,42 @@ SLICE_CANDIDATE_DEPTH = {"all": 100, "hmmr": 300, "asc": 500, "eter": 1500}
 # against the archetype fingerprint. Below this we treat the player as
 # an incidental visitor to the fingerprint rather than a representative.
 MIN_PLAYER_SEQUENCE_MATCHES = 3
+# The item query can't be limited to the matches where a player ran this
+# order: it aggregates all of their matches on the hero in the window. So an
+# account only counts when this order is at least this share of its matches
+# there; otherwise its other builds would dominate the result.
+MIN_ACCOUNT_FINGERPRINT_SHARE = 0.5
+# Below this many fingerprint matches in total, the result is "thin": a few
+# players' item choices are not a build.
+MIN_FINGERPRINT_MATCHES = 30
+# How long a thin or empty result on the live patch stands before the next sweep.
+RETRY_AFTER_S = 2 * 86400
 
 
 def _api_get(url: str, retries: int = 3, backoff: float = 8.0) -> object:
-    """Resilient JSON GET with backoff on Cloudflare 403/429 and load-shed 503s.
+    """JSON GET through the shared pacer, with backoff on Cloudflare 403/429
+    and load-shed 503s.
 
-    A throttle that outlasts the retries raises rather than returning []: an
-    empty answer looks like "this player doesn't match", and the resulting
-    resolution would be committed and never recomputed. Raising leaves the
-    archetype outstanding for the next pass. With the API's 2,500 requests/hour
-    cap, a deep sweep does run into this, so it waits as long as Retry-After says.
+    Every failure raises: a non-2xx answer, a timeout, a body that isn't JSON.
+    An empty answer looks like "this player doesn't match", and the result
+    would be committed as if nobody did (H2). Raising leaves the archetype
+    outstanding for the next pass. With the API's 2,500 requests/hour cap, a
+    deep sweep does run into throttling, so it waits as long as Retry-After says.
     """
     for attempt in range(retries):
+        _pace()  # the same global pacer as every other fetch (L3)
         try:
             req = urllib.request.Request(url, headers=_HEADERS)
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            if e.code in _RETRIABLE_HTTP:
-                if attempt == retries - 1:
-                    raise
-                time.sleep(max(backoff * (attempt + 1), _retry_after_s(e)))
-                continue
-            return []
-        except Exception:
-            return []
+            if e.code not in _RETRIABLE_HTTP or attempt == retries - 1:
+                raise
+            _pace_penalty(time.monotonic() + max(backoff * (attempt + 1), _retry_after_s(e)))
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            if attempt == retries - 1:
+                raise
+    raise RuntimeError("unreachable")
 
 
 def _max_order_fingerprint(seq: list[int], k: int = 3) -> tuple[int, ...]:
@@ -177,17 +215,58 @@ def _read_resolution(path: Path) -> dict | None:
         return None
 
 
-def _is_current(resolution: dict | None) -> bool:
-    """Whether a stored resolution can stand as it is. One that found no items
-    has nothing to pick again."""
+def status_of(resolution: dict) -> str:
+    """The contract status of a resolution, derived for files that predate it."""
+    if resolution.get("status"):
+        return resolution["status"]
+    if not resolution.get("items"):
+        return "no_match"
+    if (resolution.get("total_matches_in_fingerprint") or 0) < MIN_FINGERPRINT_MATCHES:
+        return "thin"
+    return "resolved"
+
+
+def _work_needed(resolution: dict | None, patch_id: str, now: float | None = None) -> str | None:
+    """What a stored resolution still needs: None, "repick" (items again from
+    the stored accounts: one request) or "sweep" (the full candidate scan)."""
     if resolution is None:
-        return False
-    return resolution.get("schema", 1) >= RESOLUTION_SCHEMA or not resolution.get("items")
+        return "sweep"
+    now = time.time() if now is None else now
+    status = status_of(resolution)
+    closed = bool(PATCH_REGISTRY.get(patch_id, {}).get("max_ts"))
+    stale_schema = resolution.get("schema", 1) < RESOLUTION_SCHEMA
+    if resolution.get("final") and resolution.get("window") == patch_window(patch_id):
+        return "repick" if stale_schema and status != "no_match" else None
+    if status == "resolved":
+        # Over the final window once the patch closes; until then it stands.
+        return "repick" if closed or stale_schema else None
+    if closed:
+        return "sweep"  # one last look over the final window, then final
+    if now - (resolution.get("resolved_at_unix") or 0) >= RETRY_AFTER_S:
+        return "sweep"
+    return None
 
 
-def _load_items() -> dict:
-    with open(CACHE / "items.json", encoding="utf-8") as f:
+def _is_current(resolution: dict | None, patch_id: str) -> bool:
+    return _work_needed(resolution, patch_id) is None
+
+
+def _load_items(patch_id: str | None = None) -> dict:
+    """The patch's own item snapshot (names, costs and tiers change between
+    patches), else the live one in cache/ root."""
+    path = CACHE / patch_id / "items.json" if patch_id else None
+    if path is None or not path.exists():
+        path = CACHE / "items.json"
+    with open(path, encoding="utf-8") as f:
         return {i["id"]: i for i in json.load(f)}
+
+
+def _write_resolution(path: Path, result: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=2)
+    os.replace(tmp, path)
 
 
 def _decorate(stats: list[dict], items_by_id: dict, count) -> list[dict]:
@@ -226,11 +305,12 @@ def _decorate(stats: list[dict], items_by_id: dict, count) -> list[dict]:
     return decorated
 
 
-def _select_items(stats: list[dict], category_bands: dict | None) -> list[dict]:
+def _select_items(stats: list[dict], category_bands: dict | None,
+                  patch_id: str | None = None) -> list[dict]:
     """Choose a full inventory by how often these players still hold each item at
     match end. Counting held rather than bought matters: every chain's cheap
     components are bought nearly every match, then absorbed."""
-    items_by_id = _load_items()
+    items_by_id = _load_items(patch_id)
     _, lineage_canon = build_lineage_map(items_by_id)
 
     def held(s: dict) -> int:
@@ -240,9 +320,9 @@ def _select_items(stats: list[dict], category_bands: dict | None) -> list[dict]:
                         category_bands)
 
 
-def _select_classic_items(stats: list[dict]) -> list[dict]:
+def _select_classic_items(stats: list[dict], patch_id: str | None = None) -> list[dict]:
     """The same players' build under the classic rules, for the page's flip."""
-    return classic_picks(_decorate(stats, _load_items(), lambda s: s.get("matches", 0)))
+    return classic_picks(_decorate(stats, _load_items(patch_id), lambda s: s.get("matches", 0)))
 
 
 def resolve_archetype(
@@ -272,7 +352,8 @@ def resolve_archetype(
     """
     cache_path = _cache_path(patch_id, hero_id, slice_label, fingerprint)
     cached = _read_resolution(cache_path) if use_cache else None
-    if _is_current(cached):
+    work = _work_needed(cached, patch_id)
+    if work is None:
         cached["from_cache"] = True
         return cached
 
@@ -281,22 +362,23 @@ def resolve_archetype(
     if _pmeta.get("max_ts"):
         # Closed patch — bound the window so archetypes stay era-pure.
         bounds_qs += f"&max_unix_timestamp={_pmeta['max_ts']}"
+    closed = bool(_pmeta.get("max_ts"))
+    window = patch_window(patch_id)
     badge = SLICE_BADGE[slice_label]
 
-    if cached is not None:
-        # Older schema, so the accounts stand and only the items change. An
-        # empty answer here means the API failed, not that nobody matched:
-        # raising keeps the old file and leaves this outstanding for next time.
+    if work == "repick":
+        # The accounts stand and only the items change. _api_get raises on
+        # any failure, so an empty answer is the API's real one.
         stats = _account_items(hero_id, cached["matching_accounts"], bounds_qs, badge)
-        if not stats:
-            raise RuntimeError("no item stats returned for the stored accounts")
-        result = {**cached, "schema": RESOLUTION_SCHEMA,
-                  "items": _select_items(stats, category_bands),
-                  # The old file's items are its classic build, so keep them.
-                  "classic_items": cached["items"],
+        items = _select_items(stats, category_bands, patch_id)
+        status = status_of(cached) if items else "no_match"
+        result = {**cached, "schema": RESOLUTION_SCHEMA, "status": status,
+                  "final": closed, "window": window, "items": items,
+                  # An older schema's items are its classic build, so keep them.
+                  "classic_items": (cached["items"] if cached.get("schema", 1) < RESOLUTION_SCHEMA
+                                    else _select_classic_items(stats, patch_id)),
                   "resolved_at_unix": int(time.time()), "from_cache": False}
-        with open(cache_path, "w", encoding="utf-8") as f:
-            json.dump(result, f, indent=2)
+        _write_resolution(cache_path, result)
         return result
 
     depth = SLICE_CANDIDATE_DEPTH[slice_label]
@@ -326,10 +408,13 @@ def resolve_archetype(
         hits = [s for s in seqs
                 if _max_order_fingerprint(s.get("abilities") or []) == target_fp
                 and s.get("matches", 0) >= MIN_PLAYER_SEQUENCE_MATCHES]
+        all_matches = sum(s.get("matches", 0) for s in seqs)
+        if all_matches and sum(h.get("matches", 0) for h in hits) < MIN_ACCOUNT_FINGERPRINT_SHARE * all_matches:
+            hits = []  # mostly plays something else: its item stats would be too
         return aid, hits
 
-    # 4 workers stays well under Cloudflare's 200/min IP cap when paired
-    # with the natural ~250ms response time.
+    # Requests go through the shared pacer (L3), so the worker count only
+    # overlaps latency; it can't push the pool past the 200/min IP cap.
     with ThreadPoolExecutor(max_workers=candidate_workers) as pool:
         futs = {pool.submit(_check_account, c): c for c in candidates}
         for i, fut in enumerate(as_completed(futs), 1):
@@ -350,10 +435,19 @@ def resolve_archetype(
     # is a list query — the API joins them into "matches involving any
     # of these accounts" which is the right scope for the bundle.
     items = _account_items(hero_id, matching_accounts, bounds_qs, badge)
-    picks = _select_items(items, category_bands)
+    picks = _select_items(items, category_bands, patch_id)
+    if not picks:
+        status = "no_match"
+    elif total_matches < MIN_FINGERPRINT_MATCHES:
+        status = "thin"
+    else:
+        status = "resolved"
 
     result = {
         "schema": RESOLUTION_SCHEMA,
+        "status": status,
+        "final": closed,
+        "window": window,
         "fingerprint": list(target_fp),
         "patch_id": patch_id,
         "hero_id": hero_id,
@@ -365,13 +459,11 @@ def resolve_archetype(
         "total_wins_in_fingerprint": total_wins,
         "mean_win_rate_in_fingerprint": round(total_wins / total_matches, 4) if total_matches else None,
         "items": picks,
-        "classic_items": _select_classic_items(items),
+        "classic_items": _select_classic_items(items, patch_id),
         "resolved_at_unix": int(time.time()),
         "from_cache": False,
     }
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(cache_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=2)
+    _write_resolution(cache_path, result)
     return result
 
 
@@ -462,7 +554,7 @@ def _bulk(patch_id: str, use_cache: bool = True, verbose: bool = True,
     # (patch, hero, slice, fingerprint) and committed to the repo, so this
     # only reads local files — no API calls, runs in well under a second.
     outstanding = [j for j in jobs
-                   if not _is_current(_read_resolution(_cache_path(patch_id, j[0], j[1], j[2])))]
+                   if not _is_current(_read_resolution(_cache_path(patch_id, j[0], j[1], j[2])), patch_id)]
     print(f"  {len(jobs)} match-only archetypes across all heroes / slices "
           f"({len(jobs) - len(outstanding)} already resolved, "
           f"{len(outstanding)} outstanding)")
@@ -480,6 +572,7 @@ def _bulk(patch_id: str, use_cache: bool = True, verbose: bool = True,
             if verbose:
                 cache_flag = "C" if result.get("from_cache") else "N"
                 print(f"  [{i:>4}/{len(jobs)}] [{cache_flag}] hero={hid} slice={slice_label} "
+                      f"{status_of(result)}{'' if result.get('final') else ' (provisional)'} "
                       f"matched={result['matching_account_count']} "
                       f"matches={result['total_matches_in_fingerprint']} "
                       f"({time.time()-t0:.1f}s)")
@@ -491,7 +584,7 @@ def _bulk(patch_id: str, use_cache: bool = True, verbose: bool = True,
     # outstanding, and the caller uses this to decide whether another pass
     # is needed.
     still = [j for j in jobs
-             if not _is_current(_read_resolution(_cache_path(patch_id, j[0], j[1], j[2])))]
+             if not _is_current(_read_resolution(_cache_path(patch_id, j[0], j[1], j[2])), patch_id)]
     print(f"\nDone in {time.time()-t0:.1f}s — {len(still)} still outstanding")
     print(f"OUTSTANDING={len(still)}")
     return len(still)
