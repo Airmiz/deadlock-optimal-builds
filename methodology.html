@@ -631,30 +631,41 @@ $$
 </div>
 
 <h2 id="counters">14. Counter-pick panel</h2>
-<p>For every (hero, enemy_hero) pair, we pull <code>/v1/analytics/item-stats?hero_id=X&amp;enemy_hero_ids=Y</code> and compute, per item, the win-rate delta against the no-enemy-filter baseline:</p>
+<p>For every (hero, enemy_hero) pair, we pull <code>/v1/analytics/item-stats?hero_id=X&amp;enemy_hero_ids=Y</code> (Phantom+) and compare it with the same hero's item stats without the enemy filter. Two separate things come out of that comparison.</p>
+
+<h3>The matchup itself</h3>
+<p>How the hero does against that enemy, compared with how it does in general. Each side is pooled over the upgrades present in both files, weighted by matches:</p>
 <div class="eq">
 $$
-\Delta_{i, h, e} = \mathrm{WR}(i \mid \text{hero}=h, \text{enemy}=e) - \mathrm{WR}(i \mid \text{hero}=h)
+M_{h, e} = \mathrm{WR}(\text{pool} \mid h, \text{enemy}=e) - \mathrm{WR}(\text{pool} \mid h)
 $$
 </div>
-<p>Positive delta = item works <em>better</em> than usual when enemy $e$ is on the field.</p>
+<p>This is what the <strong>Matchup Matrix</strong> cells and the <strong>Easiest / Hardest matchups</strong> lists show.</p>
+
+<h3>Per-item counter signal</h3>
+<p>An item's edge against that enemy, beyond its usual edge, with the matchup's own effect taken out:</p>
+<div class="eq">
+$$
+\Delta_{i, h, e} = \big(\mathrm{WR}(i \mid h, e) - \mathrm{WR}(\text{pool} \mid h, e)\big) - \big(\mathrm{WR}(i \mid h) - \mathrm{WR}(\text{pool} \mid h)\big)
+$$
+</div>
+<p>Positive delta = item does <em>better</em> than usual when enemy $e$ is on the field. Without the pool terms, a hard matchup lowers every item's delta together. Most pairs then had all their items on one side, and summing a pair's items gave about 12× the matchup gap instead of anything item-specific.</p>
 
 <h3>Aggregating across selected enemies</h3>
-<p>When the user selects multiple enemies $\{e_1, e_2, \ldots, e_k\}$ in the panel, the page sums per-item deltas:</p>
+<p>When the user selects enemies $S = \{e_1, \ldots, e_k\}$, the page sums each item's confidence-weighted score over them and ranks by it. The Δpp column shows the summed $\Delta$:</p>
 <div class="eq">
 $$
-\text{matchup\_score}_{i, h, S} = \sum_{e \in S} \Delta_{i, h, e}
+\text{score}_{i, h, S} = \sum_{e \in S} \Delta_{i, h, e} \cdot \min\!\Big(1, \tfrac{n_{\text{vs}}}{300}\Big) \cdot \min\!\Big(1, \tfrac{n_{\text{base}}}{500}\Big)
 $$
 </div>
-<p>Top items by positive matchup_score are the buy recommendations; bottom items are the avoid recommendations.</p>
 
 <h3>Filters (so the signal isn't noise)</h3>
 <ul>
-  <li>$n_{\text{vs}} \ge 100$ matches in the matchup-specific slice</li>
-  <li>$n_{\text{baseline}} \ge 200$</li>
-  <li>$|\Delta| \ge 0.4\text{pp}$</li>
-  <li>Top 12 stored per pair, ranked by $|\Delta|$</li>
+  <li>$n_{\text{vs}} \ge 25$ and $n_{\text{base}} \ge 50$ (anything thinner is noise; the confidence weight handles the rest)</li>
+  <li>a weighted score of at least 0.05 in size</li>
+  <li>the top 12 stored per pair, ranked by the size of the weighted score</li>
 </ul>
+<p>The example below predates this change: its Δpp values still include the matchup effect.</p>
 
 <div class="callout example">
   <strong>Shiv vs Lash counter signals (high MMR).</strong>

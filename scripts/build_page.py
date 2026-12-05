@@ -2211,28 +2211,28 @@ HTML = """<!doctype html>
 
   function renderMatrix() {
     const main = document.getElementById('main');
-    const counters = activePatch.counters || {};
+    const matchups = activePatch.matchups || {};
     const heroes = [...activePatch.heroes].sort((a,b) => a.name.localeCompare(b.name));
-    const itemsDict = activePatch.items_dict || {};
-    if (Object.keys(counters).length === 0) {
+    if (Object.keys(matchups).length === 0) {
       main.innerHTML = `<div class="empty-state"><p>No matchup data on this patch yet.</p>
         <p style="font-size:13px;margin-top:8px">The matchup matrix needs the counter-pick data fetched per (hero, enemy) pair. ${escHtml(activePatch.title)} is too new for that yet${patchIds.length > 1 ? ' — switch to the other patch in the header to see the matrix' : ''}.</p></div>`;
       return;
     }
 
-    // Per-(hero,enemy) aggregate signal: sum of all delta_pp values
+    // Per-(hero, enemy) matchup: the hero's win rate against that enemy
+    // minus its win rate overall, in pp (patch.matchups, computed in
+    // build_page_data.compute_counters_for_patch). Summing the counter-item
+    // deltas doesn't rank matchups: those are net of the matchup by design.
     const signal = {};
     let maxAbs = 1;
     for (const h of heroes) {
-      const hList = counters[h.id] || counters[String(h.id)] || {};
       signal[h.id] = {};
       for (const e of heroes) {
         if (e.id === h.id) continue;
-        const list = hList[e.id] || hList[String(e.id)];
-        if (!list) continue;
-        const s = list.reduce((acc, c) => acc + (c.delta_pp || 0), 0);
-        signal[h.id][e.id] = s;
-        if (Math.abs(s) > maxAbs) maxAbs = Math.abs(s);
+        const m = matchupFor(h.id, e.id);
+        if (!m) continue;
+        signal[h.id][e.id] = m.delta_pp;
+        if (Math.abs(m.delta_pp) > maxAbs) maxAbs = Math.abs(m.delta_pp);
       }
     }
 
@@ -2272,7 +2272,7 @@ HTML = """<!doctype html>
         } else {
           cellsHtml.push(`<div class="matrix-cell" style="${cellColor(s)}"
             data-jump-hero="${h.id}" data-jump-enemy="${e.id}" role="button" tabindex="-1"
-            title="${escAttr(h.name)} vs ${escAttr(e.name)}: ${s > 0 ? '+' : ''}${s.toFixed(1)}pp">${s > 0 ? '+' : ''}${s.toFixed(0)}</div>`);
+            title="${escAttr(h.name)} vs ${escAttr(e.name)}: ${s > 0 ? '+' : ''}${s.toFixed(1)}pp win rate vs ${escAttr(h.name)}'s usual">${s > 0 ? '+' : ''}${s.toFixed(0)}</div>`);
         }
       }
     }
@@ -2282,10 +2282,10 @@ HTML = """<!doctype html>
       <div class="matrix-container">
         <h3 style="margin-top:0">Hero Matchup Matrix — ${escHtml(activePatch.title)}</h3>
         <div class="matrix-intro">
-          Each cell is the <strong>aggregate matchup signal</strong> for (your hero) vs (enemy hero):
-          sum of per-item win-rate deltas across the cached counter data.
-          <span style="color:var(--good)">Green</span> = your hero generally wins this matchup;
-          <span style="color:var(--bad)">red</span> = you struggle vs them.
+          Each cell is <strong>how (your hero) does against (enemy hero)</strong>: its win rate in
+          matches against that enemy minus its win rate overall, in percentage points, at Phantom+.
+          <span style="color:var(--good)">Green</span> = your hero wins this matchup more often than usual;
+          <span style="color:var(--bad)">red</span> = less often.
           Click any cell to switch to detail view with that hero selected and the enemy pre-added to the counter panel.
           Click a row label or column header to jump to that hero's detail view.
         </div>
@@ -2490,10 +2490,11 @@ HTML = """<!doctype html>
       <section>
         <h3>Matchup Counter Picks</h3>
         <div class="summary-line">
-          Click enemy heroes you'll be facing — the panel below ranks items by their
-          aggregated win-rate delta vs the baseline build for those matchups.
-          <strong style="color:var(--good)">Green</strong> = buy this when facing them,
-          <strong style="color:var(--bad)">red</strong> = these items underperform vs them.
+          The lists show how this hero does against each enemy compared with its usual win rate (Phantom+).
+          Click enemy heroes you'll be facing to rank items by how much better or worse they do against
+          those enemies than they usually do, with the matchup's own difficulty taken out.
+          <strong style="color:var(--good)">Green</strong> = worth more than usual when facing them,
+          <strong style="color:var(--bad)">red</strong> = worth less.
         </div>
         ${renderCounterPanel(h)}
       </section>
@@ -3065,22 +3066,22 @@ HTML = """<!doctype html>
     `;
   }
 
-  // Per-enemy aggregate matchup signal — sum of all positive deltas minus
-  // sum of negative deltas. Positive = your hero wins this matchup; negative
-  // = you struggle vs them.
-  function aggregateMatchupSignal(counterList) {
-    if (!counterList) return 0;
-    return counterList.reduce((acc, c) => acc + (c.delta_pp || 0), 0);
+  // The hero-vs-enemy matchup (patch.matchups): win rate against that
+  // enemy minus win rate overall, in pp. Positive = this hero does better
+  // than usual against them. null where there's no counter data for the pair.
+  function matchupFor(heroId, enemyId) {
+    const row = (activePatch.matchups || {})[heroId] || (activePatch.matchups || {})[String(heroId)];
+    const m = row && (row[enemyId] || row[String(enemyId)]);
+    return m && m.delta_pp != null ? m : null;
   }
 
-  function renderMatchupRankings(hero, counters) {
+  function renderMatchupRankings(hero) {
     const ranked = [];
     for (const e of activePatch.heroes) {
       if (e.id === hero.id) continue;
-      const list = counters[e.id] || counters[String(e.id)];
-      if (!list || list.length === 0) continue;
-      const signal = aggregateMatchupSignal(list);
-      ranked.push({ enemy: e, signal });
+      const m = matchupFor(hero.id, e.id);
+      if (!m) continue;
+      ranked.push({ enemy: e, signal: m.delta_pp });
     }
     if (ranked.length < 4) return '';
     ranked.sort((a, b) => b.signal - a.signal);
@@ -3117,7 +3118,7 @@ HTML = """<!doctype html>
     }
     const key = counterKey(hero.id);
     const selected = counterEnemiesByHero[key] || new Set();
-    const matchupSection = renderMatchupRankings(hero, counters);
+    const matchupSection = renderMatchupRankings(hero);
 
     // Render enemy hero grid (every playable hero except this one)
     const enemyGrid = activePatch.heroes
@@ -3188,18 +3189,21 @@ HTML = """<!doctype html>
       aggregated = `
         <div class="counter-results">
           <div class="buy">
-            <h4>↑ Buy these vs this enemy lineup</h4>
+            <h4>↑ Worth more than usual vs this lineup</h4>
             ${positives.length ? positives.map(r => renderRow(r, 'pos')).join('') : '<div class="counter-empty">No positive deltas in selected matchups.</div>'}
           </div>
           <div class="avoid">
-            <h4>↓ Avoid / sell these vs this lineup</h4>
+            <h4>↓ Worth less than usual vs this lineup</h4>
             ${negatives.length ? negatives.map(r => renderRow(r, 'neg')).join('') : '<div class="counter-empty">No negative deltas in selected matchups.</div>'}
           </div>
         </div>
         <div class="counter-summary">
           Aggregated across ${selected.size} selected enemy hero${selected.size === 1 ? '' : 'es'}.
-          Δpp = sum of (WR vs that enemy) − (baseline WR) across the listed matchups.
-          Each item must have at least 100 matches in the matchup-specific slice and 200 in the baseline to surface.
+          Δpp is each item's edge against that enemy beyond its usual edge, summed over the selected enemies:
+          (item WR vs enemy − all items' WR vs enemy) − (item WR overall − all items' WR overall).
+          How the matchup itself goes is taken out, so a hard matchup doesn't make every item look bad.
+          Items need at least 25 matches against that enemy and 50 overall. Thinner samples count for less
+          (full weight from 300 and 500 matches), and the lists are ranked by that weighted score.
         </div>
       `;
     }
