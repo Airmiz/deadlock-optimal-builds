@@ -108,11 +108,19 @@ MIN_ACCOUNT_FINGERPRINT_SHARE = 0.5
 MIN_FINGERPRINT_MATCHES = 30
 # How long a thin or empty result on the live patch stands before the next sweep.
 RETRY_AFTER_S = 2 * 86400
+# Transient server errors. One of these on a single account check used to
+# abort the whole archetype and waste the requests it had already made (C1).
+# They are retried with a backoff in the calling worker only; unlike the
+# rate-limit codes they don't push back every other request's pace.
+_TRANSIENT_5XX = frozenset({500, 502, 504})
+# Version of the account filter (_account_hits) that chose a file's
+# matching_accounts; files without it predate the X3 filters.
+ACCOUNT_FILTER = 1
 
 
 def _api_get(url: str, retries: int = 3, backoff: float = 8.0) -> object:
-    """JSON GET through the shared pacer, with backoff on Cloudflare 403/429
-    and load-shed 503s.
+    """JSON GET through the shared pacer, with backoff on Cloudflare 403/429,
+    load-shed 503s and transient 500/502/504s.
 
     Every failure raises: a non-2xx answer, a timeout, a body that isn't JSON.
     An empty answer looks like "this player doesn't match", and the result
@@ -127,9 +135,14 @@ def _api_get(url: str, retries: int = 3, backoff: float = 8.0) -> object:
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            if e.code not in _RETRIABLE_HTTP or attempt == retries - 1:
+            if attempt == retries - 1:
                 raise
-            _pace_penalty(time.monotonic() + max(backoff * (attempt + 1), _retry_after_s(e)))
+            if e.code in _RETRIABLE_HTTP:
+                _pace_penalty(time.monotonic() + max(backoff * (attempt + 1), _retry_after_s(e)))
+            elif e.code in _TRANSIENT_5XX:
+                time.sleep(backoff * (attempt + 1))
+            else:
+                raise
         except (urllib.error.URLError, TimeoutError, OSError, ValueError):
             if attempt == retries - 1:
                 raise
@@ -186,6 +199,58 @@ def _account_sequences(hero_id: int, account_id: int, bounds_qs: str,
         "&min_matches=1"
     )
     return _api_get(url) or []
+
+
+def _account_hits(hero_id: int, account_id: int, bounds_qs: str,
+                  badge: int | None, target_fp: tuple[int, ...]) -> list[dict]:
+    """The account's ability sequences that count toward this fingerprint,
+    or [] when the account doesn't count.
+
+    Two filters (stats X3): a sequence needs MIN_PLAYER_SEQUENCE_MATCHES, and
+    the account only counts when this order is at least
+    MIN_ACCOUNT_FINGERPRINT_SHARE of its matches on the hero in the window,
+    because the item query aggregates all of them.
+    """
+    seqs = _account_sequences(hero_id, account_id, bounds_qs, badge)
+    hits = [s for s in seqs
+            if _max_order_fingerprint(s.get("abilities") or []) == target_fp
+            and s.get("matches", 0) >= MIN_PLAYER_SEQUENCE_MATCHES]
+    all_matches = sum(s.get("matches", 0) for s in seqs)
+    if all_matches and sum(h.get("matches", 0) for h in hits) < MIN_ACCOUNT_FINGERPRINT_SHARE * all_matches:
+        return []  # mostly plays something else: its item stats would be too
+    return hits
+
+
+def _filter_accounts(hero_id: int, accounts: list[int], bounds_qs: str,
+                     badge: int | None, target_fp: tuple[int, ...],
+                     workers: int = 4, verbose: bool = False) -> tuple[list[int], int, int]:
+    """(matching accounts in input order, their fingerprint matches, wins).
+
+    One sequence request per account. Requests go through the shared pacer
+    (L3), so the worker count only overlaps latency; it can't push the pool
+    past the 200/min IP cap. _api_get raises on failure, and so does this.
+    """
+    hits_of: dict[int, list[dict]] = {}
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(_account_hits, hero_id, a, bounds_qs, badge, target_fp): a
+                for a in accounts}
+        for i, fut in enumerate(as_completed(futs), 1):
+            hits_of[futs[fut]] = fut.result()
+            if verbose and (i % 100 == 0 or i == len(accounts)):
+                matched = sum(1 for h in hits_of.values() if h)
+                print(f"    {i}/{len(accounts)} checked  matched={matched}  "
+                      f"({time.time()-t0:.1f}s)")
+    matching = [a for a in accounts if hits_of.get(a)]
+    total_matches = sum(h.get("matches", 0) for a in matching for h in hits_of[a])
+    total_wins = sum(h.get("wins", 0) for a in matching for h in hits_of[a])
+    return matching, total_matches, total_wins
+
+
+def _status_for(picks: list, total_matches: int) -> str:
+    if not picks:
+        return "no_match"
+    return "thin" if total_matches < MIN_FINGERPRINT_MATCHES else "resolved"
 
 
 def _account_items(hero_id: int, account_ids: list[int], bounds_qs: str,
@@ -378,12 +443,34 @@ def resolve_archetype(
     badge = SLICE_BADGE[slice_label]
 
     if work == "repick":
-        # The accounts stand and only the items change. _api_get raises on
-        # any failure, so an empty answer is the API's real one.
-        stats = _account_items(hero_id, cached["matching_accounts"], bounds_qs, badge)
+        # No new candidate scan: the stored accounts are re-checked and the
+        # items picked again. _api_get raises on any failure, so an empty
+        # answer is the API's real one.
+        accounts = list(cached.get("matching_accounts") or [])
+        refiltered = {}
+        if accounts and (cached.get("account_filter") != ACCOUNT_FILTER
+                         or cached.get("window") != window):
+            # Accounts chosen before the X3 filters, or over another window
+            # (the patch has closed since): re-check each one, so the shown
+            # build and its totals obey the same rules as a fresh sweep (C3).
+            # One request per stored account, usually tens.
+            accounts, total_matches, total_wins = _filter_accounts(
+                hero_id, accounts, bounds_qs, badge, tuple(fingerprint),
+                candidate_workers, verbose)
+            refiltered = {
+                "matching_accounts": accounts,
+                "matching_account_count": len(accounts),
+                "total_matches_in_fingerprint": total_matches,
+                "total_wins_in_fingerprint": total_wins,
+                "mean_win_rate_in_fingerprint": (round(total_wins / total_matches, 4)
+                                                 if total_matches else None),
+            }
+        stats = _account_items(hero_id, accounts, bounds_qs, badge)
         items = _select_items(stats, category_bands, patch_id)
-        status = status_of(cached) if items else "no_match"
-        result = {**cached, "schema": RESOLUTION_SCHEMA, "status": status,
+        status = (_status_for(items, refiltered["total_matches_in_fingerprint"]) if refiltered
+                  else status_of(cached) if items else "no_match")
+        result = {**cached, **refiltered, "account_filter": ACCOUNT_FILTER,
+                  "schema": RESOLUTION_SCHEMA, "status": status,
                   "final": closed, "window": window, "items": items,
                   # Schema 1 picked items by the classic rules, so its items
                   # are the classic build; every later schema is recomputed.
@@ -410,35 +497,8 @@ def resolve_archetype(
         print(f"  {len(candidates)} unique candidates ({len(matches_candidates)} by matches, "
               f"{len(winrate_candidates)} by winrate)")
 
-    matching_accounts: list[int] = []
-    total_matches = 0
-    total_wins = 0
-    t0 = time.time()
-
-    def _check_account(aid: int) -> tuple[int, list[dict]]:
-        seqs = _account_sequences(hero_id, aid, bounds_qs, badge)
-        hits = [s for s in seqs
-                if _max_order_fingerprint(s.get("abilities") or []) == target_fp
-                and s.get("matches", 0) >= MIN_PLAYER_SEQUENCE_MATCHES]
-        all_matches = sum(s.get("matches", 0) for s in seqs)
-        if all_matches and sum(h.get("matches", 0) for h in hits) < MIN_ACCOUNT_FINGERPRINT_SHARE * all_matches:
-            hits = []  # mostly plays something else: its item stats would be too
-        return aid, hits
-
-    # Requests go through the shared pacer (L3), so the worker count only
-    # overlaps latency; it can't push the pool past the 200/min IP cap.
-    with ThreadPoolExecutor(max_workers=candidate_workers) as pool:
-        futs = {pool.submit(_check_account, c): c for c in candidates}
-        for i, fut in enumerate(as_completed(futs), 1):
-            aid, hits = fut.result()
-            if hits:
-                matching_accounts.append(aid)
-                for h in hits:
-                    total_matches += h.get("matches", 0)
-                    total_wins += h.get("wins", 0)
-            if verbose and (i % 100 == 0 or i == len(candidates)):
-                print(f"    {i}/{len(candidates)} checked  matched={len(matching_accounts)}  "
-                      f"({time.time()-t0:.1f}s)")
+    matching_accounts, total_matches, total_wins = _filter_accounts(
+        hero_id, candidates, bounds_qs, badge, target_fp, candidate_workers, verbose)
 
     if verbose:
         print(f"  {len(matching_accounts)} accounts contribute to this archetype")
@@ -448,12 +508,7 @@ def resolve_archetype(
     # of these accounts" which is the right scope for the bundle.
     items = _account_items(hero_id, matching_accounts, bounds_qs, badge)
     picks = _select_items(items, category_bands, patch_id)
-    if not picks:
-        status = "no_match"
-    elif total_matches < MIN_FINGERPRINT_MATCHES:
-        status = "thin"
-    else:
-        status = "resolved"
+    status = _status_for(picks, total_matches)
 
     result = {
         "schema": RESOLUTION_SCHEMA,
@@ -467,6 +522,7 @@ def resolve_archetype(
         "candidates_scanned": len(candidates),
         "matching_accounts": matching_accounts,
         "matching_account_count": len(matching_accounts),
+        "account_filter": ACCOUNT_FILTER,
         "total_matches_in_fingerprint": total_matches,
         "total_wins_in_fingerprint": total_wins,
         "mean_win_rate_in_fingerprint": round(total_wins / total_matches, 4) if total_matches else None,
