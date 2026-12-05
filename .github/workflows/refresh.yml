@@ -170,19 +170,20 @@ jobs:
           # One patch's full pass. A subshell with explicit && chaining:
           # errexit is ignored inside a function called from `if !`, so the
           # chain is what stops a pass at its first failing script.
-          # $2 = "backfill": a fetch cut short (typically the hourly API cap
-          # tripping the circuit breaker) still rebuilds the hero JSONs from
-          # what is cached, so a spec bump reaches the reference tab on the
-          # first run; the fetch resumes next run from its window manifest.
+          # $2 = "backfill": the hero JSONs are rebuilt only once every
+          # cached analytics file is on the patch's final window (C2). Until
+          # then (the counters' per-run cap; a fetch cut short by the hourly
+          # API cap fails the pass before this) the committed JSONs stand:
+          # older, but each built from one window. The fetch resumes next run
+          # from its window manifest.
           refresh_patch() (
             export PATCH_ID="$1"
-            fetched=0
             python3 -u scripts/batch_fetch.py &&
             python3 -u scripts/batch_fetch_builds.py &&
-            python3 -u scripts/batch_fetch_counters.py || fetched=$?
-            if [ "$fetched" -ne 0 ]; then
-              [ "${2:-}" = backfill ] || exit "$fetched"
-              echo "::warning::Fetching for $1 stopped early (exit $fetched); rebuilding from the cached data"
+            python3 -u scripts/batch_fetch_counters.py || exit
+            if [ "${2:-}" = backfill ] && ! python3 -c 'import sys; sys.path.insert(0, "scripts"); from _paths import cache_on_final_window; sys.exit(0 if cache_on_final_window(sys.argv[1]) else 1)' "$1"; then
+              echo "::warning::Keeping the committed hero JSONs for $1: its cache is not all on the final window yet, so a rebuild would mix windows. The backfill resumes next run."
+              exit 0
             fi
             python3 -u scripts/run_all_heroes.py &&
             # The same data under the old 16-item rules, for the page's flip.

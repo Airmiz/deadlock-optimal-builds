@@ -141,14 +141,24 @@ def _page_inputs_complete(patch_id: str) -> bool:
     n_counters = sum(1 for p in counters.glob("*.json") if p.name != WINDOWS_FILE)
     if n_counters < n * (n - 1):
         return False
-    # A closed patch is only complete once every file was re-fetched for its
-    # full, bounded window (files from its live runs stop early).
-    if PATCH_REGISTRY.get(patch_id, {}).get("max_ts"):
-        expected = patch_window(patch_id)
-        return (windows_complete(CACHE / patch_id, expected, "hero_stats_*.json")
-                and windows_complete(CACHE / patch_id / "hero_data", expected)
-                and windows_complete(counters, expected))
-    return True
+    return cache_on_final_window(patch_id)
+
+
+def cache_on_final_window(patch_id: str) -> bool:
+    """Was every analytics file of a closed patch re-fetched for its full,
+    bounded window? (Files from its live runs stop early.) An empty folder
+    doesn't count as done. Always true for the live patch, whose window is
+    open. The refresh only rebuilds a closed patch's hero JSONs once this
+    holds, so one hero can't mix windows (C2).
+    """
+    if not PATCH_REGISTRY.get(patch_id, {}).get("max_ts"):
+        return True
+    expected = patch_window(patch_id)
+    pc = CACHE / patch_id
+    return all(any(p.name != WINDOWS_FILE for p in d.glob(pattern))
+               and windows_complete(d, expected, pattern)
+               for d, pattern in ((pc, "hero_stats_*.json"), (pc / "hero_data", "*.json"),
+                                  (pc / "counters", "*.json")))
 
 
 # The page opens on Phantom+ (`mmrSlice = 'high'` in build_page.py), so a patch
