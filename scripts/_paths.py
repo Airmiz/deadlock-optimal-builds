@@ -102,22 +102,75 @@ def _page_inputs_complete(patch_id: str) -> bool:
     return sum(1 for _ in (CACHE / patch_id / "counters").glob("*.json")) >= n * (n - 1)
 
 
+# The page opens on Phantom+ (`mmrSlice = 'high'` in build_page.py), so a patch
+# is only worth a tab if that slice has a build for most of the roster. Gating
+# on all-MMR match counts instead shipped tabs where all 44 heroes read
+# "No build available": all-MMR crosses any threshold long before Phantom+
+# (≈2% of matches) clears the optimizer's per-item sample floor.
+SHIP_SLICE = "high_mmr"
+SHIP_MIN_COVERAGE = 0.8
+
+
+def ship_coverage(patch_id: str) -> float:
+    """Share of the patch's committed hero JSONs whose Phantom+ recommended
+    (synergy ILP) build has any items. 0.0 when the patch has no hero JSONs."""
+    files = list((ROOT / "heroes" / patch_id).glob("*_build.json"))
+    if not files:
+        return 0.0
+    built = 0
+    for hero_file in files:
+        try:
+            with open(hero_file, encoding="utf-8") as f:
+                items = json.load(f).get("items", {})
+        except (OSError, ValueError):
+            continue
+        if ((items.get(SHIP_SLICE) or {}).get("synergy_ilp") or {}).get("picks"):
+            built += 1
+    return built / len(files)
+
+
+def is_shippable(patch_id: str) -> bool:
+    return ship_coverage(patch_id) >= SHIP_MIN_COVERAGE
+
+
+def page_patches(ordered_newest_first: list[str]) -> tuple[str | None, str | None]:
+    """(current, reference): the two patches the page ships.
+
+    The current tab is the newest shippable patch, and the reference tab the
+    next older shippable one. A short-lived patch (a hotfix split off by
+    detect_patches, live for a few hours) is skipped rather than shipped
+    empty. When nothing qualifies, current is None and the caller falls back.
+    build_page_data.py and patches_to_refresh() both call this, so the
+    refresh backfills exactly the patches the page is going to show.
+    """
+    shippable = [pid for pid in ordered_newest_first if is_shippable(pid)]
+    return (shippable[0] if shippable else None,
+            shippable[1] if len(shippable) > 1 else None)
+
+
 def patches_to_refresh() -> list[str]:
     """Patches the scheduled refresh should process, the live one last so the
     cache/ root mirrors end up on it.
 
-    Normally that's just the live patch. The page also ships the patch before
-    it, which already has its data from its time as the live patch, unless it
-    opened and closed while the pipeline was down or between two runs, or
-    closed before its matchups had all been fetched. Backfill it in those cases
-    so the page's reference tab isn't left with missing data. Closed patches
-    are cached forever, so this is a one-off cost.
+    Normally that's just the live patch. The page also ships older patches
+    (see page_patches), which already have their data from their time as the
+    live patch, unless they opened and closed while the pipeline was down or
+    between two runs, or closed before their matchups had all been fetched.
+    Backfill those so no shipped tab is left with missing data. Closed patches
+    are cached forever, so this is a one-off cost. The patch just before the
+    live one is also backfilled when it has never been processed at all, since
+    without hero JSONs page_patches can't judge it.
     """
     out = [ACTIVE_PATCH_ID]
+    newest_first = list(reversed(PATCH_IDS_BY_AGE))
+    wanted = [pid for pid in page_patches(newest_first) if pid]
     if len(PATCH_IDS_BY_AGE) > 1:
         previous = PATCH_IDS_BY_AGE[-2]
-        if not _page_inputs_complete(previous):
-            out.insert(0, previous)
+        if not any((ROOT / "heroes" / previous).glob("*_build.json")):
+            wanted.append(previous)
+    for pid in dict.fromkeys(wanted):  # newest first, deduped
+        if pid != ACTIVE_PATCH_ID and not _page_inputs_complete(pid):
+            out.insert(0, pid)
     return out
 
 

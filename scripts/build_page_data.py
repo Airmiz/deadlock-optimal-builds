@@ -1570,11 +1570,15 @@ def main() -> None:
     print(f"Patch folders on disk: {ordered}")
 
     # A brand-new patch has almost no matches for its first hours: shipping
-    # it as the only patch would mean a page of empty builds and every
-    # high-MMR tab disabled. So walk newest-first and take the first patch
-    # with enough data to render; the next run switches automatically once
-    # the new patch crosses the line. Threshold = 100K total all-MMR matches
-    # across the roster (≈3K/hero), enough for the ILP to fill most heroes.
+    # it would mean a page of empty builds. So ship the newest patch whose
+    # Phantom+ slice (the one the page opens on) has a build for most heroes,
+    # and the next older such patch as the reference; the next run switches
+    # automatically once the new patch qualifies. _paths.page_patches holds
+    # the rule, so the refresh backfills the same patches the page ships.
+    # The all-MMR threshold below is only the fallback for when no patch
+    # qualifies at all (e.g. right after a ranked reset).
+    from _paths import page_patches
+    ship_current, ship_reference = page_patches(ordered)
     DATA_RICH_THRESHOLD = 100_000
 
     def _patch_total_matches(p):
@@ -1591,7 +1595,14 @@ def main() -> None:
             shipped = json.load(f)
         chosen = shipped["default_patch"]
         classic_patches = list(shipped["patches"])
-    for pid in classic_patches or ordered:
+    if not CLASSIC and ship_current:
+        payload = build_patch_payload(ship_current)
+        if payload:
+            payloads[ship_current] = payload
+            chosen = ship_current
+    # Classic mode builds every patch the main page ships. Otherwise this is
+    # the fallback walk, run only when no patch passed the Phantom+ rule.
+    for pid in ((classic_patches or ordered) if CLASSIC else [] if chosen else ordered):
         payload = build_patch_payload(pid)
         if not payload:
             continue
@@ -1607,7 +1618,8 @@ def main() -> None:
     if chosen is None and payloads:
         chosen = next(iter(payloads))  # nothing qualified; ship the newest anyway
     if not CLASSIC and chosen and chosen != (ordered[0] if ordered else None):
-        print(f"  showing {chosen} until {ordered[0]} accumulates enough matches")
+        print(f"  showing {chosen} until {ordered[0]} has a Phantom+ build "
+              f"for most heroes")
 
     # Ship the current patch PLUS the one before it, as a deeper-sample
     # reference. A patch is only days old for most of its life, and after a
@@ -1616,9 +1628,14 @@ def main() -> None:
     # newest numbers are the most relevant but the least settled. Two tabs
     # let a reader cross-check a noisy current-patch build against a
     # settled one instead of having to trust a small sample.
+    # Only a patch with Phantom+ builds qualifies: an empty reference tab is
+    # worse than none.
     reference = None
     if chosen and not CLASSIC:
-        for pid in ordered[ordered.index(chosen) + 1:]:
+        candidates = ([ship_reference] if chosen == ship_current and ship_reference
+                      else [pid for pid in ordered[ordered.index(chosen) + 1:]
+                            if pid == ship_current])
+        for pid in candidates:
             payload = payloads.get(pid) or build_patch_payload(pid)
             if payload:
                 payloads[pid] = payload
@@ -1626,6 +1643,8 @@ def main() -> None:
                 print(f"  reference patch: {pid} "
                       f"({_patch_total_matches(payload):,} matches)")
                 break
+        if reference is None:
+            print("  no older patch has Phantom+ builds; shipping no reference tab")
     # Everything older stays on disk (and still feeds the imbue fallback
     # below) but is not shipped.
     if not CLASSIC:

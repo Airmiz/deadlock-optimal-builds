@@ -1574,17 +1574,22 @@ HTML = """<!doctype html>
   if (patchIds.length < 2) {
     patchToggle.style.display = 'none';
   } else {
+    const patchMatches = p => (p.heroes || []).reduce((s, h) => s + ((h.mmr && h.mmr.all && h.mmr.all.matches) || 0), 0);
+    const currentMatches = patchMatches(DATA.patches[patchIds[0]]);
     patchToggle.innerHTML = patchIds.map((pid, i) => {
       const p = DATA.patches[pid];
       const cls = pid === activePatchId ? 'active' : '';
-      const n = (p.heroes || []).reduce((s, h) => s + ((h.mmr && h.mmr.all && h.mmr.all.matches) || 0), 0);
+      const n = patchMatches(p);
       const nStr = n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n / 1000) + 'K';
       // The older tab is kept deliberately: a just-released patch has the
       // most relevant numbers but the smallest sample, so the previous one
       // is there to sanity-check a noisy build against a settled sample.
+      // Only claim the fuller sample when the numbers actually say so.
       const tip = i === 0
         ? `${p.title} — current patch · ${nStr} matches`
-        : `${p.title} — previous patch, fuller sample (${nStr} matches). Use it to sanity-check thin current-patch numbers.`;
+        : n > currentMatches
+          ? `${p.title} — earlier patch, fuller sample (${nStr} matches). Use it to sanity-check thin current-patch numbers.`
+          : `${p.title} — earlier patch (${nStr} matches), for comparison with the current one.`;
       const tag = i === 0
         ? ' <span style="color:var(--good);font-size:9px;margin-left:3px">NEW</span>'
         : ' <span style="color:var(--text-dim);font-size:9px;margin-left:3px">' + nStr + '</span>';
@@ -1626,27 +1631,34 @@ HTML = """<!doctype html>
   // and the empty-state messaging stay consistent.
   const SLICE_LABELS = { all: 'All MMR', high: 'Phantom+', asc: 'Ascendant+', eter: 'Eternus+' };
 
-  // True if at least one hero on the active patch has data for this slice.
-  // Higher-rank slices are sometimes empty on a freshly-released patch.
+  // True if at least one hero on the active patch has a BUILD for this slice.
+  // Higher-rank slices are sometimes empty on a freshly-released patch, and a
+  // slice can have matches but still no build (every item below the
+  // optimizer's sample floor), so count builds, not matches.
   function patchHasSliceData(slice) {
-    return activePatch.heroes.some(h => (h.mmr[slice] || {}).matches > 0);
+    return activePatch.heroes.some(h => ((h.items_by_slice || {})[slice] || []).length > 0);
   }
 
-  // Auto-fall-back to the next-best slice if the active one has zero data on
-  // this patch. Walks left in the toggle order so e.g. an empty Eternus+ on
-  // a brand-new patch silently becomes Ascendant+, then Phantom+, etc.
-  function effectiveSlice() {
+  // The slice the reader picked. mmrSlice can fall back from it when a patch
+  // has no builds there, and returns to it on a patch that does.
+  let preferredSlice = mmrSlice;
+
+  // The best slice with data at or below `start` in the toggle order, so an
+  // empty Eternus+ on a brand-new patch becomes Ascendant+, then Phantom+, etc.
+  function sliceFrom(start) {
     const order = ['eter', 'asc', 'high', 'all'];
-    if (patchHasSliceData(mmrSlice)) return mmrSlice;
-    const idx = order.indexOf(mmrSlice);
-    for (let i = idx + 1; i < order.length; i++) {
+    for (let i = Math.max(0, order.indexOf(start)); i < order.length; i++) {
       if (patchHasSliceData(order[i])) return order[i];
     }
     return 'all';  // worst case, all-MMR is always populated
   }
+  function effectiveSlice() { return sliceFrom(mmrSlice); }
 
-  // Disable MMR toggle buttons whose slice has no data on the active patch.
+  // Disable MMR toggle buttons whose slice has no data on the active patch,
+  // and move off the selected slice if it is one of them.
   function refreshMmrToggleAvailability() {
+    mmrSlice = sliceFrom(preferredSlice);
+    document.querySelectorAll('#mmr-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mmr === mmrSlice));
     document.querySelectorAll('#mmr-toggle button').forEach(b => {
       const has = patchHasSliceData(b.dataset.mmr);
       b.disabled = !has;
@@ -2621,8 +2633,12 @@ HTML = """<!doctype html>
     situational:    'Used in <30% of top builds — buy when needed',
     stat:           'Stat-derived pick (no community build uses it yet)',
   };
-  const escAttr = s => (s||'').replace(/"/g, '&quot;').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const escHtml = s => (s||'').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // One escaper for text and attribute contexts alike. `&` goes first so the
+  // entities produced after it aren't double-escaped, and both quote kinds are
+  // covered because player-written build names land inside quoted attributes.
+  const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const escAttr = escHtml;
 
   function renderEvent(e) {
     if (e.kind === 'stage') return renderStageRow(e);
@@ -3167,7 +3183,7 @@ HTML = """<!doctype html>
   document.getElementById('mmr-toggle').addEventListener('click', e => {
     if (e.target.tagName !== 'BUTTON') return;
     if (e.target.disabled) return;  // ignore clicks on slices with no data on the active patch
-    mmrSlice = e.target.dataset.mmr;
+    mmrSlice = preferredSlice = e.target.dataset.mmr;
     document.querySelectorAll('#mmr-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mmr === mmrSlice));
     renderHeroGrid();
     renderMain();
@@ -3292,7 +3308,12 @@ HTML = """<!doctype html>
 </html>
 """
 
-html = HTML.replace("__DATA__", DATA_JSON)
+# The payload carries player-written text (build names, item notes) and sits
+# inside an inline <script>, which the HTML parser ends at the first "</script"
+# whatever its type. "<" only ever appears inside JSON strings, where its
+# JSON unicode escape (backslash, u, 003c) decodes back to the same
+# character, so escaping it is lossless.
+html = HTML.replace("__DATA__", DATA_JSON.replace("<", "\\u003c"))
 
 # Cache-bust every `assets/...` reference (icons, images, etc.) by
 # appending ?v=<hash> derived from the page_data payload. Why this is
