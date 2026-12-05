@@ -1068,11 +1068,13 @@ def compact_hero(d: dict, baselines: dict | None = None, archetypes: dict | None
         if res is None or _status_of(res) != "resolved":
             return None
         stored = res.get("items") or []
+        # Only schema-1 files hold classic 16-item picks. Every later schema's
+        # items are a 12-item build, even when older than RESOLUTION_SCHEMA.
+        legacy = res.get("schema", 1) < 2
         if CLASSIC:
             # A file the resolver hasn't redone still holds its classic items.
-            stored = (res.get("classic_items") or
-                      (stored if res.get("schema", 1) < RESOLUTION_SCHEMA else []))
-        elif stored and res.get("schema", 1) < RESOLUTION_SCHEMA:
+            stored = res.get("classic_items") or (stored if legacy else [])
+        elif stored and legacy:
             # Not yet recomputed by the resolver: these hold 16 items and can
             # repeat an upgrade chain. Reduce to a legal build for display.
             # Their scores favour cheap components, so keep each chain's top
