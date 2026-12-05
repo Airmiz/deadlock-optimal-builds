@@ -2572,7 +2572,11 @@ HTML = """<!doctype html>
       wr = jointArch.mean_win_rate;
     } else if (matchArch && matchArch.best_full_ladder_names && matchArch.best_full_ladder_names.length) {
       ladderNames = matchArch.best_full_ladder_names;
-      source = `Highest-WR full ladder in this match-only archetype cluster.`;
+      // Spec 1.4 ships the archetype's most-played ladder (and marks itself
+      // with lift_reference_win_rate); older payloads its highest-WR one.
+      source = 'lift_reference_win_rate' in matchArch
+        ? `Most-played full ladder in this match-only archetype.`
+        : `Highest-WR full ladder in this match-only archetype (only games long enough to spend every point count, so its WR runs high).`;
       matches = matchArch.best_full_ladder_matches;
       wr = matchArch.best_full_ladder_wr;
       players = matchArch.best_full_ladder_players;
@@ -2610,9 +2614,9 @@ HTML = """<!doctype html>
   function renderJointArchTabs(hero, archs, activeArch, matchArchs, activeMatchArch) {
     // Methodology review §3.6: tab strip above the build phases. Solid
     // tabs are template-based archetypes (items swap when clicked).
-    // Dashed tabs are match-only — high-WR ability priorities from raw
-    // match data with no published template, so the items column stays
-    // at the recommended set and a caveat banner is shown.
+    // Dashed tabs are match-only — the most-played max orders in raw match
+    // data that no published template covers, so the items column stays at
+    // the recommended set (unless resolved) and a caveat note is shown.
     const totalArchs = (archs ? archs.length : 0) + (matchArchs ? matchArchs.length : 0);
     if (totalArchs < 1) return '';
     if (totalArchs === 1) {
@@ -2640,7 +2644,7 @@ HTML = """<!doctype html>
         <span class="arch-title">Max: ${escHtml(fpName)}</span>
         <span class="arch-meta">
           <span>${a.n_builds} builds · ${a.total_matches.toLocaleString()}m</span>
-          <span class="arch-lift ${liftCls}">${liftSign}${lift.toFixed(1)}pp</span>
+          ${lift != null ? `<span class="arch-lift ${liftCls}">${liftSign}${lift.toFixed(1)}pp</span>` : ''}
         </span>
       </button>`;
     });
@@ -2657,7 +2661,14 @@ HTML = """<!doctype html>
         : status === 'empty'
           ? `No player accounts with item data were found for this priority, so the items column stays at the recommended ILP build.`
           : `Items column stays at the recommended ILP build until this priority's players are resolved.`;
-      const tooltip = `Max order: ${fpName}. Observed in ${a.n_sequences} distinct full ability ladders across ${a.total_matches.toLocaleString()} matches (raw match data, no published Steam template). ${sourceText}`;
+      // Spec 1.4: lift is against every ladder that maxes three abilities
+      // (lift_reference_win_rate), so it sits near zero either way. Older
+      // payloads ship no lift (it was survivorship), and get no badge.
+      const liftText = lift == null ? ''
+        : a.lift_reference_win_rate != null
+          ? ` Win rate ${(a.mean_win_rate*100).toFixed(1)}% against ${(a.lift_reference_win_rate*100).toFixed(1)}% for all ladders that max three abilities.`
+          : '';
+      const tooltip = `Max order: ${fpName}. Observed in ${a.n_sequences} distinct full ability ladders across ${a.total_matches.toLocaleString()} matches (raw match data, no published Steam template).${liftText} ${sourceText}`;
       // Solid border when resolved; dashed when items haven't been
       // aggregated from real accounts yet.
       const cls = resolved ? 'match-only resolved' : 'match-only';
@@ -2672,7 +2683,7 @@ HTML = """<!doctype html>
         <span class="arch-title">Max: ${escHtml(fpName)} <span style="opacity:0.6">·</span> ${sourceBadge}</span>
         <span class="arch-meta">
           <span>${a.n_sequences} seqs · ${a.total_matches.toLocaleString()}m</span>
-          <span class="arch-lift ${liftCls}">${lift == null ? 'n/a' : liftSign + lift.toFixed(1) + 'pp'}</span>
+          ${lift != null ? `<span class="arch-lift ${liftCls}">${liftSign}${lift.toFixed(1)}pp</span>` : ''}
         </span>
       </button>`;
     });
@@ -2694,7 +2705,7 @@ HTML = """<!doctype html>
     } else if (activeArch) {
       note = `Build below is the community aggregate for this ability priority — items appear weighted by win rate × matches across the ${activeArch.n_builds} builds in this cluster.`;
     } else {
-      note = `<strong>Solid</strong> tabs are clusters of published Steam build templates — clicking swaps both the ability order AND the item picks. <strong>Dashed</strong> tabs are max-orders observed in raw match data with no published template — clicking still swaps the ability order but keeps the recommended ILP item set (no item evidence specific to that priority).`;
+      note = `<strong>Solid</strong> tabs are clusters of published Steam build templates — clicking swaps both the ability order AND the item picks. <strong>Dashed</strong> tabs are max-orders observed in raw match data with no published template — clicking still swaps the ability order, and keeps the recommended ILP item set unless the tab is match-resolved (then it shows those players' items).`;
     }
     return `<div class="joint-arch-strip">${tabs.join('')}</div>
       <div class="joint-arch-note">${note}</div>`;
