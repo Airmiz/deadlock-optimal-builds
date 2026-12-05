@@ -23,11 +23,15 @@ Two sources, because neither alone is trustworthy:
      say so loudly, since a wrong min_ts silently mixes two patches'
      matches together.
 
-Existing entries are never rewritten — a min_ts that has already been
+Existing entries are not rewritten — a min_ts that has already been
 used to build committed hero JSONs stays put, so history is stable and
-diffs stay small. The only field this script recomputes is the max_ts
-chain (each patch closes at the next one's min_ts, newest stays open),
-which is idempotent and self-heals a manually-added patch.
+diffs stay small — with one exception: an entry whose min_ts came from the
+forum pub_date (recorded as "ts_source") is corrected once Steam shows the
+real go-live, since pub_date drifts and a wrong min_ts blends two patches.
+The fetch layer re-fetches files whose window moved. The max_ts chain
+(each patch closes at the next one's min_ts, newest stays open) is
+recomputed every run, which is idempotent and self-heals a manually-added
+patch.
 
 Exit codes: 0 always, unless the write itself fails. A patch-feed
 outage is not fatal — the committed registry keeps the pipeline running
@@ -78,12 +82,23 @@ def _posted_date_key(epoch: int) -> str:
     return datetime.fromtimestamp(epoch, VALVE_TZ).strftime("%m-%d-%Y")
 
 
+# Dated announcements that ship no balance changes. Each one adopted as a
+# patch splits the match window and leaves a short-lived patch with too few
+# matches to build from (11-26 to 11-30 produced four patches in four days).
+_NOT_A_PATCH = ("matchmaking", "hotfix")
+
+
 def _is_steam_patch(title: str) -> bool:
     """Does this official announcement ship balance changes? "Minor Update -
     MM-DD-YYYY", or an undated "Halloween 2026 + Gameplay Update". Hero
-    teasers, "Ranked - Beta Season 2" and "Matchmaking Update" don't count."""
+    teasers, "Ranked - Beta Season 2", "Matchmaking Update - MM-DD-YYYY" and
+    hotfixes don't count."""
     lowered = title.lower()
-    return ("update" in lowered and _date_key(title) is not None) or "gameplay update" in lowered
+    if "gameplay update" in lowered:
+        return True
+    if any(word in lowered for word in _NOT_A_PATCH):
+        return False
+    return "update" in lowered and _date_key(title) is not None
 
 
 def _rss_epoch(pub_date: str) -> int | None:
@@ -192,20 +207,43 @@ def main() -> None:
         found = {}
 
     newest_known = max((m.get("min_ts", 0) for m in registry.values()), default=0)
+    oldest_known = min((m.get("min_ts", 0) for m in registry.values()), default=0)
     added = []
+    corrected = []
     for pid, meta in found.items():
+        source = meta.pop("_ts_source", "steam")
         if pid in registry:
+            # A go-live taken from the drifting forum pub_date is replaced as
+            # soon as Steam shows the real one (M1).
+            old = registry[pid]
+            if old.get("ts_source") and source == "steam" and old["min_ts"] != meta["min_ts"]:
+                print(f"  CORRECTED: {pid} go-live {old['min_ts']} ({old['ts_source']}) "
+                      f"-> {meta['min_ts']} (steam)")
+                old["min_ts"] = meta["min_ts"]
+                old.pop("ts_source", None)
+                corrected.append(pid)
+            elif old.get("ts_source") and source == "steam":
+                old.pop("ts_source", None)
             continue
         if meta["min_ts"] <= newest_known:
-            # An older patch we deliberately don't track (the feed goes back
-            # further than this project does). Adding it would trigger a full
-            # cold fetch for data nobody looks at.
+            if meta["min_ts"] > oldest_known:
+                # Found late, inside the tracked range: its matches are being
+                # counted as the previous patch's. Not adopted automatically,
+                # since that splits a patch whose builds are already committed,
+                # but never dropped silently either.
+                when = datetime.fromtimestamp(meta["min_ts"], timezone.utc).isoformat()
+                print(f"::warning::Late patch {pid} ({meta['title']}, live {when}, "
+                      f"{source}) falls inside the tracked range and was not added. "
+                      f"Add it to patches.json by hand if it shipped balance changes.")
+            # Otherwise an older patch we deliberately don't track (the feed
+            # goes back further than this project does). Adding it would
+            # trigger a full cold fetch for data nobody looks at.
             continue
-        source = meta.pop("_ts_source", "steam")
         if source != "steam":
             print(f"  WARNING: {pid} ({meta['title']}) has no Steam announcement; "
-                  f"using {source} as go-live. If its build data looks blended "
-                  f"with the previous patch, correct min_ts in patches.json.")
+                  f"using {source} as go-live until one appears (it will be "
+                  f"corrected then; recorded as ts_source).")
+            meta["ts_source"] = source
         registry[pid] = meta
         added.append(pid)
 
